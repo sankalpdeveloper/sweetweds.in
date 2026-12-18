@@ -1,0 +1,850 @@
+/* Vintage Garden (engagement) – tap, the carved garden doors open onto the rose terrace, the
+   couple dance, and from 0:07 of the film their names are written into the sky above them while
+   it finishes under the rose arch (as in Ring Box).
+   The page colour is the warm cream of the doors and the terrace floor. */
+
+:root { --cream: #EBD6C1; }
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+/* clip, where supported: cuts off anything wider than the screen without making the page body a
+   scroll box of its own, so the phone scrolls the page directly */
+/* the page after the film: warm peach parchment, embossed with small fleurs (media/floral-tile.webp,
+   676 × 1142, cut from it as a seamless tile two repeats of its motifs across and down, drawn at
+   half size so it stays sharp on phones). The film covers it with its own cream until it scrolls away. */
+body {
+  background: #FCD4A2 url("media/floral-tile.webp") 50% 0 / 338px auto repeat;
+  overflow-x: hidden; overflow-x: clip;
+}
+img, video { display: block; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* no scrolling until the names start being written (script.js removes the class) */
+html.is-locked, html.is-locked body { overflow: hidden; }
+html.is-locked body { touch-action: none; }
+
+/* the film: exactly one screen */
+.film { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--cream); user-select: none; -webkit-user-select: none; }
+
+/* Arriving (from the homepage, which fades to cream first, or from a shared link): the picture
+   fades in once it is ready (script.js adds .is-ready), so it never pops in half-drawn. If the
+   script never runs, it fades in on its own after 2.5 s. */
+.js .film__stage, .js .film__side { opacity: 0; animation: film-show .6s ease 2.5s forwards; }
+.film.is-ready .film__stage, .film.is-ready .film__side { opacity: 1; animation: none; transition: opacity .6s ease; }
+@keyframes film-show { to { opacity: 1; } }
+
+/* Wide screens (computers, tablets held sideways), where the picture stands whole in the middle:
+   its own picture, softly blurred, fills both sides (the doors first, then the terrace and the
+   sky once the names are written). */
+.film__side { display: none; }
+@media (min-aspect-ratio: 3/4) {
+  /* once the page opens, the film's own cream gives way to the page's floral parchment, so the
+     sides' foot fades into it as the page scrolls on (a still mask on the panel; only its second
+     picture fades, once) */
+  .film.is-written { background-color: rgba(235, 214, 193, 0); transition: background-color 1.6s ease; }
+  .film__side {
+    display: block; position: absolute; inset: -6% -6% 0; pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+            mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .film__side i {
+    position: absolute; inset: 0;
+    background: url("media/film-first.webp") 50% 50% / cover no-repeat;
+    filter: blur(28px) saturate(.9) brightness(1.04);
+  }
+  .film__side i + i { background-image: url("media/film-last.webp"); background-position: 50% 30%; opacity: 0; transition: opacity 2.4s ease; }
+  .film.is-written .film__side i + i { opacity: 1; }
+}
+
+/* the 9:16 picture.
+   Phones (and any screen taller than 3:4): it fills the entire screen, centred, so whatever
+   doesn't fit is trimmed evenly from both sides (on tall phones, a little of each side: the
+   middle, where the doors' handles and the names are, always shows).
+   Wide screens (computers): the whole picture, as tall as the screen, in the middle. */
+.film__stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  aspect-ratio: 9 / 16; width: max(100vw, 56.25vh); width: max(100vw, 56.25svh);
+  pointer-events: none;
+  container-type: inline-size;   /* cqw: 1% of the picture's width, so the names scale with it */
+}
+@media (min-aspect-ratio: 3/4) { .film__stage { width: 56.25vh; width: 56.25svh; } }
+
+.film__still, .film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film__video { opacity: 0; }
+.film__still--last { opacity: 1; }
+.js .film__still--last { opacity: 0; transition: opacity .4s linear; }
+/* the first frame stays as a picture until the video really plays, so the start never flashes */
+.film.is-rolling .film__video { opacity: 1; }
+.film.is-rolling .film__still--first { opacity: 0; }
+/* the film played to its end simply stays paused on its last frame; only if it can't play (or is
+   skipped) does the last frame as a picture take its place */
+.film.is-fallback .film__still--last { opacity: 1; }
+
+/* ---------- the names, in the sky ----------
+   The clear sky of the film's last seconds runs from about 9% to 48% down the picture, between
+   the top of the rose arch and the couple's heads (which are higher, about 42% down, at 0:07, as
+   the view draws back). The words stay inside 10% to 43%, centred under the arch (49.5% across),
+   clear of the lanterns on either side. Each name with "Daughter of" / "Son of" and the parents
+   (on two lines, broken after the "&") under it, and "&" between the two. */
+.film__details {
+  position: absolute; left: 49.5%; top: 26.5%; z-index: 1;
+  width: 70cqw; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.fd { margin: 0; text-shadow: 0 0 1.4cqw rgba(255, 250, 244, .95), 0 0 .4cqw rgba(255, 250, 244, .9); }
+.fd--name { padding: 0 .15em; font: 400 9.6cqw/1.08 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.fd--rel { margin-top: .1cqw; font: italic 500 3.2cqw/1.3 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; color: #8C6A57; }
+.fd--parents { margin-top: .4cqw; font: 600 3.3cqw/1.28 'Cormorant Garamond', Georgia, serif; color: #5C4036; }
+.fd--parents span { display: block; }
+.fd--amp { margin: 1.6cqw 0 .6cqw; font: 400 6.8cqw/1 'Alex Brush', cursive; color: #B68A55; }
+
+/* a soft cream haze behind the words: the sky stays blue around it, the words read clearly */
+.film__haze {
+  position: absolute; left: 49.5%; top: 26.5%; z-index: 1;
+  width: 96cqw; height: 66cqw; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 249, 241, .62), rgba(255, 249, 241, .34) 55%, rgba(255, 249, 241, 0));
+  opacity: 0;
+}
+.film.is-written .film__haze { opacity: 1; transition: opacity 1.6s ease; }
+
+/* hidden until 0:07 of the film, then written one line after another (rising softly into place,
+   a touch smaller at first) while it plays on. Transform and opacity only: the film plays under
+   them, so a blur here would be redrawn on every frame (README, "Keeping the motion smooth", rule 1). */
+.js .film__details .fd { opacity: 0; transform: translateY(2cqw) scale(.97); }
+.film.is-written .film__details .fd {
+  opacity: 1; transform: none;
+  transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.22, .8, .24, 1);
+  transition-delay: calc(var(--i, 0) * .16s + .1s);
+}
+
+/* ---------- before the tap ----------
+   tap anywhere; a soft glow knocks on the doors' gold handles (50.6% across, 66% down) */
+.film__tap { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: none; }
+.js .film__tap { display: block; }
+.film__tap:focus-visible { outline: 2px solid #B8892F; outline-offset: -6px; }
+.film__knock { position: absolute; left: 50.6%; top: 66%; z-index: 2; width: 24%; aspect-ratio: 1; transform: translate(-50%, -50%); display: none; }
+.js .film__knock { display: block; }
+.film__knock i {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(255, 244, 220, .95);
+  box-shadow: 0 0 22px 4px rgba(255, 214, 150, .7), inset 0 0 14px rgba(255, 224, 170, .55);
+  animation: knock 2.4s cubic-bezier(.22, .8, .24, 1) infinite;
+}
+.film__knock i + i { animation-delay: 1.2s; }
+@keyframes knock { from { transform: scale(.55); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+
+/* "Tap to open", low on the doors, breathing gently */
+.film__hint {
+  position: absolute; left: 50.6%; top: 84%; z-index: 2; margin: 0; transform: translateX(-50%);
+  padding: 1.4cqw 4.2cqw; border-radius: 999px; white-space: nowrap;
+  background: rgba(255, 248, 238, .78); border: 1px solid rgba(176, 138, 78, .45);
+  box-shadow: 0 1cqw 3cqw rgba(92, 64, 40, .15);
+  font: italic 500 4.2cqw/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .06em; color: #6E4E32;
+  display: none; animation: breathe 2.4s ease-in-out infinite alternate;
+}
+.js .film__hint { display: block; }
+@keyframes breathe { from { opacity: .65; } to { opacity: 1; } }
+
+.film.is-playing .film__knock, .film.is-playing .film__hint { opacity: 0; transition: opacity .4s; animation: none; }
+.film.is-playing .film__knock i { animation: none; }
+.film.is-playing .film__tap { visibility: hidden; }
+
+/* Skip: a small cream pill in the top-right corner (clear of the notch and rounded corners),
+   shown while the film plays */
+.film__skip {
+  position: absolute; z-index: 4;
+  right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top));
+  padding: .62rem .95rem .62rem 1.2rem; border-radius: 999px;
+  border: 1px solid rgba(138, 100, 32, .45); background: rgba(250, 238, 226, .88);
+  box-shadow: 0 2px 10px rgba(74, 46, 26, .12);
+  font: 500 .72rem/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: .24em; text-transform: uppercase; color: #6E4E22;
+  cursor: pointer;
+  opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s;
+}
+.film.can-skip .film__skip { opacity: 1; visibility: visible; transition: opacity .4s; }
+.film__skip:active { transform: scale(.96); }
+.film__skip:focus-visible { outline: 2px solid #B8892F; outline-offset: 3px; }
+
+/* Lenis (smooth scrolling on computers, script.js) does the smoothing itself */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- after the film: the invitation under the Mughal arch ----------
+   media/invite.webp (941 × 1672, the film's own shape): a cusped Mughal arch of old cream stone,
+   roses climbing its top corners, and at its foot a balustrade with a glowing lantern and a pink
+   shawl, the river and its pavilions beyond. It is shown whole, as wide as a phone screen (on
+   computers as wide as the film), straight after the film: its top melts into the film's terrace
+   floor, so the two read as one walk out of the garden.
+   --pw: the picture's width. cqw inside it: 1% of that width, so the words scale with the arch. */
+.scroller {
+  position: relative; z-index: 1;      /* over the foot of the film, where the arch melts in */
+  --pw: 100vw;
+  /* no background of its own: the arch's negative top margin carries the scroller up over the foot of
+     the film too, and a colour there would cover the film where the arch melts into it */
+  overflow-x: clip;
+}
+@media (min-aspect-ratio: 3/4) { .scroller { --pw: 56.25vh; } }
+@supports (height: 100svh) { @media (min-aspect-ratio: 3/4) { .scroller { --pw: 56.25svh; } } }
+
+.invite { position: relative; margin-top: calc(var(--pw) * -.07); }
+.invite__art {
+  position: relative; width: var(--pw); margin: 0 auto; aspect-ratio: 941 / 1672;
+  container-type: inline-size;
+}
+.invite__pic {
+  width: 100%; height: 100%;
+  /* the top 4% fades in over the film's floor (a still picture: the mask is drawn once) */
+  -webkit-mask-image: linear-gradient(transparent, #000 4%);
+          mask-image: linear-gradient(transparent, #000 4%);
+}
+
+/* The words, inside the arch: between the roses at its top corners (they reach 29% down) and the
+   river and balustrade at its foot (from 71% down), 17% in from each side, clear of the pillars.
+   Centred in that space; script.js shrinks them a little (--k) if a couple's words are long. */
+.invite__words {
+  position: absolute; left: 17%; right: 17%; top: 14.5%; bottom: 29.5%; z-index: 2;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  --k: 1;
+}
+.ic { margin: 0; text-wrap: balance; }
+.ic--heading {
+  font: 600 calc(3.3cqw * var(--k))/1.4 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .26em; text-transform: uppercase; color: #A47A45;
+  padding-left: .26em;   /* balances the letter-spacing after the last letter, so the line is centred */
+}
+.ic--intro {
+  margin-top: calc(3.4cqw * var(--k));
+  font: italic 500 calc(4.15cqw * var(--k))/1.55 'Cormorant Garamond', Georgia, serif; color: #6B5040;
+}
+/* a fine gold line with a small diamond in the middle, between the words and the names */
+.ic--rule {
+  position: relative; width: calc(30cqw * var(--k)); height: calc(2cqw * var(--k));
+  margin: calc(4.4cqw * var(--k)) 0 calc(3cqw * var(--k));
+  background: linear-gradient(90deg, rgba(182, 138, 85, 0), #B68A55 30%, rgba(182, 138, 85, .2) 44%, rgba(182, 138, 85, 0) 47%,
+                                     rgba(182, 138, 85, 0) 53%, rgba(182, 138, 85, .2) 56%, #B68A55 70%, rgba(182, 138, 85, 0)) 50% 50% / 100% 1px no-repeat;
+}
+.ic--rule::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: calc(1.3cqw * var(--k)); aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg); background: #C49A62;
+}
+.ic--name { padding: 0 .15em; font: 400 calc(10.4cqw * var(--k))/1.08 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.ic--rel { margin-top: calc(.6cqw * var(--k)); font: italic 500 calc(3.5cqw * var(--k))/1.3 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; color: #8C6A57; }
+.ic--parents { margin-top: calc(.6cqw * var(--k)); font: 600 calc(3.7cqw * var(--k))/1.4 'Cormorant Garamond', Georgia, serif; color: #5C4036; }
+/* the parents on one line where it fits; if not, the line breaks after the "&" */
+.ic--parents span { display: inline-block; }
+.ic--amp { margin: calc(3cqw * var(--k)) 0 calc(1.4cqw * var(--k)); font: 400 calc(7.4cqw * var(--k))/1 'Alex Brush', cursive; color: #B68A55; }
+
+/* the words rise in as one piece as the arch comes into view (and stay). One piece, not line by
+   line: a dozen lines each moving on its own made the phone prepare a dozen layers at once, and
+   scrolling stuttered there (README, "Keeping the motion smooth on phones"). */
+.js .invite__words { opacity: 0; transform: translateY(1.6cqw); }
+.invite.is-shown .invite__words { opacity: 1; transform: none; transition: opacity 1.1s ease .2s, transform 1.3s cubic-bezier(.22, .8, .24, 1) .2s; }
+
+/* the lantern's flame (8.9% across, 81.5% down): a warm glow, flickering softly (opacity only) */
+.invite__glow {
+  position: absolute; left: 8.9%; top: 81.5%; z-index: 1; width: 24cqw; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 220, 150, .75), rgba(255, 196, 120, .28) 45%, rgba(255, 196, 120, 0));
+  opacity: .7;
+}
+.invite.is-shown .invite__glow { animation: flicker 3.2s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { opacity: .62; } 18% { opacity: .9; } 31% { opacity: .7; } 47% { opacity: .95; }
+  62% { opacity: .66; } 78% { opacity: .86; }
+}
+
+/* petals drifting down from the roses at the arch's top corners, beside the words */
+.invite__petals { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.invite__petals i {
+  position: absolute; top: 9%; width: 2.3cqw; height: 1.6cqw; border-radius: 75% 0 75% 0;
+  background: linear-gradient(135deg, #FAD3CF, #EC9C9E);
+  opacity: 0;
+}
+.invite__petals i:nth-child(1) { left: 12%; top: 11%; }
+.invite__petals i:nth-child(2) { left: 19%; top: 15%; }
+.invite__petals i:nth-child(3) { left: 8%;  top: 21%; }
+.invite__petals i:nth-child(4) { left: 87%; top: 7%; }
+.invite__petals i:nth-child(5) { left: 81%; top: 16%; }
+.invite__petals i:nth-child(6) { left: 90%; top: 12%; }
+.invite.is-shown .invite__petals i { animation: drift 11s linear infinite; }
+.invite.is-shown .invite__petals i:nth-child(2) { animation-duration: 13s; animation-delay: 3.5s; }
+.invite.is-shown .invite__petals i:nth-child(3) { animation-duration: 12s; animation-delay: 7s; }
+.invite.is-shown .invite__petals i:nth-child(4) { animation-name: drift-r; animation-duration: 12s; animation-delay: 1.5s; }
+.invite.is-shown .invite__petals i:nth-child(5) { animation-name: drift-r; animation-duration: 10s; animation-delay: 5.5s; }
+.invite.is-shown .invite__petals i:nth-child(6) { animation-name: drift-r; animation-duration: 14s; animation-delay: 9s; }
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: .9; }
+  45% { transform: translate(3cqw, 38cqw) rotate(150deg); }
+  80% { opacity: .75; }
+  100% { transform: translate(-1.5cqw, 82cqw) rotate(300deg); opacity: 0; }
+}
+@keyframes drift-r {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: .9; }
+  45% { transform: translate(-3cqw, 38cqw) rotate(-150deg); }
+  80% { opacity: .75; }
+  100% { transform: translate(1.5cqw, 82cqw) rotate(-300deg); opacity: 0; }
+}
+/* mid-range phones: half the petals */
+.mid .invite__petals i:nth-child(even) { display: none; }
+
+/* ---------- after the arch ----------
+   The arch picture's foot fades into the floral parchment (the page's own background), and on wide
+   screens its sides too (still pictures: the masks are drawn once). The rest of the page starts a
+   little higher, under that faded foot. */
+.invite { z-index: 2; }
+.invite__pic {
+  -webkit-mask-image: linear-gradient(transparent, #000 4%, #000 95%, transparent);
+          mask-image: linear-gradient(transparent, #000 4%, #000 95%, transparent);
+}
+@media (min-aspect-ratio: 3/4) {
+  .invite__pic {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 4%, #000 95%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 4%, #000 95%, transparent);
+            mask-composite: intersect;
+  }
+}
+.temple { position: relative; z-index: 1; margin-top: calc(var(--pw) * -.1); }
+
+/* ---------- the date: scratch the locket cover in the gold medallion (as in Ring Box) ----------
+   The words and the medallion sit in a column as wide as the arch picture (--pw), sized in cqw
+   like the arch, as tall as they are (no empty space round them).
+   media/medallion.webp: the round gold frame, square, transparent; its round opening (to the inner
+   beads) is drawn a little larger than it, so its edge is hidden under them. In the opening: the
+   date on cream, and over it the canvas with the locket cover (media/locket-cover.webp), which the
+   guest scratches away (script.js). The frame is on top of both. */
+.medal { position: relative; }
+.medal__art {
+  position: relative; width: var(--pw); margin: 0 auto;
+  container-type: inline-size;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  /* as tall as its words and medallion: the top clears the faded foot of the arch above */
+  padding: calc(var(--pw) * .16) 0 calc(var(--pw) * .12);
+}
+.medal__eyebrow {
+  margin: 0; font: 600 3.3cqw/1.4 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #A47A45;
+}
+.medal__title { margin: 1.4cqw 0 0; padding: 0 .15em; font: 400 11.5cqw/1.1 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+/* the same fine gold line with a diamond as under the arch */
+.medal__rule, .vd--rule {
+  position: relative; display: block; width: 30cqw; height: 2cqw; margin: 2.4cqw 0 0;
+  background: linear-gradient(90deg, rgba(182, 138, 85, 0), #B68A55 30%, rgba(182, 138, 85, .2) 44%, rgba(182, 138, 85, 0) 47%,
+                                     rgba(182, 138, 85, 0) 53%, rgba(182, 138, 85, .2) 56%, #B68A55 70%, rgba(182, 138, 85, 0)) 50% 50% / 100% 1px no-repeat;
+}
+.medal__rule::after, .vd--rule::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 1.3cqw; aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg); background: #C49A62;
+}
+
+.medal__piece { position: relative; width: 84cqw; aspect-ratio: 1; margin-top: 3cqw; }
+.medal__date, .medal__foil {
+  position: absolute; left: 9.57%; top: 12.074%; width: 79.745%; aspect-ratio: 1; border-radius: 50%;
+}
+.medal__frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* the date: on cream, slightly sunk, one line under another */
+.medal__date {
+  container-type: inline-size;   /* cqw from here in: 1% of the opening's width */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0;
+  background: radial-gradient(circle closest-side, #FFF8EE 0, #F9EAD6 70%, #EED3B4 100%);
+  box-shadow: inset 0 0 4cqw rgba(120, 70, 50, .26);
+}
+.ld { display: block; }
+.ld--weekday { font: 600 5.6cqw/1.3 'Cormorant Garamond', Georgia, serif; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #A47A45; }
+.ld--day { margin-top: 1cqw; font: 400 26cqw/1 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.ld--month { margin-top: 1cqw; font: 600 8.2cqw/1.2 'Cormorant Garamond', Georgia, serif; letter-spacing: .06em; color: #5C4036; }
+.ld--time { margin-top: 2.6cqw; font: italic 500 6.2cqw/1.3 'Cormorant Garamond', Georgia, serif; color: #8C6A57; }
+
+/* the locket cover: scratched with a finger (or the mouse); the page doesn't scroll while
+   scratching on it. When enough is gone, the rest melts away. */
+.medal__foil { cursor: grab; touch-action: none; transition: opacity 1s ease; }
+.medal__foil:active { cursor: grabbing; }
+.medal__foil:focus-visible { outline: 2px solid #B8892F; outline-offset: 4px; }
+.medal.is-revealed .medal__foil { opacity: 0; pointer-events: none; }
+
+/* the hand (media/hand.webp, its fingertip 50% across and 6.4% down) rubs to and fro over the
+   gold, as if scratching; gone at the first scratch */
+.medal__hand {
+  position: absolute; left: 40%; top: 41%; width: 19.7%; height: auto;
+  pointer-events: none; transform-origin: 50% 6.4%;
+  opacity: 0;
+}
+.medal.is-shown .medal__hand { animation: rub 2.8s ease-in-out .6s infinite; }
+@keyframes rub {
+  0%   { opacity: 0; transform: translate(-80%, -45%) rotate(-22deg); }
+  12%  { opacity: 1; }
+  28%  { transform: translate(45%, -15%) rotate(-10deg); }
+  46%  { transform: translate(-65%, 15%) rotate(-22deg); }
+  64%  { transform: translate(50%, 40%) rotate(-10deg); }
+  80%  { opacity: 1; }
+  92%, 100% { opacity: 0; transform: translate(-30%, 65%) rotate(-18deg); }
+}
+.medal.is-scratched .medal__hand { animation: none; opacity: 0; transition: opacity .3s; }
+
+/* revealed: a burst of petals out of the middle (as in Blossom Palace): each spreads out, turning,
+   then drifts down and fades (its way out set by script.js: --x, --y, --r, --d). Over the frame.
+   transform and opacity only. */
+.medal__petals { position: absolute; left: 50%; top: 50%; z-index: 4; width: 0; height: 0; pointer-events: none; }
+.medal__petals i {
+  position: absolute; left: -1.6cqw; top: -1.6cqw; width: 3.2cqw; height: 3.2cqw;
+  border-radius: 85% 0 85% 0;
+  background: linear-gradient(135deg, #FFF3F0 0%, #F4BDB5 58%, #DE8F8C 100%);
+  opacity: 0;
+}
+.medal__petals i.is-small { left: -1.1cqw; top: -1.1cqw; width: 2.2cqw; height: 2.2cqw; }
+.medal__petals i.is-cream { background: linear-gradient(135deg, #FFFDF8, #F6E7D2 65%, #E8CFAE); }
+.medal__petals i.is-gold { background: radial-gradient(circle at 35% 35%, #FFF6DA, #E2B35E 70%, #B8892F); border-radius: 50%; width: 1.4cqw; height: 1.4cqw; left: -.7cqw; top: -.7cqw; }
+.medal.is-revealed .medal__petals i { animation: spread 2.8s cubic-bezier(.2, .7, .3, 1) var(--d, 0s) 1 backwards; }
+@keyframes spread {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  12%  { opacity: 1; }
+  55%  { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.12), calc(var(--y) + 10cqw)) rotate(calc(var(--r) * 1.6)) scale(.85); }
+}
+
+/* revealed: a soft halo of gold light behind the frame glows once (opacity only) */
+.medal__piece::before {
+  content: ""; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 226, 150, 0) 58%, rgba(244, 204, 118, .6) 76%, rgba(244, 204, 118, 0) 100%);
+  opacity: 0;
+}
+.medal.is-revealed .medal__piece::before { animation: glow 2s ease .3s 1 backwards; }
+@keyframes glow { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
+
+.medal__hint {
+  margin: 3.6cqw 0 0; font: 600 3.1cqw/1.4 'Cormorant Garamond', Georgia, serif; letter-spacing: .3em; padding-left: .3em;
+  text-transform: uppercase; color: #8C6A57;
+}
+.medal.is-shown .medal__hint { animation: hint 2.4s ease-in-out infinite; }
+@keyframes hint { 50% { opacity: .45; } }
+.medal.is-revealed .medal__hint { opacity: 0; animation: none; transition: opacity .6s; }
+
+/* the words and the medallion rise in together, as one piece, as they come into view */
+.js .medal__art { opacity: 0; transform: translateY(2.4cqw); }
+.medal.is-shown .medal__art { opacity: 1; transform: none; transition: opacity 1.1s ease .2s, transform 1.3s cubic-bezier(.22, .8, .24, 1) .2s; }
+
+/* ---------- when and where: the couple's portrait ----------
+   media/portrait.webp (993 × 1947, transparent round the arch): a tall cream Mughal arch framed in
+   gold and rose lines, closed at its foot, its gold crest at the top; the couple, the sofa and the
+   lanterns in its lower part. Made taller from the original picture by stretching only the plain
+   wall between the crest and the couple; its frame is drawn over it (.venue__frame, below). The arch is open from below the crest (11% down) to the
+   top of her head (62% down): the words and the Get directions button go there, between 13% and 59% down, 12% in from each side.
+   A little narrower than the other pictures, so its frame never touches the screen's edges. */
+.venue { position: relative; padding-bottom: calc(var(--pw) * .1); }
+.venue__art { position: relative; width: calc(var(--pw) * .92); margin: 0 auto; aspect-ratio: 993 / 1947; container-type: inline-size; }
+.venue__pic { display: block; width: 100%; height: 100%; }
+/* the frame: in the picture's own units (993 × 1947), so its lines keep their proportions; mitred
+   joins keep the cusps and the point sharp. Bands from the outside in: gold 3.3, cream 6.5, red 4.4,
+   cream 6.5, gold 3.3. The picture under it is cut just past the line's middle (hidden under it). */
+.venue__frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.vf { fill: none; stroke-linejoin: miter; stroke-miterlimit: 12; }
+.vf--gold { stroke: #DBA23E; stroke-width: 24; }
+.vf--cream { stroke: #F9E9DA; stroke-width: 17.4; }
+.vf--red { stroke: #8A1C0C; stroke-width: 4.4; }
+.venue__words {
+  position: absolute; left: 12%; right: 12%; top: 13%; bottom: 41%; z-index: 1;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  --k: 1;
+}
+.vd { margin: 0; text-wrap: balance; }
+.vd--heading {
+  font: 600 calc(3.7cqw * var(--k))/1.4 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #A47A45;
+}
+.vd--when { margin-top: calc(5cqw * var(--k)); font: 600 calc(6cqw * var(--k))/1.3 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; color: #5C4036; }
+.vd--time { margin-top: calc(1.2cqw * var(--k)); font: italic 500 calc(5.1cqw * var(--k))/1.35 'Cormorant Garamond', Georgia, serif; color: #8C6A57; }
+.vd--rule { width: 36cqw; margin: calc(5.5cqw * var(--k)) 0 calc(4cqw * var(--k)); }
+.vd--place { padding: 0 .15em; font: 400 calc(12cqw * var(--k))/1.12 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.vd--address { margin-top: calc(2cqw * var(--k)); font: 500 calc(4.9cqw * var(--k))/1.4 'Cormorant Garamond', Georgia, serif; color: #6B5040; }
+
+/* Get directions: a dusty-rose pill with a map pin (the RSVP's colours), opening Google Maps */
+.vd--go {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  margin-top: calc(4.5cqw * var(--k)); min-height: 34px; padding: 0 1.4em 0 1.2em; border-radius: 999px;
+  background: linear-gradient(135deg, #C27A7C, #8A4A4C); box-shadow: 0 6px 16px rgba(110, 52, 54, .22);
+  font: 600 max(9px, calc(2.3cqw * var(--k)))/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .16em; text-transform: uppercase;
+  color: #FFF3EC; text-decoration: none; cursor: pointer;
+}
+.vd--go svg { width: 1.3em; height: 1.3em; fill: currentColor; flex: none; }
+.vd--go span { padding-left: .22em; }
+.vd--go:active { transform: scale(.97); }
+.vd--go:focus-visible { outline: 2px solid #B8892F; outline-offset: 3px; }
+
+/* the words rise in as one piece as the portrait comes into view (and stay) */
+.js .venue__words { opacity: 0; transform: translateY(1.6cqw); }
+.venue.is-shown .venue__words { opacity: 1; transform: none; transition: opacity 1.1s ease .2s, transform 1.3s cubic-bezier(.22, .8, .24, 1) .2s; }
+
+/* ---------- the countdown (as in Ring Box) ----------
+   media/countdown.webp (1200 × 571, transparent): a gold rod with roses and four gold frames
+   hanging from it, their cream panels empty above a small flourish and the label (drawn in). Each
+   number is centred where the picture's own numbers were: 13.06%, 37.57%, 62.07% and 86.65%
+   across, 51.7% down, its figures 12% of the picture's height tall. As wide as the other pictures
+   (cqw: 1% of it). */
+.count { position: relative; width: var(--pw); margin: 0 auto; padding: calc(var(--pw) * .06) 0 calc(var(--pw) * .08); container-type: inline-size; }
+.count[hidden] { display: none; }
+.count__art { position: relative; width: 100%; aspect-ratio: 1200 / 571; }
+.count__pic { display: block; width: 100%; height: 100%; }
+.count__cell { position: absolute; top: 51.7%; transform: translate(-50%, -50%); }
+.count__cell--0 { left: 13.06%; }
+.count__cell--1 { left: 37.57%; }
+.count__cell--2 { left: 62.07%; }
+.count__cell--3 { left: 86.65%; }
+.count__num {
+  display: block; font: 600 9.4cqw/1 'Cormorant Garamond', Georgia, serif; color: #7F4D10;
+  font-variant-numeric: lining-nums tabular-nums;
+  animation: none .5s cubic-bezier(.22, .8, .24, 1);
+}
+.count__done {
+  margin: 1.5cqw 0 0; text-align: center;
+  font: 400 8cqw/1.2 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C;
+}
+/* as it comes into view: the frames rise in as one piece */
+.js .count__art { opacity: 0; transform: translateY(3cqw); }
+.count.is-shown .count__art { opacity: 1; transform: none; transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.22, .8, .24, 1); }
+
+/* ---------- RSVP: under a cusped Mughal arch ----------
+   The frame is drawn (inline SVG in index.html): the arch's head (its stepped cusps rising to a
+   point, like the arch painted round the couple's portrait), its straight sides, which stretch to
+   whatever height the form needs, and its rounded foot with a small gold diamond. Each line is one
+   path drawn three times: gold 7 px, cream 4.6 px over it, rose 1.6 px down the middle, so it reads
+   as a rose line between two fine gold ones; their widths stay the same at any size.
+   Inside, as in Ring Box: no card and no glow; the page's floral parchment shows through. The form
+   is in dusty rose and deep rose-brown (the frame's rose line, the roses in the pictures), with
+   gold kept for the frame and the small lines.
+   The card rises in as one piece as it comes into view (its lines with it, for smooth scrolling).
+   --cw: the card's width. */
+.rsvp { display: flex; justify-content: center; padding: calc(var(--pw) * .08) 16px calc(var(--pw) * .06); isolation: isolate; }
+.rsvp__card {
+  --cw: min(calc(100vw - 24px), 460px);
+  position: relative; width: var(--cw);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  /* the words start in the arch's lower part, where it is nearly full width; the sides' lines run
+     3% in from each edge */
+  padding: calc(var(--cw) * .25) calc(var(--cw) * .1) calc(var(--cw) * .12);
+}
+.rsvp__frame { position: absolute; inset: 0; z-index: -1; display: flex; flex-direction: column; pointer-events: none; }
+.fr { display: block; width: 100%; overflow: visible; }
+.fr--head { height: auto; aspect-ratio: 400 / 230; margin-bottom: -1px; }
+.fr--sides { flex: 1; min-height: 0; height: auto; }
+.fr--foot { height: auto; aspect-ratio: 400 / 40; margin-top: -1px; }
+.fr__gold, .fr__cream, .fr__rose { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.fr__gold { stroke: #B68A55; stroke-width: 7; }
+.fr__cream { stroke: #FCF1E2; stroke-width: 4.6; }
+.fr__rose { stroke: #8A4A4C; stroke-width: 1.6; }
+.fr__crest { fill: #B68A55; }
+
+.rsvp__eyebrow { margin: 0; font: 600 0.87rem/1.4 'Cormorant Garamond', Georgia, serif; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #9A5A56; }
+.rsvp__title { margin: 0.39rem 0 0; padding: 0 .15em; font: 400 clamp(2.46rem, 10vw, 3.14rem)/1.1 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.rsvp__by { margin: 0.5rem 0 0; font: italic 500 1.14rem/1.4 'Cormorant Garamond', Georgia, serif; color: #7A5248; }
+.rsvp__rule {
+  position: relative; display: block; width: 8.4rem; height: 0.67rem; margin-top: 1.01rem;
+  background: linear-gradient(90deg, rgba(182, 138, 85, 0), #B68A55 30%, rgba(182, 138, 85, .2) 44%, rgba(182, 138, 85, 0) 47%,
+                                     rgba(182, 138, 85, 0) 53%, rgba(182, 138, 85, .2) 56%, #B68A55 70%, rgba(182, 138, 85, 0)) 50% 50% / 100% 1px no-repeat;
+}
+.rsvp__rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; transform: translate(-50%, -50%) rotate(45deg); background: #C49A62; }
+.rsvp__pane { width: 100%; }
+
+/* the form: no boxes; each field is a line that turns gold */
+.rf { display: flex; flex-direction: column; align-items: stretch; margin-top: 1.12rem; text-align: left; }
+.rf__field { position: relative; margin-top: 0.45rem; }
+.rf__input {
+  display: block; width: 100%; margin: 0; padding: 1.29rem 0 0.5rem;
+  border: 0; border-bottom: 1px solid rgba(138, 74, 76, .42); border-radius: 0; background: transparent;
+  font: 500 1.29rem/1.35 'Cormorant Garamond', Georgia, serif; color: #4A2C2A;   /* 18px and up: phones keep their zoom on focus */
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+.rf__input--note { resize: none; overflow: hidden; min-height: 3.25rem; }
+.rf__label {
+  position: absolute; left: 0; top: 1.34rem; pointer-events: none;
+  font: 500 1.21rem/1.3 'Cormorant Garamond', Georgia, serif; color: #8A615A;
+  transform-origin: 0 0; transition: transform .35s cubic-bezier(.22, .8, .24, 1), color .35s, letter-spacing .35s;
+}
+.rf__label i { font-size: .88em; opacity: .8; }
+/* the label rises out of the way once the field is in use */
+.rf__input:focus + .rf__label, .rf__input:not(:placeholder-shown) + .rf__label {
+  transform: translateY(-1.15rem) scale(.74); color: #9A5A56; letter-spacing: .14em; text-transform: uppercase;
+}
+/* the gold line draws out from the middle */
+.rf__line {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px;
+  background: linear-gradient(90deg, #C98A86, #8A4A4C, #C98A86);
+  transform: scaleX(0); transition: transform .5s cubic-bezier(.22, .8, .24, 1);
+}
+.rf__input:focus ~ .rf__line { transform: scaleX(1); }
+
+/* will you be there? two choices, and a gold pill that glides to the one picked */
+.rf__choice { margin: 1.79rem 0 0; padding: 0; border: 0; min-width: 0; }
+.rf__legend {
+  display: block; padding: 0; margin: 0 0 0.78rem; text-align: center; width: 100%;
+  font: 600 0.81rem/1.4 'Cormorant Garamond', Georgia, serif; letter-spacing: .24em; text-transform: uppercase; color: #9A5A56;
+}
+.rf__toggle {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  padding: 4px; border-radius: 999px;
+  border: 1px solid rgba(138, 74, 76, .38); background: transparent;
+}
+.rf__glide {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px;
+  background: linear-gradient(135deg, #C27A7C, #8A4A4C);
+  box-shadow: 0 3px 10px rgba(110, 52, 54, .25);
+  transition: transform .5s cubic-bezier(.65, .05, .25, 1);
+}
+.rf__toggle.is-no .rf__glide { transform: translateX(100%); }
+.rf__opt { position: relative; display: flex; cursor: pointer; }
+.rf__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rf__opt span {
+  flex: 1; padding: 0.87rem 0.2rem; text-align: center; white-space: nowrap;
+  /* one line each, even on narrow phones */
+  font: 600 clamp(.9rem, 3.9vw, 1.12rem)/1.2 'Cormorant Garamond', Georgia, serif; color: #6E3A3C;
+  transition: color .4s;
+}
+.rf__opt input:checked + span { color: #FFF3EC; }
+.rf__opt input:focus-visible + span { outline: 2px solid #B8892F; outline-offset: 2px; border-radius: 999px; }
+
+/* guests: opens only for "Joyfully accept" */
+.rf__more { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .5s cubic-bezier(.22, .8, .24, 1), opacity .4s; }
+.rf__more.is-closed { grid-template-rows: 0fr; opacity: 0; }
+.rf__more-in { overflow: hidden; min-height: 0; }
+.rf__guests { padding-top: 1.57rem; display: flex; flex-direction: column; align-items: center; }
+.rf__stepper { display: flex; align-items: center; gap: 1.57rem; }
+.rf__step {
+  width: 48px; height: 48px; border-radius: 50%; padding: 0;
+  border: 1px solid rgba(138, 74, 76, .45); background: transparent;
+  font: 500 1.57rem/1 'Cormorant Garamond', Georgia, serif; color: #6E3A3C; cursor: pointer;
+  transition: background-color .3s, color .3s, opacity .3s, transform .15s;
+}
+.rf__step:hover:not(:disabled) { background: #9E5A5C; color: #FFF3EC; }
+.rf__step:active:not(:disabled) { transform: scale(.92); }
+.rf__step:disabled { opacity: .35; cursor: default; }
+.rf__step:focus-visible { outline: 2px solid #B8892F; outline-offset: 3px; }
+.rf__count {
+  min-width: 2ch; text-align: center;
+  font: 600 2.24rem/1 'Cormorant Garamond', Georgia, serif; color: #8A4A4C; font-variant-numeric: lining-nums tabular-nums;
+  animation: none .45s cubic-bezier(.22, .8, .24, 1);
+}
+@keyframes countA { from { opacity: .15; transform: translateY(-.18em); } to { opacity: 1; transform: none; } }
+@keyframes countB { from { opacity: .15; transform: translateY(-.18em); } to { opacity: 1; transform: none; } }
+
+.rf__field--note { margin-top: 1.46rem; }
+.rf__error { min-height: 1.3em; margin: 0.9rem 0 0; text-align: center; font: italic 500 1.1rem/1.3 'Cormorant Garamond', Georgia, serif; color: #9B3B2E; }
+
+/* send: a brass pill, with a slow shine when pointed at */
+.rf__send {
+  position: relative; overflow: hidden; align-self: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.56rem;
+  min-height: 54px; margin-top: 0.45rem; padding: 1.12rem 2.58rem 1.12rem 2.91rem; border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, #C27A7C, #8A4A4C);
+  box-shadow: 0 8px 20px rgba(110, 52, 54, .25);
+  font: 600 0.9rem/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .26em; text-transform: uppercase; color: #FFF3EC;
+  cursor: pointer; transition: transform .2s, box-shadow .3s;
+}
+.rf__send::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 50%;
+  background: linear-gradient(105deg, transparent, rgba(255, 250, 230, .45), transparent);
+  transform: translateX(0); transition: transform .9s ease;
+}
+.rf__send:hover::after, .rf__send:focus-visible::after { transform: translateX(380%); }
+.rf__send:active { transform: scale(.97); }
+.rf__send:focus-visible { outline: 2px solid #B8892F; outline-offset: 3px; }
+/* sending: three soft dots */
+.rf__dots { display: none; gap: 4px; }
+.rf__dots i { width: 4px; height: 4px; border-radius: 50%; background: #FFF3EC; animation: dot 1s ease-in-out infinite; }
+.rf__dots i:nth-child(2) { animation-delay: .15s; }
+.rf__dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+.rf__send.is-sending { cursor: default; }
+.rf__send.is-sending .rf__dots { display: inline-flex; }
+.rf__check:not(:empty) { margin-top: 1.12rem; display: flex; justify-content: center; }
+
+/* thank you: a gold ring draws itself, then a tick, and a few sparks fly out */
+.rsvp__done { flex: 1; margin-top: 1.12rem; padding-bottom: 1.12rem; display: flex; flex-direction: column; align-items: center; justify-content: center; outline: none; }
+.rsvp__done[hidden] { display: none; }
+.rd__seal-wrap { position: relative; width: 84px; height: 84px; }
+.rd__seal { width: 100%; height: 100%; overflow: visible; }
+.rd__ring, .rd__tick { fill: none; stroke: #9E5A5C; stroke-linecap: round; stroke-linejoin: round; }
+.rd__ring { stroke-width: 1.6; stroke-dasharray: 214; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 40px 40px; }
+.rd__tick { stroke-width: 2.6; stroke-dasharray: 40; stroke-dashoffset: 0; }
+.rsvp__done.is-live .rd__ring { animation: draw-ring 1s cubic-bezier(.65, .05, .25, 1) both; }
+.rsvp__done.is-live .rd__tick { animation: draw-tick .5s cubic-bezier(.22, .8, .24, 1) .85s both; }
+@keyframes draw-ring { from { stroke-dashoffset: 214; } }
+@keyframes draw-tick { from { stroke-dashoffset: 40; } }
+.rd__glints { position: absolute; left: 50%; top: 50%; }
+.rd__glints i {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle, #FFF6D6, #D9B262 60%, rgba(217, 178, 98, 0));
+  opacity: 0;
+}
+.rsvp__done.is-live .rd__glints i { animation: glint 1.1s cubic-bezier(.22, .8, .24, 1) 1s both; }
+.rd__glints i:nth-child(1) { --a: 0deg; }   .rd__glints i:nth-child(2) { --a: 36deg; }
+.rd__glints i:nth-child(3) { --a: 72deg; }  .rd__glints i:nth-child(4) { --a: 108deg; }
+.rd__glints i:nth-child(5) { --a: 144deg; } .rd__glints i:nth-child(6) { --a: 180deg; }
+.rd__glints i:nth-child(7) { --a: 216deg; } .rd__glints i:nth-child(8) { --a: 252deg; }
+.rd__glints i:nth-child(9) { --a: 288deg; } .rd__glints i:nth-child(10) { --a: 324deg; }
+.rsvp__done.is-live .rd__glints i:nth-child(even) { animation-delay: 1.08s; }
+.rd__glints i:nth-child(even) { width: 4px; height: 4px; left: -2px; top: -2px; }
+@keyframes glint {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(-30px) scale(.4); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-66px) scale(1); }
+}
+.rd__thanks { margin: 1.23rem 0 0; padding: 0 .15em; font: 400 2.58rem/1.15 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.rd__note { margin: 0.67rem 0 0; max-width: 24.64rem; font: italic 500 1.18rem/1.5 'Cormorant Garamond', Georgia, serif; color: #6B5040; text-wrap: balance; }
+.rd__actions { margin-top: 1.46rem; display: flex; flex-direction: column; align-items: center; gap: 0.62rem; }
+.rd__link {
+  padding: 0.56rem 0.9rem; border: 0; background: none; cursor: pointer;
+  font: 600 0.83rem/1.3 'Cormorant Garamond', Georgia, serif; letter-spacing: .22em; text-transform: uppercase; color: #8A4A4C;
+  text-decoration: underline; text-decoration-color: rgba(138, 74, 76, .45); text-underline-offset: .35em;
+}
+.rd__link:hover { color: #5C4036; }
+.rd__link:focus-visible { outline: 2px solid #B8892F; outline-offset: 2px; border-radius: 4px; }
+.rd__link[hidden] { display: none; }
+.rd__status { min-height: 1.2em; margin: 0.45rem 0 0; font: italic 500 1.06rem/1.3 'Cormorant Garamond', Georgia, serif; color: #8C6A57; }
+.rsvp__done.is-live .rd__thanks, .rsvp__done.is-live .rd__note, .rsvp__done.is-live .rd__actions { animation: rise 1s cubic-bezier(.22, .8, .24, 1) both; }
+.rsvp__done.is-live .rd__thanks { animation-delay: .9s; }
+.rsvp__done.is-live .rd__note { animation-delay: 1.05s; }
+.rsvp__done.is-live .rd__actions { animation-delay: 1.2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* switching between the form and the thank-you: a soft fade */
+.rsvp__pane { transition: opacity .35s ease, transform .35s ease; }
+.rsvp__pane.is-leaving { opacity: 0; transform: translateY(-8px); }
+
+/* as it comes into view: the card rises in as one piece, then each line of the form in turn */
+.js .rsvp__card { opacity: 0; transform: translateY(26px); }
+.rsvp.is-shown .rsvp__card { opacity: 1; transform: none; transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.22, .8, .24, 1); }
+
+/* ---------- the ending (as in Ring Box) ----------
+   All centred, in a column as wide as the other pictures (--pw; cqw: 1% of it): the words first
+   ("Thank You", the words, a gold line, the names, the families, the date, Sweet Events), then the
+   picture (media/ending.webp, 941 × 1672, its sky warmed to the page's peach) pulled up under them,
+   so the lower words sit in its open sky: clear down to 36% (64cqw), where the rose arch starts,
+   between the rose vines on its sides (10% and 90% across). Its top fades into the page; it ends the page, as in Ring Box. Long
+   words are drawn a little smaller (--k, script.js). In the picture: the lanterns' flames 8.2% and
+   92.1% across, 83.5% down. */
+.ending {
+  position: relative; width: var(--pw); margin: 0 auto; container-type: inline-size;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding-top: 4cqw;
+}
+.ending__art { position: relative; width: 100%; aspect-ratio: 941 / 1672; margin-top: -54cqw; }
+.ending__pic {
+  display: block; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 26%);
+          mask-image: linear-gradient(transparent, #000 26%);
+}
+@media (min-aspect-ratio: 3/4) {
+  .ending__pic {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 26%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 26%);
+            mask-composite: intersect;
+  }
+}
+.ending__words {
+  position: relative; z-index: 2; width: 86cqw; max-height: 150cqw;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  --k: 1;
+}
+.ending__words > * { margin: 0; text-wrap: balance; }
+.ending__title { padding: 0 .15em; font: 400 calc(15.5cqw * var(--k))/1.05 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.ending__text { margin-top: calc(2.6cqw * var(--k)) !important; font: italic 500 calc(4.4cqw * var(--k))/1.5 'Cormorant Garamond', Georgia, serif; color: #6B5040; }
+.ending__rule {
+  position: relative; display: block; width: calc(32cqw * var(--k)); height: calc(2cqw * var(--k)); margin: calc(4.5cqw * var(--k)) 0 calc(3cqw * var(--k)) !important;
+  background: linear-gradient(90deg, rgba(182, 138, 85, 0), #B68A55 30%, rgba(182, 138, 85, .2) 44%, rgba(182, 138, 85, 0) 47%,
+                                     rgba(182, 138, 85, 0) 53%, rgba(182, 138, 85, .2) 56%, #B68A55 70%, rgba(182, 138, 85, 0)) 50% 50% / 100% 1px no-repeat;
+}
+.ending__rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: calc(1.3cqw * var(--k)); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(45deg); background: #C49A62; }
+.ending__names { margin-top: calc(1cqw * var(--k)) !important; padding: 0 .15em; font: 400 calc(9.2cqw * var(--k))/1.15 'Alex Brush', 'Cormorant Garamond', cursive; color: #8A4A4C; }
+.ending__line { margin-top: calc(1.6cqw * var(--k)) !important; font: 600 calc(2.8cqw * var(--k))/1.5 'Cormorant Garamond', Georgia, serif; letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; color: #A47A45; }
+.ending__date { margin-top: calc(1.2cqw * var(--k)) !important; font: italic 500 calc(4.3cqw * var(--k))/1.4 'Cormorant Garamond', Georgia, serif; color: #8C6A57; }
+.ending__made { margin-top: calc(5.5cqw * var(--k)) !important; font: 500 calc(3.5cqw * var(--k))/1.45 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; color: #8C6A57; }
+.ending__made a { font-weight: 700; color: #8A4A4C; text-decoration: none; border-bottom: 1px solid rgba(160, 122, 62, .45); }
+.ending__made a:focus-visible { outline: 2px solid #B8892F; outline-offset: 3px; border-radius: 2px; }
+
+/* the two lanterns glow, each flickering at its own pace (opacity only; the arch's flicker) */
+.ending__glow {
+  position: absolute; left: 8.2%; top: 83.5%; z-index: 1; width: 24cqw; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 220, 150, .75), rgba(255, 196, 120, .28) 45%, rgba(255, 196, 120, 0));
+  opacity: .7;
+}
+.ending__glow--r { left: 92.1%; }
+.ending.is-shown .ending__glow { animation: flicker 3.4s ease-in-out infinite; }
+.ending.is-shown .ending__glow--r { animation-duration: 4.1s; animation-delay: -1.3s; }
+
+/* pink petals drifting down from the roses on the arch, over the couple */
+.ending__petals { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.ending__petals i {
+  position: absolute; width: 2.3cqw; height: 1.6cqw; border-radius: 75% 0 75% 0;
+  background: linear-gradient(135deg, #FAD3CF, #EC9C9E);
+  opacity: 0;
+}
+.ending__petals i:nth-child(1) { left: 14%; top: 42%; }
+.ending__petals i:nth-child(2) { left: 30%; top: 40%; }
+.ending__petals i:nth-child(3) { left: 46%; top: 39%; }
+.ending__petals i:nth-child(4) { left: 62%; top: 41%; }
+.ending__petals i:nth-child(5) { left: 78%; top: 43%; }
+.ending__petals i:nth-child(6) { left: 22%; top: 50%; }
+.ending.is-shown .ending__petals i { animation: fall 12s linear infinite; }
+.ending.is-shown .ending__petals i:nth-child(2) { animation-duration: 14s; animation-delay: 3s; }
+.ending.is-shown .ending__petals i:nth-child(3) { animation-duration: 13s; animation-delay: 6.5s; }
+.ending.is-shown .ending__petals i:nth-child(4) { animation-duration: 11s; animation-delay: 1.5s; }
+.ending.is-shown .ending__petals i:nth-child(5) { animation-duration: 15s; animation-delay: 8.5s; }
+.ending.is-shown .ending__petals i:nth-child(6) { animation-duration: 12s; animation-delay: 4.8s; }
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: .9; }
+  50% { transform: translate(9cqw, 28cqw) rotate(170deg); }
+  85% { opacity: .75; }
+  100% { transform: translate(20cqw, 52cqw) rotate(330deg); opacity: 0; }
+}
+/* modest phones: half the petals */
+.mid .ending__petals i:nth-child(even) { display: none; }
+
+/* as it comes into view: the words rise in, as one piece */
+.js .ending__words { opacity: 0; transform: translateY(1.6cqw); }
+.ending.is-shown .ending__words { opacity: 1; transform: none; transition: opacity 1.1s ease .2s, transform 1.3s cubic-bezier(.22, .8, .24, 1) .2s; }
+
+/* ---------- the song's button (only when content.js has a song) ----------
+   a rose, swaying while the song plays */
+.music-btn {
+  position: fixed; z-index: 25;
+  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 46px; height: 46px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(176, 118, 110, .6); border-radius: 50%;
+  background: rgba(252, 244, 238, .94);
+  box-shadow: inset 0 0 0 3px rgba(252, 244, 238, .94), inset 0 0 0 4px rgba(176, 118, 110, .4), 0 4px 14px rgba(74, 46, 26, .16);
+}
+.music-btn[hidden] { display: none; }
+.music-btn svg { width: 26px; height: 26px; overflow: visible; transform-origin: 50% 80%; animation: sway 2.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.music-btn.is-off svg { animation: none; opacity: .5; }
+.music-btn:active { transform: scale(.94); }
+.music-btn:focus-visible { outline: 2px solid #B8892F; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .film__knock i, .film__hint, .music-btn svg, .invite.is-shown .invite__glow { animation: none; }
+  .invite__petals { display: none; }
+  .invite.is-shown .invite__words { transition: opacity .6s ease; transform: none; }
+  .film.is-written .film__details .fd { transition: opacity .6s ease; transition-delay: 0s; transform: none; }
+  .medal.is-shown .medal__hint { animation: none; }
+  .medal.is-shown .medal__hand { animation: none; opacity: 1; transform: rotate(-16deg); }
+  .medal.is-scratched .medal__hand { opacity: 0; }
+  .medal__petals { display: none; }
+  .venue.is-shown .venue__words { transition: opacity .6s ease; transform: none; }
+  .count.is-shown .count__art { transition: opacity .6s ease; transform: none; }
+  .ending.is-shown .ending__glow { animation: none; }
+  .ending__petals { display: none; }
+  .ending.is-shown .ending__words { transition: opacity .6s ease; transform: none; }
+  .rsvp.is-shown .rsvp__card { transition: opacity .6s ease; transform: none; }
+  .rf__glide, .rf__more, .rf__line, .rf__label { transition: none; }
+  .rsvp__done.is-live .rd__ring, .rsvp__done.is-live .rd__tick, .rsvp__done.is-live .rd__glints i,
+  .rsvp__done.is-live .rd__thanks, .rsvp__done.is-live .rd__note, .rsvp__done.is-live .rd__actions { animation: none; }
+  .medal.is-revealed .medal__piece::before { animation: none; }
+  .medal.is-shown .medal__art { transition: opacity .6s ease; transform: none; }
+}

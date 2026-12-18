@@ -56,51 +56,36 @@
     */
 
     :root {
-      --bg: #FAF7F3;
-      --bg-alt: #F2EDE7;
+      --bg: #FFFFFF;
+      --bg-alt: #FFFCFA;
       --fg: #2A1810;
-      --fg-muted: #6B5444;
-      --accent: #C4845A;
-      --gold: #B89A5C;
-      --border: #E0D5C8;
+      --fg-muted: #6E5444;
+      --accent: #D9733F;
+      --gold: #D4A23C;
+      --border: #F5E8DE;
       --card-bg: #FFFFFF;
-      --hero-bg: #1C0F08;
-      --hero-fg: #F5EFE6;
+      --card-shadow: 0 1px 3px rgba(42,24,16,0.05), 0 6px 18px rgba(217,115,63,0.07);
+      --card-shadow-hover: 0 4px 10px rgba(42,24,16,0.06), 0 14px 32px rgba(217,115,63,0.14);
+      --hero-bg: #FFFFFF;
+      --hero-fg: #2A1810;
+      --hero-muted: rgba(42,24,16,0.74);
+      --hero-faint: rgba(42,24,16,0.56);
+      --hero-line: rgba(217,115,63,0.45);
+      --hero-surface: #FFFFFF;
+      --hero-track: rgba(217,115,63,0.14);
+      --hero-gold: #B8742A;
+      --hero-glow-1: rgba(255,127,102,0.14);
+      --hero-glow-2: rgba(255,214,120,0.14);
+      --nav-bg: rgba(255,255,255,0.92);
       --ff-display: 'Cormorant Garamond', Georgia, serif;
       --ff-body: 'Inter', system-ui, sans-serif;
+      color-scheme: light;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #1A1108;
-        --bg-alt: #221508;
-        --fg: #F5EFE6;
-        --fg-muted: #B0A090;
-        --accent: #D4956A;
-        --gold: #C8AA6C;
-        --border: #3A2C20;
-        --card-bg: #251C14;
-        --hero-bg: #0D0803;
-        --hero-fg: #F5EFE6;
-        color-scheme: dark;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #1A1108;
-      --bg-alt: #221508;
-      --fg: #F5EFE6;
-      --fg-muted: #B0A090;
-      --accent: #D4956A;
-      --gold: #C8AA6C;
-      --border: #3A2C20;
-      --card-bg: #251C14;
-      --hero-bg: #0D0803;
-      --hero-fg: #F5EFE6;
-      color-scheme: dark;
-    }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
     body {
       background: var(--bg);
       color: var(--fg);
@@ -117,15 +102,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 247, 243, 0.94);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 0 24px;
     }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) nav { background: rgba(26,17,8,0.94); }
-    }
-    :root[data-theme="dark"] nav { background: rgba(26,17,8,0.94); }
 
     .nav-inner {
       max-width: 1200px;
@@ -176,7 +157,18 @@
       transition: opacity 0.2s;
     }
     .nav-cta:hover { opacity: 0.88; }
-    @media (max-width: 700px) { .nav-links { display: none; } }
+    @media (max-width: 700px) { .nav-links { display: none; } .nav-inner { justify-content: space-between; gap: 12px; } }
+    @media (max-width: 480px) {
+      nav { padding: 0 16px; }
+      .nav-logo { font-size: 22px; }
+      .nav-cta { padding: 9px 14px; }
+      .nav-cta-long { display: none; }
+      .hero { padding: 56px 18px 48px; }
+      .hero-actions > a { flex: 1 1 100%; justify-content: center; }
+      .sticky-bar { padding: 10px 16px; flex-wrap: nowrap; gap: 12px; }
+      .sticky-text { font-size: 12px; line-height: 1.35; min-width: 0; }
+      .sticky-bar .btn-primary { flex-shrink: 0; }
+    }
 
     /* ===== HERO ===== */
     .hero {
@@ -191,8 +183,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 72% 40%, rgba(196,132,90,0.16) 0%, transparent 55%),
-        radial-gradient(ellipse at 15% 85%, rgba(184,154,92,0.10) 0%, transparent 50%);
+        radial-gradient(ellipse at 72% 40%, var(--hero-glow-1) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 85%, var(--hero-glow-2) 0%, transparent 50%);
       pointer-events: none;
     }
     .hero-inner {
@@ -210,7 +202,7 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--hero-gold);
       margin-bottom: 20px;
     }
     h1.hero-title {
@@ -224,12 +216,12 @@
     }
     h1.hero-title em {
       font-style: italic;
-      color: var(--gold);
+      color: var(--hero-gold);
     }
     .hero-sub {
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(245,239,230,0.72);
+      color: var(--hero-muted);
       max-width: 440px;
       margin-bottom: 36px;
     }
@@ -255,21 +247,21 @@
       align-items: center;
       gap: 8px;
       padding: 14px 28px;
-      border: 1px solid rgba(245,239,230,0.28);
+      border: 1px solid var(--hero-line);
       color: var(--hero-fg);
       border-radius: 6px;
       font-size: 15px;
       font-weight: 400;
       transition: background 0.2s;
     }
-    .btn-ghost:hover { background: rgba(255,255,255,0.07); }
+    .btn-ghost:hover { background: var(--hero-surface); }
     .hero-meta {
       display: flex;
       gap: 24px;
       margin-top: 28px;
       flex-wrap: wrap;
     }
-    .hero-meta-item { font-size: 13px; color: rgba(245,239,230,0.55); }
+    .hero-meta-item { font-size: 13px; color: var(--hero-faint); }
     .hero-meta-item strong { color: var(--hero-fg); font-weight: 500; }
 
     /* Hero preview collage */
@@ -284,7 +276,8 @@
       border-radius: 10px;
       overflow: hidden;
       position: relative;
-      background: rgba(255,255,255,0.05);
+      background: var(--hero-surface);
+      box-shadow: 0 12px 30px rgba(217,115,63,0.18);
     }
     .hero-card:first-child {
       grid-row: 1 / 3;
@@ -308,7 +301,7 @@
       text-transform: uppercase;
     }
     @media (max-width: 860px) {
-      .hero-inner { grid-template-columns: 1fr; }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .hero-visual { display: none; }
     }
 
@@ -441,7 +434,7 @@
     /* ===== DESIGN GRID ===== */
     .designs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
       gap: 22px;
     }
     .design-card {
@@ -449,11 +442,12 @@
       overflow: hidden;
       background: var(--card-bg);
       border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
       transition: transform 0.22s, box-shadow 0.22s;
     }
     .design-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.09);
+      box-shadow: var(--card-shadow-hover);
     }
     .design-card[style*="display: none"] { display: none !important; }
 
@@ -586,7 +580,7 @@
     /* ===== HOW IT WORKS ===== */
     .steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 32px;
     }
     .step { display: flex; flex-direction: column; gap: 12px; }
@@ -612,7 +606,7 @@
     /* ===== FEATURES ===== */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
       gap: 18px;
     }
     .feature-card {
@@ -620,6 +614,7 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card-bg);
+      box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -646,14 +641,14 @@
       gap: 60px;
       align-items: center;
     }
-    @media (max-width: 860px) { .rsvp-inner { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .rsvp-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 
     .rsvp-eyebrow {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(196,132,90,0.75);
+      color: var(--accent);
       margin-bottom: 10px;
     }
     h2.rsvp-title {
@@ -666,7 +661,7 @@
     }
     .rsvp-sub {
       font-size: 15px;
-      color: rgba(245,239,230,0.65);
+      color: var(--hero-muted);
       line-height: 1.65;
       margin-bottom: 28px;
     }
@@ -675,7 +670,7 @@
     .rsvp-num {
       width: 28px; height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(196,132,90,0.45);
+      border: 1px solid var(--hero-line);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -685,12 +680,12 @@
       font-weight: 600;
     }
     .rsvp-step-text strong { font-size: 14px; font-weight: 500; display: block; margin-bottom: 2px; }
-    .rsvp-step-text span { font-size: 13px; color: rgba(245,239,230,0.55); }
+    .rsvp-step-text span { font-size: 13px; color: var(--hero-faint); }
 
     /* Dashboard mock */
     .dash-mock {
-      background: rgba(255,255,255,0.045);
-      border: 1px solid rgba(255,255,255,0.09);
+      background: var(--hero-surface);
+      border: 1px solid var(--hero-line);
       border-radius: 16px;
       padding: 24px;
     }
@@ -699,7 +694,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(245,239,230,0.4);
+      color: var(--hero-faint);
       margin-bottom: 20px;
     }
     .dash-big {
@@ -709,23 +704,23 @@
       color: var(--hero-fg);
       line-height: 1;
     }
-    .dash-lbl { font-size: 12px; color: rgba(245,239,230,0.45); margin: 4px 0 20px; }
+    .dash-lbl { font-size: 12px; color: var(--hero-faint); margin: 4px 0 20px; }
     .dash-bars { display: flex; flex-direction: column; gap: 9px; }
     .dash-row { display: flex; align-items: center; gap: 10px; }
-    .dash-name { font-size: 12px; color: rgba(245,239,230,0.55); width: 70px; flex-shrink: 0; }
+    .dash-name { font-size: 12px; color: var(--hero-faint); width: 70px; flex-shrink: 0; }
     .dash-track {
       flex: 1; height: 5px;
-      background: rgba(255,255,255,0.07);
+      background: var(--hero-track);
       border-radius: 3px;
       overflow: hidden;
     }
     .dash-fill { height: 100%; border-radius: 3px; background: var(--accent); }
-    .dash-val { font-size: 11px; color: rgba(245,239,230,0.45); width: 26px; text-align: right; flex-shrink: 0; }
+    .dash-val { font-size: 11px; color: var(--hero-faint); width: 26px; text-align: right; flex-shrink: 0; }
 
     /* ===== PRICING ===== */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 20px;
       max-width: 740px;
     }
@@ -734,6 +729,7 @@
       border-radius: 16px;
       border: 1.5px solid var(--border);
       background: var(--card-bg);
+      box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
     }
@@ -866,7 +862,7 @@
     .footer-inner { max-width: 1200px; margin: 0 auto; }
     .footer-top {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr;
       gap: 40px;
       margin-bottom: 44px;
     }
@@ -912,10 +908,10 @@
       align-items: center;
       gap: 16px;
       z-index: 90;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-top: 1px solid var(--hero-line);
       flex-wrap: wrap;
     }
-    .sticky-text { font-size: 13px; color: rgba(245,239,230,0.7); }
+    .sticky-text { font-size: 13px; color: var(--hero-muted); }
     .sticky-text strong { color: var(--hero-fg); }
   </style>
 </head>
@@ -939,7 +935,7 @@
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="nav-cta" href="https://wa.me/919173239594">Order on WhatsApp</a>
+    <a class="nav-cta" href="https://wa.me/919173239594">Order<span class="nav-cta-long"> on WhatsApp</span></a>
   </div>
 </nav>
 
@@ -962,15 +958,15 @@
     </div>
     <div class="hero-visual">
       <div class="hero-card">
-        <img src="/mangalweds/assets/previews/rajmahal.jpg" alt="Rajmahal wedding invitation" loading="eager">
+        <img src="/shared/previews/rajmahal.jpg" alt="Rajmahal wedding invitation" loading="eager">
         <div class="hero-card-label">Rajmahal · Wedding</div>
       </div>
       <div class="hero-card">
-        <img src="/shubhweds/assets/previews/template-1-800.webp" alt="Grand Entrance wedding invitation" loading="eager">
+        <img src="/shared/previews/grand-entrance.webp" alt="Grand Entrance wedding invitation" loading="eager">
         <div class="hero-card-label">Grand Entrance</div>
       </div>
       <div class="hero-card">
-        <img src="/dreamyvibes/assets/cards/blossom-palace-540.webp" alt="Blossom Palace wedding invitation" loading="eager">
+        <img src="/shared/previews/blossom-palace.webp" alt="Blossom Palace wedding invitation" loading="eager">
         <div class="hero-card-label">Blossom Palace</div>
       </div>
     </div>
@@ -1001,27 +997,6 @@
   </div>
 </div>
 
-<!-- =========== BRANDS =========== -->
-<div class="brands-strip">
-  <div class="brands-inner">
-    <p class="brands-label">Designs from our family of invitation studios</p>
-    <div class="brands-row">
-      <a href="/mangalweds" class="brand-pill">
-        <span class="brand-dot" style="background:#C4845A"></span>
-        <span>Mangal Weds</span>
-      </a>
-      <a href="/shubhweds" class="brand-pill">
-        <span class="brand-dot" style="background:#2D7A4F"></span>
-        <span>Shubh Weds</span>
-      </a>
-      <a href="/dreamyvibes" class="brand-pill">
-        <span class="brand-dot" style="background:#5A7ABF"></span>
-        <span>Dreamy Vibes</span>
-      </a>
-    </div>
-  </div>
-</div>
-
 <!-- =========== DESIGN COLLECTION =========== -->
 <section class="section" id="designs">
   <div class="section-inner">
@@ -1042,17 +1017,16 @@
       <!-- ---- Mangal Weds ---- -->
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-royal">
-          <img src="/mangalweds/assets/previews/rajmahal.jpg" alt="Rajmahal" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/rajmahal.jpg" alt="Rajmahal" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Rajmahal</div>
           <div class="design-desc">Flagship film — silk bow, golden gates and palace hall</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/rajmahal/" class="btn-sm outline">Preview</a>
+              <a href="/templates/rajmahal/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Rajmahal%20design%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1061,17 +1035,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-floral">
-          <img src="/mangalweds/assets/previews/royal.jpg" alt="Royal Rajasthan" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/royal.jpg" alt="Royal Rajasthan" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Royal Rajasthan</div>
           <div class="design-desc">Maroon &amp; gold palace with boarding-pass RSVP, falling petals</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/royal/" class="btn-sm outline">Preview</a>
+              <a href="/templates/royal/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Royal%20Rajasthan%20design%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1080,17 +1053,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-story">
-          <img src="/mangalweds/assets/previews/kitaab.jpg" alt="Shaadi Ki Kitaab" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/kitaab.jpg" alt="Shaadi Ki Kitaab" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Shaadi ki Kitaab</div>
           <div class="design-desc">Velvet book that opens into a pop-up palace</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/kitaab/" class="btn-sm outline">Preview</a>
+              <a href="/templates/kitaab/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Shaadi%20ki%20Kitaab%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1099,17 +1071,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-south">
-          <img src="/mangalweds/assets/previews/temple.jpg" alt="South Indian Temple" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/temple.jpg" alt="South Indian Temple" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">South Indian Temple</div>
           <div class="design-desc">Turmeric, jasmine, banana leaf, kolam — a traditional welcome</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/temple/" class="btn-sm outline">Preview</a>
+              <a href="/templates/temple/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=South%20Indian%20Temple%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1118,17 +1089,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-pastel">
-          <img src="/mangalweds/assets/previews/pastel.jpg" alt="Pastel Floral" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/pastel.jpg" alt="Pastel Floral" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Pastel Floral</div>
           <div class="design-desc">Blush, sage and ivory — tap-to-open envelope</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/pastel/" class="btn-sm outline">Preview</a>
+              <a href="/templates/pastel/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Pastel%20Floral%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1137,17 +1107,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-devot">
-          <img src="/mangalweds/assets/previews/vrindavan.jpg" alt="Vrindavan" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/vrindavan.jpg" alt="Vrindavan" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Vrindavan</div>
           <div class="design-desc">Radha Krishna theme with bansuri, flower swing and matki</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/vrindavan/" class="btn-sm outline">Preview</a>
+              <a href="/templates/vrindavan/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Vrindavan%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1156,17 +1125,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-garden">
-          <img src="/mangalweds/assets/previews/rosegarden.jpg" alt="Rose Garden" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/rosegarden.jpg" alt="Rose Garden" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Rose Garden</div>
           <div class="design-desc">Blush and sage — roses bloom on every scroll</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/rosegarden/" class="btn-sm outline">Preview</a>
+              <a href="/templates/rosegarden/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Rose%20Garden%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1175,17 +1143,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-sikh">
-          <img src="/mangalweds/assets/previews/bengali.jpg" alt="Shubho Bibaho" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/bengali.jpg" alt="Shubho Bibaho" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge sikh">Bengali</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Shubho Bibaho</div>
           <div class="design-desc">Red-and-white saree style, paan leaves, alpana, conch</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/bengali/" class="btn-sm outline">Preview</a>
+              <a href="/templates/bengali/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Shubho%20Bibaho%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1194,17 +1161,16 @@
 
       <div class="design-card" data-tags="baby">
         <div class="design-thumb t-baby">
-          <img src="/mangalweds/assets/previews/blessings.jpg" alt="Little Blessings" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/blessings.jpg" alt="Little Blessings" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge baby">Baby Shower</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Little Blessings</div>
           <div class="design-desc">Soft watercolour — nursery doors, clothesline, toy train</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/blessings/" class="btn-sm outline">Preview</a>
+              <a href="/templates/blessings/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Little%20Blessings%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1213,17 +1179,16 @@
 
       <div class="design-card" data-tags="baby">
         <div class="design-thumb t-devot">
-          <img src="/mangalweds/assets/previews/pichwai.jpg" alt="Pichwai Blessings" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/pichwai.jpg" alt="Pichwai Blessings" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge baby">Baby Shower</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Mangal Weds</div>
           <div class="design-name">Pichwai Blessings</div>
           <div class="design-desc">Temple doors, kamadhenu cows, cradle, lotuses</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/mangalweds/design/pichwai/" class="btn-sm outline">Preview</a>
+              <a href="/templates/pichwai/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Pichwai%20Blessings%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1233,17 +1198,16 @@
       <!-- ---- Shubh Weds ---- -->
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-floral">
-          <img src="/shubhweds/assets/previews/template-1-800.webp" alt="Grand Entrance" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/grand-entrance.webp" alt="Grand Entrance" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Shubh Weds</div>
           <div class="design-name">Grand Entrance</div>
           <div class="design-desc">Cinematic welcome through floral doors, with your photos and films</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,499</s></div>
             <div class="design-actions">
-              <a href="/shubhweds/demo/template-1/" class="btn-sm outline">Preview</a>
+              <a href="/templates/grand-entrance/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Grand%20Entrance%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1252,17 +1216,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-palace">
-          <img src="/shubhweds/assets/previews/template-2-800.webp" alt="Palace Story" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/palace-story.webp" alt="Palace Story" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Shubh Weds</div>
           <div class="design-name">Palace Story</div>
           <div class="design-desc">Watercolour palace and floating lanterns — a love story in every scroll</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,499</s></div>
             <div class="design-actions">
-              <a href="/shubhweds/demo/template-2/" class="btn-sm outline">Preview</a>
+              <a href="/templates/palace-story/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Palace%20Story%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1271,17 +1234,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-golden">
-          <img src="/shubhweds/assets/previews/template-3-800.webp" alt="Golden Journey" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/golden-journey.webp" alt="Golden Journey" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Shubh Weds</div>
           <div class="design-name">Golden Journey</div>
           <div class="design-desc">A film-like opening through the places where your story began</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,499</s></div>
             <div class="design-actions">
-              <a href="/shubhweds/demo/template-3/" class="btn-sm outline">Preview</a>
+              <a href="/templates/golden-journey/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Golden%20Journey%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1290,17 +1252,16 @@
 
       <div class="design-card" data-tags="wedding new">
         <div class="design-thumb t-story">
-          <img src="/shubhweds/assets/previews/template-4-800.webp" alt="Fairytale Shaadi" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/fairytale-shaadi.webp" alt="Fairytale Shaadi" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge new">New</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Shubh Weds</div>
           <div class="design-name">Fairytale Shaadi</div>
           <div class="design-desc">A storybook opens into a pop-up palace — a little book for every ceremony</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,499</s></div>
             <div class="design-actions">
-              <a href="/shubhweds/demo/template-4/" class="btn-sm outline">Preview</a>
+              <a href="/templates/fairytale-shaadi/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Fairytale%20Shaadi%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1309,17 +1270,16 @@
 
       <div class="design-card" data-tags="wedding new">
         <div class="design-thumb t-garden">
-          <img src="/shubhweds/assets/previews/template-6-800.webp" alt="Garden Doors" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/garden-doors.webp" alt="Garden Doors" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge new">New</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Shubh Weds</div>
           <div class="design-name">Garden Doors</div>
           <div class="design-desc">Carved doors open onto a rose garden as your names write across the sky</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,499</s></div>
             <div class="design-actions">
-              <a href="/shubhweds/demo/template-6/" class="btn-sm outline">Preview</a>
+              <a href="/templates/garden-doors/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Garden%20Doors%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1328,17 +1288,16 @@
 
       <div class="design-card" data-tags="wedding new">
         <div class="design-thumb t-moonlit">
-          <img src="/shubhweds/assets/previews/template-7-800.webp" alt="Moonlight Mahal" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/moonlight-mahal.webp" alt="Moonlight Mahal" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge new">New</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Shubh Weds</div>
           <div class="design-name">Moonlight Mahal</div>
           <div class="design-desc">Blue-pottery doors onto a moonlit marble courtyard with diyas on the water</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,499</s></div>
             <div class="design-actions">
-              <a href="/shubhweds/demo/template-7/" class="btn-sm outline">Preview</a>
+              <a href="/templates/moonlight-mahal/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Moonlight%20Mahal%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1347,17 +1306,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-sikh">
-          <img src="/shubhweds/assets/previews/template-5-800.webp" alt="Anand Karaj" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/anand-karaj.webp" alt="Anand Karaj" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge sikh">Sikh &amp; Punjabi</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Shubh Weds</div>
           <div class="design-name">Anand Karaj</div>
           <div class="design-desc">Harmandir Sahib, Ik Onkar and Gurbani — made for Sikh and Punjabi weddings</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,499</s></div>
             <div class="design-actions">
-              <a href="/shubhweds/demo/template-5/" class="btn-sm outline">Preview</a>
+              <a href="/templates/anand-karaj/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Anand%20Karaj%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1367,17 +1325,16 @@
       <!-- ---- Dreamy Vibes ---- -->
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-floral">
-          <img src="/dreamyvibes/assets/cards/blossom-palace-540.webp" alt="Blossom Palace" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/blossom-palace.webp" alt="Blossom Palace" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Blossom Palace</div>
           <div class="design-desc">A floral palace in full bloom — romantic and timeless</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/blossom-palace/" class="btn-sm outline">Preview</a>
+              <a href="/templates/blossom-palace/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Blossom%20Palace%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1386,17 +1343,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-south">
-          <img src="/dreamyvibes/assets/cards/dwarkadhish-540.webp" alt="Dwarkadhish" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/dwarkadhish.webp" alt="Dwarkadhish" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Dwarkadhish</div>
           <div class="design-desc">Divine blessings of Dwarkadhish — regal and devotional</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/dwarkadhish/" class="btn-sm outline">Preview</a>
+              <a href="/templates/dwarkadhish/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Dwarkadhish%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1405,17 +1361,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-devot">
-          <img src="/dreamyvibes/assets/cards/gauri-shankar-540.webp" alt="Gauri Shankar" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/gauri-shankar.webp" alt="Gauri Shankar" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Gauri Shankar</div>
           <div class="design-desc">Blessed by Shiv &amp; Parvati — sacred and elegant</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/gauri-shankar/" class="btn-sm outline">Preview</a>
+              <a href="/templates/gauri-shankar/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Gauri%20Shankar%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1424,17 +1379,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-moonlit">
-          <img src="/dreamyvibes/assets/cards/moonlit-vows-540.webp" alt="Moonlit Vows" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/moonlit-vows.webp" alt="Moonlit Vows" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Moonlit Vows</div>
           <div class="design-desc">Vows made under a moonlit sky — ethereal and dreamy</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/moonlit-vows/" class="btn-sm outline">Preview</a>
+              <a href="/templates/moonlit-vows/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Moonlit%20Vows%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1443,17 +1397,14 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-garden">
-          <img src="/dreamyvibes/assets/cards/rose-arbour-540.webp" alt="Rose Arbour" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Rose Arbour</div>
           <div class="design-desc">Through a rose arbour into a garden of love</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/#collection" class="btn-sm outline">Preview designs</a>
               <a href="https://wa.me/919173239594?text=Rose%20Arbour%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1462,17 +1413,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-royal">
-          <img src="/dreamyvibes/assets/cards/padharo-sa-540.webp" alt="Padharo Sa" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/padharo-sa.webp" alt="Padharo Sa" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Padharo Sa</div>
           <div class="design-desc">A royal Rajasthani welcome — regal and warm</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/padharo-sa/" class="btn-sm outline">Preview</a>
+              <a href="/templates/padharo-sa/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Padharo%20Sa%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1481,17 +1431,14 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-terra">
-          <img src="/dreamyvibes/assets/cards/terracotta-sun-540.webp" alt="Terracotta Sun" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Terracotta Sun</div>
           <div class="design-desc">Warm earthy tones — the glow of a golden sunset</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/#collection" class="btn-sm outline">Preview designs</a>
               <a href="https://wa.me/919173239594?text=Terracotta%20Sun%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1500,17 +1447,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-emerald">
-          <img src="/dreamyvibes/assets/cards/emerald-jharokha-540.webp" alt="Emerald Jharokha" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/emerald-jharokha.webp" alt="Emerald Jharokha" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Emerald Jharokha</div>
           <div class="design-desc">A jewelled Jharokha window in deep emerald and gold</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/emerald-jharokha/" class="btn-sm outline">Preview</a>
+              <a href="/templates/emerald-jharokha/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Emerald%20Jharokha%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1519,17 +1465,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-south">
-          <img src="/dreamyvibes/assets/cards/srinivasa-kalyanam-540.webp" alt="Srinivasa Kalyanam" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/srinivasa-kalyanam.webp" alt="Srinivasa Kalyanam" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Srinivasa Kalyanam</div>
           <div class="design-desc">Divine blessings of Lord Venkateswara for a sacred union</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/srinivasa-kalyanam/" class="btn-sm outline">Preview</a>
+              <a href="/templates/srinivasa-kalyanam/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Srinivasa%20Kalyanam%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1538,17 +1483,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-floral">
-          <img src="/dreamyvibes/assets/cards/ambari-540.webp" alt="Ambari" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/ambari.webp" alt="Ambari" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Wedding</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Ambari</div>
           <div class="design-desc">A royal elephant procession — majestic and celebratory</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/wedding/ambari/" class="btn-sm outline">Preview</a>
+              <a href="/templates/ambari/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Ambari%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1557,17 +1501,16 @@
 
       <div class="design-card" data-tags="wedding">
         <div class="design-thumb t-floral">
-          <img src="/dreamyvibes/assets/cards/ring-box-540.webp" alt="Ring Box" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/ring-box.webp" alt="Ring Box" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge">Engagement</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Ring Box</div>
           <div class="design-desc">A velvet ring box opens to reveal your engagement invitation</div>
           <div class="design-footer">
             <div class="design-price">₹1,799 <s>₹2,100</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/engagement/ring-box/" class="btn-sm outline">Preview</a>
+              <a href="/templates/ring-box/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Ring%20Box%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1576,17 +1519,16 @@
 
       <div class="design-card" data-tags="home">
         <div class="design-thumb t-home">
-          <img src="/dreamyvibes/assets/cards/house-warming-540.webp" alt="Griha Pravesh" loading="lazy" onerror="this.style.display='none'">
+          <img src="/shared/previews/house-warming.webp" alt="Griha Pravesh" loading="lazy" onerror="this.style.display='none'">
           <span class="design-badge home">House Warming</span>
         </div>
         <div class="design-body">
-          <div class="design-source">Dreamy Vibes</div>
           <div class="design-name">Griha Pravesh</div>
           <div class="design-desc">A sacred housewarming invitation — auspicious and beautiful</div>
           <div class="design-footer">
             <div class="design-price">₹999 <s>₹1,299</s></div>
             <div class="design-actions">
-              <a href="/dreamyvibes/templates/home_warming/template-1/" class="btn-sm outline">Preview</a>
+              <a href="/templates/house-warming/" class="btn-sm outline">Preview</a>
               <a href="https://wa.me/919173239594?text=Griha%20Pravesh%20order" class="btn-sm filled">Order</a>
             </div>
           </div>
@@ -1596,12 +1538,8 @@
     </div>
 
     <div class="show-more-wrap">
-      <p style="font-size:13px;color:var(--fg-muted);margin-bottom:12px;">Showing 24 of 35 designs — browse the full collection on each brand's website.</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="/mangalweds" class="btn-outline-lg">Mangal Weds →</a>
-        <a href="/shubhweds" class="btn-outline-lg">Shubh Weds →</a>
-        <a href="/dreamyvibes" class="btn-outline-lg">Dreamy Vibes →</a>
-      </div>
+      <p style="font-size:13px;color:var(--fg-muted);margin-bottom:12px;">Showing 24 of 35 designs — message us to see the full collection.</p>
+      <a href="https://wa.me/919173239594?text=Hi!%20Please%20share%20the%20full%20design%20collection" class="btn-outline-lg">Ask for the full collection on WhatsApp →</a>
     </div>
   </div>
 </section>
@@ -1816,7 +1754,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">What link do we get? <span class="faq-icon">+</span></button>
-        <div class="faq-a">A free personalised link such as mangalweds.in/priya-rohan/. Want your own domain? We can set it up at cost — usually ₹800–1,200 per year for the domain registration. Just ask.</div>
+        <div class="faq-a">A free personalised link such as sweetevents.in/priya-rohan/. Want your own domain? We can set it up at cost — usually ₹800–1,200 per year for the domain registration. Just ask.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Can we make changes after launch? <span class="faq-icon">+</span></button>
@@ -1864,14 +1802,6 @@
         </div>
       </div>
       <div>
-        <div class="footer-col-title">Our Studios</div>
-        <ul class="footer-links">
-          <li><a href="/mangalweds">mangalweds.in</a></li>
-          <li><a href="/shubhweds">shubhweds.in</a></li>
-          <li><a href="/dreamyvibes">dreamyvibes.in</a></li>
-        </ul>
-      </div>
-      <div>
         <div class="footer-col-title">Navigate</div>
         <ul class="footer-links">
           <li><a href="#designs">Designs</a></li>
@@ -1893,11 +1823,6 @@
     </div>
     <div class="footer-bottom">
       <div class="footer-copy">© 2026 Sweet Events. Sample names and photos in demos are for illustration only.</div>
-      <div class="footer-sites">
-        <a href="/mangalweds">mangalweds.in</a>
-        <a href="/shubhweds">shubhweds.in</a>
-        <a href="/dreamyvibes">dreamyvibes.in</a>
-      </div>
     </div>
   </div>
 </footer>

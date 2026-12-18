@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anannya &amp; Shivam · Engagement</title>
+<!-- the Sweet Events logo in the browser tab, the same on every page of the site -->
+<link rel="icon" href="/favicon.svg" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EBD6C1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Alex+Brush&amp;display=swap" rel="stylesheet">
+<link fetchpriority="high" rel="preload" as="image" href="media/film-first.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main>
+<!-- The opening film (10 s): tap, the carved garden doors open onto the rose terrace, the couple
+     dance, and the film stops on its last frame, the two of them under the rose arch.
+     From 0:07 the names are written into the sky above them (script.js, NAMES_AT). -->
+<section class="film" id="home" aria-label="Opening">
+  <!-- wide screens only: the film's own picture, softly blurred, fills the sides (style.css) -->
+  <div class="film__side" aria-hidden="true"><i></i><i></i></div>
+  <div class="film__stage">
+    <img fetchpriority="high" class="film__still film__still--first" src="media/film-first.webp" alt="" decoding="async">
+    <video class="film__video" id="film" muted playsinline preload="none" poster="media/film-first.webp" aria-hidden="true" tabindex="-1">
+      <source src="media/film.mp4" type="video/mp4">
+      <source src="media/film.webm" type="video/webm">
+    </video>
+    <img fetchpriority="low" class="film__still film__still--last" src="media/film-last.webp" alt="A young couple dancing on a rose terrace under an arch of climbing roses, lanterns on either side" decoding="async">
+    <!-- a soft glow round the door handles: where to tap -->
+    <span class="film__knock" aria-hidden="true"><i></i><i></i></span>
+    <p class="film__hint" aria-hidden="true">Tap to open</p>
+
+    <!-- a soft cream haze in the sky, so the names read clearly on the blue -->
+    <span class="film__haze" aria-hidden="true"></span>
+    <!-- written into the sky above the couple (from content.js, by script.js):
+         each name with their family under it, "&" between them -->
+    <div class="film__details" id="details"></div>
+  </div>
+  <button class="film__tap" type="button" id="open" aria-label="Open the invitation"></button>
+  <!-- appears in the top-right corner once the film is playing; goes straight to the last frame -->
+  <button class="film__skip" type="button" id="skip">Skip</button>
+</section>
+
+<!-- After the film: the page scrolls on. Scrolling is locked until the names are being written (script.js). -->
+<div class="scroller" id="invitation">
+  <!-- The invitation under the Mughal arch (media/invite.webp, 941 × 1672): roses climbing the arch,
+       a lantern glowing on the balustrade, the river and its pavilions beyond. Inside the arch: the
+       heading, the words, then each name with their family (from content.js, by script.js). -->
+  <section class="invite" id="couple" aria-label="The invitation">
+    <div class="invite__art">
+      <img class="invite__pic" src="media/invite.webp" alt="" width="941" height="1672" decoding="async" loading="lazy">
+      <!-- the lantern's flame, flickering warmly -->
+      <span class="invite__glow" aria-hidden="true"></span>
+      <!-- a few petals drifting down from the roses at the top of the arch -->
+      <span class="invite__petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <div class="invite__words" id="card"></div>
+    </div>
+  </section>
+
+  <!-- the rest of the page, after the arch (on the page's floral parchment, style.css) -->
+  <div class="temple">
+  <!-- The date, under a gold locket cover (media/locket-cover.webp) in the round gold medallion
+       (media/medallion.webp): scratch the gold away and the date shows (from content.js, by
+       script.js), as in Ring Box. -->
+  <section class="medal" id="date" aria-label="The date">
+    <div class="medal__art">
+      <p class="medal__eyebrow" id="medal-eyebrow"></p>
+      <h2 class="medal__title" id="medal-title"></h2>
+      <span class="medal__rule" aria-hidden="true"></span>
+      <div class="medal__piece">
+        <div class="medal__date" id="medal-date"></div>
+        <canvas class="medal__foil" id="medal-foil" width="720" height="720" tabindex="0" role="button"></canvas>
+        <img class="medal__frame" src="media/medallion.webp" alt="" decoding="async" loading="lazy">
+        <!-- a hand rubbing the gold: where to scratch (gone at the first scratch) -->
+        <img class="medal__hand" src="media/hand.webp" alt="" aria-hidden="true" decoding="async" loading="lazy">
+        <!-- once the date shows: a burst of petals out of the middle (as in Blossom Palace) -->
+        <div class="medal__petals" id="medal-petals" aria-hidden="true"></div>
+      </div>
+      <p class="medal__hint" id="medal-hint"></p>
+    </div>
+  </section>
+
+  <!-- When and where (media/portrait.webp, 993 × 1947): a tall cream Mughal arch in gold and rose
+       lines with a gold crest at its top; at its foot he kneels to put the ring on her finger, a sofa,
+       roses and two lanterns behind them. The day, time and place are written in the arch's open
+       space above them (from content.js, by script.js). -->
+  <section class="venue" id="venue" aria-label="When and where">
+    <div class="venue__art">
+      <img class="venue__pic" src="media/portrait.webp" alt="He kneels to put the ring on her finger, under a tall cream Mughal arch" width="993" height="1947" decoding="async" loading="lazy">
+      <!-- the arch's frame, drawn (so it stays crisp and even at any size): one line, its middle,
+           drawn three times: gold, cream over it, then red down the middle -->
+      <svg class="venue__frame" viewBox="0 0 993 1947" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="vf vf--gold" d="M17.0 1930.0 L17.0 566.0 C17.0 447.3 53.3 351.0 98.0 351.0 C98.0 295.2 141.0 250.0 194.0 250.0 C194.0 200.8 245.0 161.0 308.0 161.0 C308.0 118.5 354.6 84.0 412.0 84.0 C438.0 84.0 478.9 48.6 495.5 23.6 C512.1 48.6 553.0 84.0 579.0 84.0 C636.4 84.0 683.0 118.5 683.0 161.0 C746.0 161.0 797.0 200.8 797.0 250.0 C850.0 250.0 893.0 295.2 893.0 351.0 C937.7 351.0 974.0 447.3 974.0 566.0 L974.0 1930.0 Z"/>
+        <path class="vf vf--cream" d="M17.0 1930.0 L17.0 566.0 C17.0 447.3 53.3 351.0 98.0 351.0 C98.0 295.2 141.0 250.0 194.0 250.0 C194.0 200.8 245.0 161.0 308.0 161.0 C308.0 118.5 354.6 84.0 412.0 84.0 C438.0 84.0 478.9 48.6 495.5 23.6 C512.1 48.6 553.0 84.0 579.0 84.0 C636.4 84.0 683.0 118.5 683.0 161.0 C746.0 161.0 797.0 200.8 797.0 250.0 C850.0 250.0 893.0 295.2 893.0 351.0 C937.7 351.0 974.0 447.3 974.0 566.0 L974.0 1930.0 Z"/>
+        <path class="vf vf--red" d="M17.0 1930.0 L17.0 566.0 C17.0 447.3 53.3 351.0 98.0 351.0 C98.0 295.2 141.0 250.0 194.0 250.0 C194.0 200.8 245.0 161.0 308.0 161.0 C308.0 118.5 354.6 84.0 412.0 84.0 C438.0 84.0 478.9 48.6 495.5 23.6 C512.1 48.6 553.0 84.0 579.0 84.0 C636.4 84.0 683.0 118.5 683.0 161.0 C746.0 161.0 797.0 200.8 797.0 250.0 C850.0 250.0 893.0 295.2 893.0 351.0 C937.7 351.0 974.0 447.3 974.0 566.0 L974.0 1930.0 Z"/>
+      </svg>
+      <div class="venue__words" id="venue-words"></div>
+    </div>
+  </section>
+
+  <!-- The countdown, as in Ring Box: a gold rod with roses and four gold frames hanging from it
+       (media/countdown.webp, 1200 × 571, transparent round it), their labels drawn in; the days,
+       hours, minutes and seconds to countdown.to (content.js) written in them, live, by script.js. -->
+  <section class="count" id="count" aria-label="Countdown">
+    <div class="count__art" id="countdown" role="timer" aria-live="off">
+      <img class="count__pic" src="media/countdown.webp" alt="" width="1200" height="571" decoding="async" loading="lazy">
+    </div>
+  </section>
+
+  <!-- RSVP, under a cusped Mughal arch drawn in fine gold and rose lines like the arch in the couple's
+       portrait, a small gold crest under its point. Inside, no card: the page's floral parchment shows
+       through, with a soft cream glow behind the form. The words come from content.js; the reply is
+       sent by assets/lib/rsvp-client.js (script.js, rsvp()), as in Ring Box. -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+        <div class="rsvp__card">
+          <!-- the frame: the arch's head, its straight sides (stretched to the form's height) and its
+               foot. The lines are drawn as one path three times (gold, cream, then a rose line down the
+               middle), so they always run exactly side by side; their widths stay the same at any size. -->
+          <div class="rsvp__frame" aria-hidden="true">
+            <svg class="fr fr--head" viewBox="0 0 400 230" focusable="false">
+              <path class="fr__gold" d="M12 232V150Q12 118 40 118Q40 98 78 98Q78 66 112 66Q112 46 152 46Q152 24 182 24Q196 22 200 6Q204 22 218 24Q248 24 248 46Q288 46 288 66Q322 66 322 98Q360 98 360 118Q388 118 388 150V232"/>
+              <path class="fr__cream" d="M12 232V150Q12 118 40 118Q40 98 78 98Q78 66 112 66Q112 46 152 46Q152 24 182 24Q196 22 200 6Q204 22 218 24Q248 24 248 46Q288 46 288 66Q322 66 322 98Q360 98 360 118Q388 118 388 150V232"/>
+              <path class="fr__rose" d="M12 232V150Q12 118 40 118Q40 98 78 98Q78 66 112 66Q112 46 152 46Q152 24 182 24Q196 22 200 6Q204 22 218 24Q248 24 248 46Q288 46 288 66Q322 66 322 98Q360 98 360 118Q388 118 388 150V232"/>
+              <g class="fr__crest" transform="translate(200 48)">
+                <path d="M0-15L5.5-5L0 5L-5.5-5Z"/>
+                <path d="M-7-3C-15-11-27-5-21 4C-18 0-13-2-7-3Z"/>
+                <path d="M7-3C15-11 27-5 21 4C18 0 13-2 7-3Z"/>
+                <circle cy="11" r="2.2"/>
+              </g>
+            </svg>
+            <svg class="fr fr--sides" viewBox="0 0 400 100" preserveAspectRatio="none" focusable="false">
+              <path class="fr__gold" d="M12-1V101M388-1V101"/>
+              <path class="fr__cream" d="M12-1V101M388-1V101"/>
+              <path class="fr__rose" d="M12-1V101M388-1V101"/>
+            </svg>
+            <svg class="fr fr--foot" viewBox="0 0 400 40" focusable="false">
+              <path class="fr__gold" d="M12-2V20Q12 30 22 30H378Q388 30 388 20V-2"/>
+              <path class="fr__cream" d="M12-2V20Q12 30 22 30H378Q388 30 388 20V-2"/>
+              <path class="fr__rose" d="M12-2V20Q12 30 22 30H378Q388 30 388 20V-2"/>
+              <path class="fr__crest" d="M200 23.5L205 30L200 36.5L195 30Z"/>
+            </svg>
+          </div>
+          <p class="rsvp__eyebrow r-in" id="rsvp-eyebrow"></p>
+          <h2 class="rsvp__title r-in" id="rsvp-title"></h2>
+          <p class="rsvp__by r-in" id="rsvp-by"></p>
+          <span class="rsvp__rule r-in" aria-hidden="true"></span>
+
+          <div class="rsvp__pane" id="rsvp-form-wrap">
+            <form class="rf" id="rsvp-form" novalidate>
+              <div class="rf__field r-in">
+                <input class="rf__input" id="rf-name" name="name" type="text" autocomplete="name" placeholder=" " maxlength="80" required>
+                <label class="rf__label" for="rf-name">Your name</label>
+                <span class="rf__line" aria-hidden="true"></span>
+              </div>
+
+              <fieldset class="rf__choice r-in">
+                <legend class="rf__legend">Will you be there?</legend>
+                <div class="rf__toggle" id="rf-toggle">
+                  <span class="rf__glide" aria-hidden="true"></span>
+                  <label class="rf__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+                  <label class="rf__opt"><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
+                </div>
+              </fieldset>
+
+              <!-- only when accepting: opens and closes smoothly -->
+              <div class="rf__more" id="rf-more">
+                <div class="rf__more-in">
+                  <div class="rf__guests">
+                    <span class="rf__legend" id="rf-guests-label">Guests, including you</span>
+                    <div class="rf__stepper" role="group" aria-labelledby="rf-guests-label">
+                      <button class="rf__step" type="button" data-step="-1" aria-label="One guest fewer">&minus;</button>
+                      <output class="rf__count" id="rf-count" aria-live="polite">1</output>
+                      <button class="rf__step" type="button" data-step="1" aria-label="One guest more">+</button>
+                    </div>
+                    <input type="hidden" name="guests" value="1">
+                  </div>
+                </div>
+              </div>
+
+              <div class="rf__field rf__field--note r-in">
+                <textarea class="rf__input rf__input--note" id="rf-note" name="message" rows="1" placeholder=" " maxlength="600"></textarea>
+                <label class="rf__label" for="rf-note">A blessing or a note <i>(optional)</i></label>
+                <span class="rf__line" aria-hidden="true"></span>
+              </div>
+
+              <p class="rf__error" id="rsvp-error" role="alert"></p>
+              <button class="rf__send r-in" type="submit">
+                <span class="rf__send-text">Send my reply</span>
+                <span class="rf__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
+              <div class="rf__check" id="rsvp-turnstile"></div>
+            </form>
+          </div>
+
+          <div class="rsvp__pane rsvp__done" id="rsvp-done" hidden tabindex="-1">
+            <div class="rd__seal-wrap" aria-hidden="true">
+              <svg class="rd__seal" viewBox="0 0 80 80">
+                <circle class="rd__ring" cx="40" cy="40" r="34"/>
+                <path class="rd__tick" d="M27 41l9 9 17-19"/>
+              </svg>
+              <span class="rd__glints"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h3 class="rd__thanks" id="rsvp-thanks"></h3>
+            <p class="rd__note" id="rsvp-note"></p>
+            <div class="rd__actions">
+              <button class="rd__link" type="button" id="rsvp-edit">Change my reply</button>
+              <button class="rd__link" type="button" id="rsvp-copy" hidden>Copy a link to change it later</button>
+            </div>
+            <p class="rd__status" id="rsvp-status" role="status"></p>
+          </div>
+        </div>
+  </section>
+
+  <!-- the ending, as in Ring Box: the words first, then the picture pulled up under them so they
+       sit in its open sky (media/ending.webp, 941 × 1672: the couple on a gilded sofa under a rose-hung
+       stone arch, a lantern on either side, the sunset garden beyond). The picture ends the page.
+       All centred, from content.js. -->
+  <footer class="ending" id="thanks">
+    <div class="ending__words" id="end-words">
+      <h2 class="ending__title e-in" id="end-title"></h2>
+      <p class="ending__text e-in" id="end-text"></p>
+      <span class="ending__rule e-in" aria-hidden="true"></span>
+      <p class="ending__names e-in" id="end-names"></p>
+      <p class="ending__line e-in" id="end-families"></p>
+      <p class="ending__date e-in" id="end-date"></p>
+      <p class="ending__made e-in">Your dream comes true with<br><a href="/">sweetevents.in</a></p>
+    </div>
+    <div class="ending__art">
+      <img class="ending__pic" src="media/ending.webp" alt="The couple sitting hand in hand on a gilded sofa under a carved arch hung with pink roses, a lantern glowing on either side and a sunset garden with a gazebo beyond" width="941" height="1672" loading="lazy" decoding="async">
+      <span class="ending__glow ending__glow--l" aria-hidden="true"></span>
+      <span class="ending__glow ending__glow--r" aria-hidden="true"></span>
+      <span class="ending__petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+  </footer>
+  </div>
+
+  <!-- next: the rest of the invitation -->
+</div>
+</main>
+
+<!-- pause or play the song (shown once it starts, only when content.js has one) -->
+<button class="music-btn" id="music-btn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 21s-7-4.4-7-10.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 16.6 12 21 12 21z" fill="#F7D9D3" stroke="#B0766E" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M12 8.3c-.6-2.2.3-4 2.4-5" fill="none" stroke="#7C9A6A" stroke-width="1.3" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<script src="content.js"></script>
+<script src="/shared/lib/dv.js"></script>
+<!-- sends RSVP replies (and remembers them on this phone) -->
+<script src="/shared/lib/rsvp-client.js"></script>
+<!-- smooth scrolling on computers (assets/lib/vendor/README.txt) -->
+<script src="/shared/lib/vendor/lenis.min.js"></script>
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

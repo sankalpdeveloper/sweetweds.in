@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ananya &amp; Rohan · Baby Shower</title>
+<meta name="description" content="You are invited to the baby shower of Ananya and Rohan.">
+<meta name="theme-color" content="#E3D0C4">
+<!-- the Sweet Events logo in the browser tab, the same on every page of the site -->
+<link rel="icon" href="/favicon.svg" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Great Vibes for the title and the names, Cormorant Garamond for the words, Marcellus for the
+     numbers (Cormorant's numbers sit low and uneven, like letters) -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Great+Vibes&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
+<link fetchpriority="high" rel="preload" as="image" href="media/film-first.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main>
+
+<!-- ===== Opening film: tap the glow on the peach bow; it unties, the cloud drifts apart and the sky
+     opens onto a cradle and a toy bunny among roses and peonies. The words are written in the clear
+     sky while the film is still playing, and it stays on its last frame with them in place. ===== -->
+<section class="film" id="home" aria-label="Opening">
+  <div class="film__pin">
+    <div class="film__stage" id="stage">
+      <img class="film__still film__still--first" src="media/film-first.webp" alt="" decoding="async" fetchpriority="high">
+      <!-- preload="none": script.js asks for the film only once the bow is on the screen, so it never
+           slows down the first picture -->
+      <video class="film__video" id="film" muted playsinline preload="none" poster="media/film-first.webp" aria-hidden="true" tabindex="-1">
+        <source src="media/film.mp4" type="video/mp4">
+        <source src="media/film.webm" type="video/webm">
+      </video>
+      <!-- data-src: script.js asks for the last frame once the bow is on the screen -->
+      <img class="film__still film__still--last" id="still-last" data-src="media/film-last.webp" alt="A clear peach sky with pink and sage balloons, above a little wicker cradle with a sage bow and a toy bunny, among roses and peonies on soft clouds" decoding="async">
+
+      <div class="film__details" id="details">
+        <p class="fd fd--welcome" data-text="welcome"></p>
+        <h1 class="fd fd--title" data-text="title"></h1>
+        <!-- a fine gold line with a little heart -->
+        <svg class="fd fd--rule" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
+          <path d="M8 12H100M140 12H232" stroke="#C29A63" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="106" cy="12" r="1.6" fill="#C29A63"/><circle cx="134" cy="12" r="1.6" fill="#C29A63"/>
+          <path d="M120 19.5c-5.6-4.1-8.6-7-8.6-10.1 0-2.4 1.8-4.1 4-4.1 2 0 3.5 1.1 4.6 2.8 1.1-1.7 2.6-2.8 4.6-2.8 2.2 0 4 1.7 4 4.1 0 3.1-3 6-8.6 10.1Z" fill="#E7A49C" stroke="#C27C75" stroke-width=".7"/>
+        </svg>
+        <p class="fd fd--honouring" data-text="honouring"></p>
+        <h2 class="fd fd--names" id="names"></h2>
+        <p class="fd fd--note" data-text="note"></p>
+      </div>
+    </div>
+
+    <div class="film__gate" id="gate">
+      <button class="film__tap" type="button" id="open" aria-label="Open the invitation">
+        <span class="film__ring" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <button class="film__skip" type="button" id="skip">Skip</button>
+  </div>
+</section>
+
+<!-- ===== 2. The details: plain peach paper (941 × 1672, cut in three): a peony spray at the top left and
+     two little stars at the top right (details-top.webp, rows 0–262), plain peach (details-mid.webp,
+     rows 260–1382, which stretches to fit the words), and a satin bow and a pair of knitted booties
+     among peonies at the foot (details-bottom.webp, rows 1380–1672). Its top melts out of the film's
+     clouds through a soft peach fade. The words come from content.js; a line with nothing to show is
+     hidden. ===== -->
+<section class="bd" id="details-page" aria-label="The details">
+  <div class="bd__frame">
+    <img class="bd__top" src="media/details-top.webp" alt="" width="941" height="262" decoding="async" loading="lazy">
+    <div class="bd__mid" aria-hidden="true"></div>
+    <img class="bd__bottom" src="media/details-bottom.webp" alt="" width="941" height="292" decoding="async" loading="lazy">
+    <div class="bd__in">
+      <div class="part">
+        <p class="b-kicker" data-text="details.kicker"></p>
+        <h2 class="b-heading" data-text="details.heading"></h2>
+        <p class="b-text" data-text="details.text"></p>
+      </div>
+      <!-- the parents-to-be: their photo in an arched frame, their names under it -->
+      <figure class="part b-photo" id="b-photo">
+        <span class="b-photo__frame"><img src="media/parents.webp" alt="" id="b-photo-img" width="900" height="900" decoding="async" loading="lazy"></span>
+        <figcaption>
+          <span class="b-photo__label" data-text="details.photoLabel"></span>
+          <span class="b-photo__names" id="b-photo-names"></span>
+        </figcaption>
+      </figure>
+      <!-- the date: the month and the year either side of the day, between fine gold lines -->
+      <div class="part b-date" id="b-date">
+        <p class="b-weekday" data-text="date.weekday"></p>
+        <div class="b-dayrow">
+          <span class="b-side" data-text="date.month"></span>
+          <span class="b-day" data-text="date.day"></span>
+          <span class="b-side" data-text="date.year"></span>
+        </div>
+        <p class="b-time" data-text="date.time"></p>
+      </div>
+      <svg class="part b-rule" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
+        <path d="M8 12H100M140 12H232" stroke="#C29A63" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="106" cy="12" r="1.6" fill="#C29A63"/><circle cx="134" cy="12" r="1.6" fill="#C29A63"/>
+        <path d="M120 19.5c-5.6-4.1-8.6-7-8.6-10.1 0-2.4 1.8-4.1 4-4.1 2 0 3.5 1.1 4.6 2.8 1.1-1.7 2.6-2.8 4.6-2.8 2.2 0 4 1.7 4 4.1 0 3.1-3 6-8.6 10.1Z" fill="#E7A49C" stroke="#C27C75" stroke-width=".7"/>
+      </svg>
+      <!-- the programme: what happens, one line each -->
+      <ul class="part b-programme" id="b-programme"></ul>
+      <!-- the venue, with a Directions button -->
+      <div class="part b-venue" id="b-venue">
+        <p class="b-label" data-text="venue.label"></p>
+        <p class="b-place" data-text="venue.name"></p>
+        <p class="b-address" data-text="venue.address"></p>
+        <a class="b-map" id="b-map" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.5s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 12 3.8a6.5 6.5 0 0 1 6.5 6.5c0 5.1-6.5 11.2-6.5 11.2Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10.3" r="2.4" fill="currentColor"/></svg>
+          <span data-text="venue.button"></span>
+        </a>
+      </div>
+      <div class="part">
+        <p class="b-closing" data-text="details.closing"></p>
+        <p class="b-hosts" data-text="details.hosts"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. The countdown (media/countdown.webp, 941 × 1672): peach paper under a band of ivory
+     clouds, a satin bow over four small gold-edged frames, and two plush bunnies asleep on a cloud
+     at the foot. The frames show the days, hours, minutes and seconds to the celebration (script.js,
+     from date.start in content.js); the date itself is written under them. ===== -->
+<section class="ph" id="countdown" aria-label="Counting down">
+  <div class="ph__frame">
+    <img class="ph__paper" src="media/countdown.webp" alt="" width="941" height="1672" decoding="async" loading="lazy">
+    <div class="ph__head part">
+      <p class="b-kicker" data-text="countdown.kicker"></p>
+      <h2 class="b-heading" data-text="countdown.heading"></h2>
+      <p class="b-text" data-text="countdown.text"></p>
+    </div>
+    <!-- the four frames: days, hours, minutes and seconds, filled in every second while the page is near -->
+    <div class="ph__clock" id="ph-clock" role="timer" aria-live="off">
+      <span class="ph__cd" style="--x: 155"><b id="cd-d">00</b><i>Days</i></span>
+      <span class="ph__cd" style="--x: 365.5"><b id="cd-h">00</b><i>Hours</i></span>
+      <span class="ph__cd" style="--x: 576"><b id="cd-m">00</b><i>Minutes</i></span>
+      <span class="ph__cd" style="--x: 786.5"><b id="cd-s">00</b><i>Seconds</i></span>
+    </div>
+    <div class="ph__foot part">
+      <p class="b-label" data-text="countdown.until"></p>
+      <p class="ph__date" id="ph-date"></p>
+      <p class="ph__here" id="ph-here" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. Thank you (media/thanks.webp, 941 × 1672): a clear blush sky over soft peach clouds, where
+     a big teddy bear hugs a little present and a small one naps on a sage gift box beside a tall peach
+     one, with two gold twinkles. The words are in the open sky; three butterflies flutter round the
+     teddies (drawn by the stylesheet from media/butterfly-*.svg). ===== -->
+<section class="ty" id="thank-you" aria-label="Thank you">
+  <div class="ty__frame">
+    <img class="ty__scene" src="media/thanks.webp" alt="Two smiling teddy bears among presents tied with gold ribbon, on soft peach clouds under a blush sky" width="941" height="1672" decoding="async" loading="lazy">
+    <div class="ty__flight" id="ty-flight" aria-hidden="true"></div>
+    <div class="ty__words part">
+      <p class="b-kicker" data-text="thanks.kicker"></p>
+      <h2 class="ty__title" data-text="thanks.heading"></h2>
+      <p class="ty__text" data-text="thanks.text"></p>
+      <p class="ty__names" id="ty-names"></p>
+      <p class="ty__made">Your dream comes true with<br><a href="/">sweetevents.in</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- pause or play the song (shown once the bow is tapped; script.js, from music in content.js).
+     While it plays, the heart beats softly and a soft gold ring goes out from it. -->
+<button class="music" id="music-btn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+  <svg class="music__heart" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <path d="M20 33.5c-9.6-7-14.6-12-14.6-17.3 0-4.1 3.1-7 6.8-7 3.4 0 6 1.9 7.8 4.8 1.8-2.9 4.4-4.8 7.8-4.8 3.7 0 6.8 2.9 6.8 7 0 5.3-5 10.3-14.6 17.3Z" fill="#EFAFA6" stroke="#C27C75" stroke-width="1.2"/>
+    <path d="M11.6 14.6c.6-1.9 2.1-3 3.9-3.1" fill="none" stroke="#FFF8F4" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<script src="content.js"></script>
+<script src="/shared/lib/dv.js"></script>
+<!-- smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt) -->
+<script src="/shared/lib/vendor/lenis.min.js"></script>
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

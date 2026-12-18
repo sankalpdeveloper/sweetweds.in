@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arjun &amp; Siya · Shubh Vivah</title>
+  <!-- the Sweet Events logo in the browser tab, the same on every page of the site -->
+  <link rel="icon" href="/favicon.svg" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="With the blessings of Shiv and Parvati, together with our families, we joyfully invite you to celebrate our wedding.">
+  <meta name="theme-color" content="#4a0a16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Hindi&display=swap">
+  <link fetchpriority="high" rel="preload" as="image" href="media/curtain-poster.webp">
+  <link rel="stylesheet" href="style.css?v=70">
+  <script src="/shared/lib/dv.js"></script>
+  <script src="content.js?v=61"></script>
+  <script src="/shared/lib/rsvp-client.js"></script>
+  <script src="script.js?v=69"></script>
+  <!-- scroll-linked scenes and the smooth wheel (assets/lib/vendor/README.txt); deferred so the curtains show first -->
+  <script src="/shared/lib/vendor/gsap.min.js" defer></script>
+  <script src="/shared/lib/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/shared/lib/vendor/lenis.min.js" defer></script>
+</head>
+<body>
+  <!-- the painted scenery behind the whole walk, held still while the page moves over it:
+       Himalayan pines and a lotus pond on one side, a Shiva temple with its saffron flag on
+       the other, peach paper and mist between (media/scenery.webp) -->
+  <div class="scenery" aria-hidden="true"></div>
+  <div class="stage-pin">
+  <main class="stage" id="stage">
+
+    <!-- ============ The scene: one 9:16 picture, the same shape as the film ============
+         It covers a phone's screen, and on wider screens stands in the middle at full
+         height (over a soft, blurred copy of itself), so Shiv ji and Parvati ji are never
+         cut off. Everything below is placed in shares of this box, so the glows, petals
+         and words always sit on the same spot of the picture. -->
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="scene" id="scene">
+
+      <!-- the film: the velvet curtains draw apart onto Shiv ji and Parvati ji. It plays once
+           and stops on its last frame, which then stays on screen as the page's background.
+           MP4 (H.264) for phones and most browsers; WebM (VP9) for browsers without H.264. -->
+      <video class="video" id="film" poster="media/curtain-poster.webp?v=61"
+             muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback>
+        <source src="media/curtain.mp4?v=61" type='video/mp4; codecs="avc1.640028"'>
+        <source src="media/curtain.webm?v=61" type='video/webm; codecs="vp9"'>
+      </video>
+
+      <!-- backup only: the film's last frame as a picture, used if the film can't play or on "Skip" -->
+      <img class="still" id="still" src="media/curtain-end.webp?v=61" alt="" width="1080" height="1920" loading="lazy">
+
+      <!-- ===== the living picture: after the film stops, its last frame keeps breathing,
+           so the film never seems to end – the lanterns flicker, the gods' halos glow,
+           petals keep drifting down as they did in the film, and gold dust rises ===== -->
+      <div class="alive" aria-hidden="true">
+        <span class="lamp" style="--x: 49.8%; --y: 8.6%;  --r: 15%; --d: 3.1s"></span>
+        <span class="lamp" style="--x: 19.9%; --y: 16.2%; --r: 11%; --d: 2.6s"></span>
+        <span class="lamp" style="--x: 79.4%; --y: 21.4%; --r: 11%; --d: 2.9s"></span>
+        <span class="halo" style="--x: 40.6%; --y: 77.6%; --r: 22%; --d: 5.5s"></span>
+        <span class="halo" style="--x: 57.8%; --y: 82.4%; --r: 19%; --d: 6.2s"></span>
+        <div class="dust" id="dust"></div>
+        <div class="petals" id="petals"></div>
+      </div>
+
+      <!-- ============ The first page, over the parchment ============ -->
+      <section class="card" id="card" aria-label="Wedding invitation">
+        <div class="words">
+          <p class="om" data-field="om" lang="hi" aria-hidden="true">ॐ</p>
+          <p class="invocation" data-field="invocation" lang="hi">॥ ॐ उमामहेश्वराभ्यां नमः ॥</p>
+          <p class="blessing" data-field="blessing">With the divine blessings of Shiv &amp; Parvati</p>
+          <p class="guest" id="guest" hidden></p>
+
+          <h1 class="names">
+            <span class="name" data-field="first">Arjun</span>
+            <span class="parents" data-field="firstParents" hidden></span>
+            <span class="and" aria-label="and"><i></i><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11.5 1 7 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 23 7 C23 11.5 19 15 12 21 Z"/></svg><i></i></span>
+            <span class="name" data-field="second">Siya</span>
+            <span class="parents" data-field="secondParents" hidden></span>
+          </h1>
+        </div>
+      </section>
+    </div>
+
+    <!-- invites the guest down the page -->
+    <a class="scroll-cue" id="scrollCue" href="#milan" aria-label="Scroll down">
+      <span>Scroll</span><i aria-hidden="true"></i>
+    </a>
+
+    <!-- ============ First view: tap the closed curtains (over the film's first frame) ============ -->
+    <div class="curtain" id="curtain" role="button" tabindex="0" aria-label="Tap to open the invitation">
+      <span class="curtain__glow" aria-hidden="true"></span>
+      <p class="curtain__hint" aria-hidden="true">
+        <span class="curtain__hint-small" data-field="curtainGreeting">Shubh Vivah</span>
+        <span class="curtain__hint-main" data-field="curtainHint">Tap to open the curtains</span>
+      </p>
+      <span class="curtain__spinner" aria-hidden="true"></span>
+    </div>
+    <button class="skip" id="skip" type="button" hidden>Skip</button>
+  </main>
+  </div>
+
+  <!-- the song: starts from its beginning with the guest's tap on the curtains (phones only allow
+       sound that a tap starts), and loops. The round button – Shiv ji's golden trishul with its
+       damru and red cloth (media/trishul.webp) – pauses it or plays it again (script.js, music(); music in content.js). -->
+  <audio id="music" preload="metadata" loop playsinline></audio>
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+    <img class="trishul" src="media/trishul.webp" alt="" width="173" height="260" decoding="async">
+    <span class="music-btn__waves" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- ===================================================================
+       Everything below appears once the curtains have opened: one continuous
+       walk from the balcony down to the lotus pond. The painted scenery stays still
+       behind all of it and each picture melts into it at its edges, so it reads as one scene.
+       =================================================================== -->
+  <div class="journey" id="journey">
+
+    <!-- ============ The balcony ============
+         As the guest starts to scroll, a carved sandstone jharokha balcony – bougainvillea and
+         white lilies spilling over its ends – rises up in front of Shiv ji and Parvati ji
+         (the first page holds still for a moment), and its base melts into the mist below. -->
+    <div class="balcony" id="balcony" aria-hidden="true">
+      <div class="balcony__rail">
+        <img class="balcony__img" src="media/balcony.webp" alt="" width="1600" height="547" decoding="async">
+      </div>
+      <div class="balcony__base"></div>
+    </div>
+
+    <!-- ============ 3. The couple ============
+         Their portrait in a gold-edged frame on a paper mount, a lotus sprig at its corner; the frame rises in and the picture drifts slowly.
+         The picture is couplePhoto in content.js. -->
+    <section class="milan" id="milan" aria-label="The couple">
+      <!-- two lanterns from the first page, hanging on gold chains either side, swaying gently,
+           their light flickering -->
+      <span class="hang hang--l" aria-hidden="true"><i class="hang__chain"></i><span class="hang__lamp"><span class="hang__glow"></span><img src="media/lantern.webp" alt="" width="242" height="512" loading="lazy" decoding="async"></span></span>
+      <span class="hang hang--r" aria-hidden="true"><i class="hang__chain"></i><span class="hang__lamp"><span class="hang__glow"></span><img src="media/lantern.webp" alt="" width="242" height="512" loading="lazy" decoding="async"></span></span>
+      <header class="milan__words">
+        <p class="milan__line rv" data-field="unionLine">As Shiv is to Shakti, two souls become one</p>
+      </header>
+      <figure class="portrait rv">
+        <div class="portrait__mount">
+          <div class="portrait__window"><img class="portrait__photo" id="couplePhoto" src="media/couple.webp" alt="The bride and groom" loading="lazy" decoding="async"></div>
+          <img class="portrait__sprig" src="media/offer-lotus.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="portrait__note" data-field="unionNote">Together with our families, we invite you to bless our union</figcaption>
+      </figure>
+    </section>
+
+    <section class="vow" id="vow" aria-label="Wedding date and venue">
+      <div class="patra-wrap">
+        <div class="patra vow__words">
+          <p class="vow__label rv" data-field="dateLabel">Save the date</p>
+          <!-- the wedding's week: seven days, the day itself ringed by a gold lotus -->
+          <p class="vow__month rv"><span data-field="month">Month</span> <span data-field="year">Year</span></p>
+          <div class="week rv" id="week" aria-hidden="true"></div>
+          <p class="vow__full rv" id="dateFull"></p>
+          <p class="vow__tithi rv" data-field="tithi" hidden></p>
+          <p class="vow__muhurat rv" id="muhurat" hidden><span data-field="timeLabel">Shubh Muhurat</span> · <span data-field="time"></span></p>
+          <!-- the countdown: the days left in the middle of a dial of 60 gold ticks, which empty
+               one by one as the seconds go; hours, minutes and seconds beneath -->
+          <p class="dial__label rv" id="diyasLabel" hidden data-field="countLabel">until the saat phere</p>
+          <div class="dial rv" id="countdown" hidden role="timer" aria-labelledby="diyasLabel">
+            <svg class="dial__ring" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="dial__track" r="44"/><g id="dialTicks"></g></svg>
+            <div class="dial__core"><b data-cd="d">0</b><i>days</i></div>
+          </div>
+          <p class="dial__rest rv" id="dialRest" hidden><span><b data-cd="h">00</b> hours</span><i aria-hidden="true">·</i><span><b data-cd="m">00</b> minutes</span><i aria-hidden="true">·</i><span><b data-cd="s">00</b> seconds</span></p>
+          <p class="countdown__done rv" id="countdownDone" hidden>The celebrations have begun</p>
+          <button class="add-cal rv" id="addCal" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6 H19 V20 H5 Z M5 10 H19 M9 3 V7 M15 3 V7 M12 13 V18 M9.5 15.5 H14.5"/></svg><span>Add to my calendar</span></button>
+          <p class="rule rv" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><use href="#lotus-mark"/></svg><i></i></p>
+          <p class="venue__label rv" data-field="venueLabel">the sacred venue</p>
+          <p class="venue__name rv" data-field="venue">Venue</p>
+          <p class="venue__note rv" data-field="venueNote"></p>
+          <a class="venue__map rv" id="venueMap" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 C12 22 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 22 12 22 Z M12 12 A2.5 2.5 0 1 0 12 7 A2.5 2.5 0 1 0 12 12 Z"/></svg><span data-field="mapLabel">Show us the way</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. The celebrations ============
+         One painted page each, stepping left and right down the page in a zig-zag, each hung
+         from the one above by a golden lotus vine with jhumka bells; static, no animation
+         (built by script.js, events()). -->
+    <section class="utsav" id="utsav" aria-labelledby="eventsTitle">
+      <header class="utsav__head">
+        <p class="utsav__intro rv" data-field="eventsIntro">two days of</p>
+        <h2 class="utsav__title rv" id="eventsTitle" data-field="eventsTitle">Mangal Utsav</h2>
+      </header>
+      <div class="utsav__list" id="eventsList"></div>
+    </section>
+
+
+    <!-- ============ 5b. The album ============
+         The couple's photos inside a tall gold frame (media/album-frame.webp). Each new photo
+         blooms in through an opening lotus while the last one softly fades back; it moves on
+         by itself every few seconds, and a swipe, a tap or the arrows turn it by hand
+         (built by script.js, album(), from album in content.js). -->
+    <section class="album" id="album" aria-labelledby="albumTitle" hidden>
+      <div class="album__frame rv">
+        <div class="album__in">
+          <p class="album__eyebrow" data-field="albumSubtitle">a few of our favourite moments</p>
+          <h2 class="album__title" id="albumTitle" data-field="albumTitle">Our Album</h2>
+          <div class="album__window" id="albumWindow" tabindex="0" role="group" aria-roledescription="photo album" aria-label="Photo album: swipe, tap or use the arrow keys for the next photo">
+            <div class="album__stage" id="albumStage"></div>
+            <span class="album__shine" aria-hidden="true"></span>
+          </div>
+          <p class="album__cap" id="albumCap" aria-live="polite"></p>
+          <div class="album__nav">
+            <button class="album__btn" id="albumPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+            <div class="album__dots" id="albumDots" aria-hidden="true"></div>
+            <button class="album__btn" id="albumNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. The RSVP ============ -->
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+      <div class="rsvp__card rv">
+        <div class="rsvp__body">
+          <header class="rsvp__head">
+            <h2 class="rsvp__title" id="rsvpTitle">Will you bless us?</h2>
+            <p class="rsvp__by" id="rsvpBy" hidden></p>
+            <p class="rsvp__rule" aria-hidden="true"><i></i><b></b><i></i></p>
+          </header>
+
+          <div class="rsvp__panes">
+            <div class="rsvp__pane" id="rsvpFormWrap">
+              <form class="rform" id="rsvpForm" novalidate>
+                <label class="rfield">
+                  <span class="rlabel rvh">Your name</span>
+                  <svg class="rinput__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#lotus-mark"/></svg>
+                  <input class="rinput" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Your name">
+                </label>
+                <fieldset class="rfield">
+                  <legend class="rlabel rvh">Will you be there?</legend>
+                  <div class="rchoice">
+                    <label class="rchoice__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+                    <label class="rchoice__opt"><input type="radio" name="attending" value="no"><span>Send blessings</span></label>
+                  </div>
+                </fieldset>
+                <div class="ryes" id="rsvpYes">
+                  <div class="ryes__in">
+                    <div class="rrow">
+                      <span class="rlabel" id="rsvpGuestsLabel">Guests, with you</span>
+                      <div class="rstep" role="group" aria-labelledby="rsvpGuestsLabel">
+                        <button class="rstep__btn" type="button" data-step="-1" aria-label="One fewer guest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12 H18"/></svg></button>
+                        <span class="rstep__val" id="rsvpGuests" aria-live="polite">1</span>
+                        <button class="rstep__btn" type="button" data-step="1" aria-label="One more guest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12 H18 M12 6 V18"/></svg></button>
+                        <input type="hidden" name="guests" value="1">
+                      </div>
+                    </div>
+                    <fieldset class="rfield" id="rsvpEventsWrap">
+                      <legend class="rlabel rgroup">Which celebrations will you join?</legend>
+                      <div class="rchips" id="rsvpEvents"></div>
+                    </fieldset>
+                  </div>
+                </div>
+                <label class="rfield">
+                  <span class="rlabel rvh">A blessing for the couple (optional)</span>
+                  <input class="rinput rinput--note" name="message" type="text" maxlength="300" placeholder="A blessing for the couple (optional)">
+                </label>
+                <p class="rerror" id="rsvpError" role="alert"></p>
+                <button class="rsend" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lotus-mark"/></svg><span>Send my reply</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lotus-mark"/></svg></button>
+              </form>
+            </div>
+
+            <div class="rsvp__pane rsending" id="rsvpSending" role="status" hidden>
+              <span class="rsending__lotus" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="rlabel">Sending your reply</p>
+            </div>
+
+            <div class="rsvp__pane rdone" id="rsvpDone" hidden tabindex="-1">
+              <svg class="rdone__mark" viewBox="0 0 52 52" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="24"/><path pathLength="1" d="M15 27 L23 34 L37 19"/></svg>
+              <h3 class="rdone__thanks" id="rsvpThanks"></h3>
+              <p class="rdone__note" id="rsvpNote"></p>
+              <button class="rbtn" type="button" id="rsvpEdit">Change my reply</button>
+              <button class="rlink" type="button" id="rsvpCopy" hidden>Copy a link to change it from another phone</button>
+              <p class="rtoast" id="rsvpToast" role="status" hidden></p>
+            </div>
+            <div class="rcheck" id="rsvpTurnstile"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. The lotus pond at dusk ============ -->
+    <section class="finale" id="finale" aria-label="Closing words">
+      <div class="finale__words">
+        <p class="rule rv" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><use href="#lotus-mark"/></svg><i></i></p>
+        <p class="finale__closing rv" data-field="closing">Your presence is our greatest blessing</p>
+        <p class="finale__from rv" data-field="closingFrom"></p>
+        <p class="finale__tag rv" data-field="hashtag" hidden></p>
+        <p class="finale__brand rv">Your dream comes true with <a href="/">sweetevents.in</a></p>
+      </div>
+      <!-- the ending: Shiv ji's hand from the left, palm open, and Parvati ji's from the right,
+           holding a lotus out to him; they glide in towards each other as the ending comes
+           into view, a soft light blooming between them, then rest there, floating gently -->
+      <div class="finale__hands" aria-hidden="true">
+        <span class="finale__glow"></span>
+        <img class="finale__hand finale__hand--shiv" src="media/end-shiv.webp" alt="" width="1100" height="747" loading="lazy" decoding="async">
+        <img class="finale__hand finale__hand--gauri" src="media/end-gauri.webp" alt="" width="900" height="1057" loading="lazy" decoding="async">
+      </div>
+    </section>
+  </div>
+
+  <!-- a small lotus mark, drawn once and used by the dividers -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <g id="lotus-mark">
+        <path d="M12 4 C14.6 7 14.6 11.5 12 15 C9.4 11.5 9.4 7 12 4 Z"/>
+        <path d="M12 15 C9 14.6 6.4 12.6 5.4 9 C8.6 9.4 11 11.6 12 15 Z"/>
+        <path d="M12 15 C15 14.6 17.6 12.6 18.6 9 C15.4 9.4 13 11.6 12 15 Z"/>
+        <path d="M12 15.6 C8.4 16.2 4.6 15.2 2.4 12.4 C6 11.6 9.6 12.8 12 15.6 Z"/>
+        <path d="M12 15.6 C15.6 16.2 19.4 15.2 21.6 12.4 C18 11.6 14.4 12.8 12 15.6 Z"/>
+        <path d="M5 18 H19" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

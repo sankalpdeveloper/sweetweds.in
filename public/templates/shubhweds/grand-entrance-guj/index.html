@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="gu-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>મયંક અને શ્રેયા — નમૂનારૂપ લગ્ન આમંત્રણ | Sweet Events</title>
+  <meta name="author" content="Sweet Events">
+  <meta name="description" content="Sweet Events તરફથી એક નમૂનારૂપ લગ્ન આમંત્રણ વેબસાઇટ — ખૂલતા દરવાજા, પ્રારંભિક ફિલ્મ, ઘસીને પ્રગટ થતી તારીખ, ફોટો કેરોસેલ અને RSVP, બધું જ ગુજરાતીમાં.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="/templates/shubhweds/grand-entrance-guj/">
+  <meta name="theme-color" content="#f7f1e7">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/templates/shubhweds/grand-entrance-guj/">
+  <meta property="og:site_name" content="Sweet Events">
+  <meta property="og:locale" content="gu_IN">
+  <meta property="og:locale:alternate" content="en_IN">
+  <meta property="og:title" content="મયંક અને શ્રેયા — નમૂનારૂપ લગ્ન આમંત્રણ | Sweet Events">
+  <meta property="og:description" content="Sweet Events તરફથી એક નમૂનારૂપ લગ્ન આમંત્રણ વેબસાઇટ — ખૂલતા દરવાજા, પ્રારંભિક ફિલ્મ, ઘસીને પ્રગટ થતી તારીખ, ફોટો કેરોસેલ અને RSVP, બધું જ ગુજરાતીમાં.">
+  <meta property="og:image" content="/shared/media/images/og-preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- The same invitation in English. Search engines are told the two are one
+       page in two languages rather than a duplicate of each other. -->
+  <link rel="alternate" hreflang="gu-IN" href="/templates/shubhweds/grand-entrance-guj/">
+  <link rel="alternate" hreflang="en-IN" href="/templates/shubhweds/grand-entrance/">
+
+  <link rel="icon" href="/favicon.svg" type="image/x-icon">
+
+  <!-- The door image is the whole first screen, so it is asked for ahead of
+       everything else. -->
+  <link rel="preload" as="image" href="/shared/media/images/invite-door.webp" fetchpriority="high">
+
+  <!-- Every video and the music track come from here. Opening the connection
+       now saves a DNS lookup and a TLS handshake later — a few hundred
+       milliseconds on a mobile connection, spent before they are needed. -->
+  <!-- Gujarati is the only script this page is set in, and the door is on
+       screen before the stylesheet has finished. Asking for the Gujarati
+       subset here means the names do not arrive in a fallback face first and
+       reflow a moment later. The Latin subsets are left to be fetched normally
+       — they carry only "Sweet Events" and "RSVP". -->
+  <link rel="preload" as="font" type="font/woff2"
+        href="assets/fonts/rasa-300-700var-gujarati.woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    /* Pin the page until the invitation is opened. The door and the film cover
+       the screen, but the invitation behind them is a full-length page and
+       would scroll under a swipe — leaving the guest holding an invitation
+       already halfway down when the film fades. assets/css/style.css has the
+       rules; assets/js/main.js lifts this the moment the invitation is theirs.
+
+       Set here rather than written into the <html> tag so that a guest whose
+       scripts never arrive is left with a page they can still scroll, and run
+       inline in <head> so no swipe lands before the seal does.
+
+       A reload is the same problem arriving by another road: the browser
+       restores the old scroll position behind the door, and lifting the seal
+       would reveal the middle of the invitation. Start every visit at the top.
+    */
+    document.documentElement.classList.add('is-sealed');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+<script>(function(){if(window['__swk'])return;window['__swk']=0x1;var a=document;a['addEventListener']('contextmenu',function(n){var o=n['target'];if(o&&o['closest']&&o['closest']('input,textarea,select,[contenteditable],a[href]'))return;n['preventDefault']();}),a['addEventListener']('keydown',function(n){var o=n['code'],p=n['ctrlKey']||n['metaKey'];(o==='F12'||p&&(o==='KeyU'||o==='KeyS')||p&&(n['shiftKey']||n['altKey'])&&(o==='KeyI'||o==='KeyJ'||o==='KeyC'))&&(n['preventDefault'](),n['stopPropagation']());},!![]);var b='#devtools',c=location['hostname'],e=/(^|\.)sweetevents\.in$/['test'](c)||/\.workers\.dev$/['test'](c)||c==='localhost'||c==='127.0.0.1',f=e?'/':'https://sweetevents.in/',g=e&&(location['pathname']==='/'||location['pathname']==='/'),i=null,j=0x0;function k(){if(i)return;if(!a['body']){a['addEventListener']('DOMContentLoaded',k);return;}i=a['createElement']('div'),i['setAttribute']('role','alertdialog'),i['setAttribute']('aria-modal','true'),i['style']['cssText']='position:fixed;inset:0;z-index:2147483647;display:flex;'+'align-items:center;justify-content:center;padding:24px;box-sizing:border-box;'+'background:rgba(24,12,12,.94);color:#fff;text-align:center;'+'font:16px/1.5\x20system-ui,-apple-system,\x22Segoe\x20UI\x22,Roboto,sans-serif',i['innerHTML']='<div\x20style=\x22max-width:380px\x22>'+'<div\x20style=\x22font-size:44px;line-height:1\x22>&#9888;</div>'+'<h2\x20style=\x22margin:12px\x200\x208px;font-size:22px;font-weight:600;color:#fff\x22>'+'Please\x20close\x20developer\x20tools</h2>'+'<p\x20style=\x22margin:0;opacity:.85\x22>Developer\x20tools\x20are\x20not\x20allowed\x20on\x20this\x20site.\x20'+'Close\x20them\x20to\x20continue.</p></div>',a['body']['appendChild'](i);}function l(){i&&(i['remove'](),i=null);if(location['hash']===b)try{history['replaceState'](null,'',location['pathname']+location['search']);}catch(n){}}function m(){var n=Date['now']();try{Function('debugger')();}catch(o){return;}if(Date['now']()-n>0x64){j=0x0;if(g)k();else location['replace'](f+b);}else i&&++j>=0x3&&l();}if(g&&location['hash']===b)k();setInterval(m,0x3e8);}());</script>
+</head>
+
+<body>
+
+<!-- ==========================================================================
+     1. Opening door — the first thing a guest sees. Tapping the button bursts
+        hearts, lifts the curtain and hands over to the intro video.
+     ========================================================================== -->
+<div class="door" id="door">
+  <div class="door__bg">
+    <img src="/shared/media/images/invite-door.webp" width="1023" height="1537"
+         fetchpriority="high" decoding="async"
+         alt="ફૂલો અને ફાનસથી શણગારેલો લગ્નનો પ્રવેશદ્વાર">
+    <div class="door__scrim"></div>
+  </div>
+
+  <!-- Floating hearts, generated by js/effects.js -->
+  <div class="hearts hearts--fixed" data-hearts></div>
+
+  <div class="door__cta">
+    <button class="invite-btn" type="button" id="open-invite">
+      <span>આપને સપ્રેમ આમંત્રણ</span>
+      <svg class="invite-btn__heart" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Bursting hearts are injected here on click -->
+  <div class="burst" id="burst" hidden></div>
+</div>
+
+<!-- ==========================================================================
+     2. Intro video — full-screen, muted, plays then fades into the invite.
+
+        The `src` is written here rather than attached by script on purpose.
+        The browser's preload scanner reads ahead of the parser and starts
+        this download while the stylesheet and the door image are still
+        arriving — seconds earlier than any script could ask for it, and those
+        are seconds the guest spends reading the door rather than waiting.
+
+        It is the only thing this page asks of the network up front. The music
+        track and the four function clips stay untouched until the invitation
+        is open, so the film has the connection to itself.
+     ========================================================================== -->
+<div class="intro" id="intro" hidden>
+  <video id="intro-video" src="/shared/media/videos/intro-video.mp4"
+         muted playsinline preload="auto"></video>
+
+  <script>
+    /* Where the guest has asked their browser to spend less data, or is on a
+       2g connection, the film is not shown at all — so stop the download that
+       the preload scanner has just started, before it amounts to anything.
+
+       Deliberately self-contained and inline: it has to run the instant the
+       element above is parsed, which is well before assets/js/network.js has
+       been fetched. The same test lives there, in full, for everything else. */
+    (function () {
+      var c = navigator.connection || navigator.webkitConnection || {};
+      if (!c.saveData && c.effectiveType !== '2g' && c.effectiveType !== 'slow-2g') return;
+
+      var video = document.getElementById('intro-video');
+      video.removeAttribute('src');
+      video.load();
+    })();
+  </script>
+
+  <div class="intro__loader" id="intro-loader">
+    <div class="intro__spinner"><span></span></div>
+    <p class="intro__progress" id="intro-progress">ફિલ્મ આવી રહી છે&hellip;</p>
+  </div>
+
+  <button class="intro__skip" id="intro-skip" type="button" hidden>છોડો &rsaquo;</button>
+</div>
+
+<!-- ==========================================================================
+     2a. Background music toggle — floating bottom-right for the whole visit.
+         assets/js/sections.js owns the actual <audio> and fades it in as soon
+         as the guest taps the opening button, alongside the intro video; this
+         button mirrors and controls its state from then on.
+     ========================================================================== -->
+<button class="music-toggle is-muted" id="music-toggle" type="button" aria-pressed="false" aria-label="સંગીત ચાલુ કરો">
+  <span class="music-toggle__ring" aria-hidden="true"></span>
+  <span class="music-toggle__disc">
+    <svg class="music-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+  </span>
+  <svg class="music-toggle__slash" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="3" y1="3" x2="21" y2="21"/>
+  </svg>
+</button>
+
+<!-- ==========================================================================
+     3. The invitation itself. Hidden until the video finishes.
+     ========================================================================== -->
+<main class="invite" id="invite">
+  <div class="hearts hearts--absolute" data-hearts></div>
+  <div class="invite__florals" aria-hidden="true">
+    <div class="invite__floral invite__floral--left">
+      <img data-src="/shared/media/images/invite-floral-vine.png" width="300" height="768"
+           decoding="async" alt="">
+    </div>
+    <div class="invite__floral invite__floral--right">
+      <img data-src="/shared/media/images/invite-floral-vine.png" width="300" height="768"
+           decoding="async" alt="">
+    </div>
+  </div>
+
+  <div class="invite__inner">
+    <div class="invite__glow invite__glow--gold"></div>
+    <div class="invite__glow invite__glow--rose"></div>
+
+    <div class="invite__stack">
+      <div class="reveal" style="animation-delay:.05s">
+        <p class="eyebrow">અમે હર્ષભેર જણાવીએ છીએ કે</p>
+      </div>
+
+      <div class="reveal" style="animation-delay:.12s">
+        <h1 class="name">ચિ. મયંક</h1>
+        <p class="parents">(શ્રી વિશેષ તથા અ.સૌ. રાધિકા અગ્રવાલના સુપુત્ર)</p>
+      </div>
+
+      <!-- The English page has a Great Vibes ampersand here. Gujarati writes
+           the word, so this is "અને" — the same single mark between two names,
+           in the script the rest of the page is set in. -->
+      <div class="reveal" style="animation-delay:.2s">
+        <div class="ampersand">અને</div>
+      </div>
+
+      <div class="reveal" style="animation-delay:.28s">
+        <h1 class="name">ચિ. શ્રેયા</h1>
+        <p class="parents">(શ્રી રાજીવ તથા અ.સૌ. સાન્યા મલ્હોત્રાનાં સુપુત્રી)</p>
+      </div>
+
+      <div class="reveal" style="animation-delay:.36s">
+        <div class="divider"></div>
+      </div>
+
+      <div class="reveal" style="animation-delay:.44s">
+        <p class="knot">શુભ લગ્નગ્રંથિથી જોડાઈ રહ્યાં છે <span>૨૫ નવેમ્બર ૨૦૨૬</span>ના રોજ</p>
+      </div>
+
+      <div class="reveal" style="animation-delay:.52s">
+        <!-- Cells are filled by js/countdown.js -->
+        <div class="countdown" id="countdown"></div>
+      </div>
+    </div>
+
+    <div class="invite__scroll" id="invite-scroll" aria-hidden="true">
+      <div class="invite__scroll-inner">
+        <span class="invite__scroll-text">નીચે સ્ક્રોલ કરો</span>
+        <span class="invite__scroll-arrow">&#8595;</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     4. Save the date — scratch the golden card to reveal the wedding date.
+     ========================================================================== -->
+<section class="save-date">
+  <img class="save-date__bg" src="/shared/media/images/dance-night.webp"
+       width="1769" height="1187" loading="lazy" decoding="async"
+       alt="મયંક અને શ્રેયા દરિયાકિનારે તેમના લગ્ન ઉત્સવમાં નૃત્ય કરતાં">
+  <div class="save-date__scrim"></div>
+
+  <!-- Falling petals, generated by js/effects.js once scratching starts -->
+  <div class="petals" id="petals" hidden></div>
+
+  <div class="save-date__inner">
+    <div>
+      <p class="save-date__eyebrow">તારીખ નોંધી લો</p>
+      <h1 class="save-date__names">મયંક અને શ્રેયા</h1>
+    </div>
+
+    <div class="scratch" id="scratch">
+      <div class="scratch__prize">
+        <p class="scratch__label">લગ્નનો શુભ દિવસ</p>
+        <p class="scratch__date">૨૫ નવેમ્બર</p>
+        <p class="scratch__year">૨૦૨૬</p>
+      </div>
+      <canvas class="scratch__foil" id="scratch-foil"></canvas>
+
+      <!-- The gesture to make. The foil already says "અહીં ઘસો", but a painted
+           instruction is a thing to read; a hand sweeping across the card is a
+           thing to copy. assets/js/scratch-card.js decides when it is on
+           screen — it is never up while a finger is on the card. -->
+      <div class="scratch__hand" id="scratch-hand" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 14a8 8 0 0 1-8 8"/>
+          <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+          <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/>
+          <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/>
+          <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="save-date__hint" id="scratch-hint">સોનેરી કાર્ડ ઘસો</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     5. Memories — a coverflow carousel; the centred photo scales up.
+     ========================================================================== -->
+<section class="memories">
+  <div class="section-head">
+    <p class="eyebrow eyebrow--wide">અમારી એક ઝલક</p>
+    <h2 class="section-title">નવી યાદો રચીએ તે પહેલાંની અમારી યાદો</h2>
+  </div>
+
+  <div class="memories__track" id="memories-track">
+    <div class="memories__item">
+      <img src="assets/media/gallery-1.jpg" alt="મયંક અને શ્રેયાની યાદ ૧" width="1500" height="1000" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="memories__item">
+      <img src="assets/media/gallery-2.jpg" alt="મયંક અને શ્રેયાની યાદ ૨" width="1500" height="1000" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="memories__item">
+      <img src="assets/media/gallery-3.jpg" alt="મયંક અને શ્રેયાની યાદ ૩" width="1500" height="1000" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="memories__item">
+      <img src="assets/media/gallery-4.jpg" alt="મયંક અને શ્રેયાની યાદ ૪" width="1500" height="1000" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="memories__item">
+      <img src="assets/media/gallery-5.jpg" alt="મયંક અને શ્રેયાની યાદ ૫" width="781" height="999" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </div>
+
+  <p class="memories__hint">જોવા માટે સ્વાઇપ કરો</p>
+</section>
+
+<!-- ==========================================================================
+     6. Wedding functions — drag or scroll the video cards sideways.
+     ========================================================================== -->
+<section class="functions">
+  <div class="section-head">
+    <p class="eyebrow eyebrow--wide">કાર્યક્રમ</p>
+    <h2 class="section-title">માંગલિક અવસર</h2>
+  </div>
+
+  <div class="functions__viewport">
+    <div class="functions__track" id="functions-track">
+      <figure class="function">
+        <div class="function__frame">
+          <video data-src="/shared/media/videos/mehendi.mp4" muted loop playsinline preload="none"></video>
+          <figcaption class="function__caption">
+            <p class="function__name">મહેંદી</p>
+            <p class="function__when">૨૨ નવેમ્બર<br>સવારે ૧૧:૦૦ વાગ્યાથી</p>
+            <p class="function__note">મહેંદી, હાસ્ય અને સંગીત</p>
+            <p class="function__place">તાજ પેલેસ, મુંબઈ</p>
+          </figcaption>
+        </div>
+      </figure>
+
+      <figure class="function">
+        <div class="function__frame">
+          <video data-src="/shared/media/videos/sangeet.mp4" muted loop playsinline preload="none"></video>
+          <figcaption class="function__caption">
+            <p class="function__name">સંગીત</p>
+            <p class="function__when">૨૩ નવેમ્બર<br>રાત્રે ૮:૦૦ વાગ્યાથી</p>
+            <p class="function__note">નૃત્ય અને ઉજવણીની રાત</p>
+            <p class="function__place">તાજ પેલેસ, મુંબઈ</p>
+          </figcaption>
+        </div>
+      </figure>
+
+      <figure class="function">
+        <div class="function__frame">
+          <video data-src="/shared/media/videos/haldi.mp4" muted loop playsinline preload="none"></video>
+          <figcaption class="function__caption">
+            <p class="function__name">પીઠી</p>
+            <p class="function__when">૨૪ નવેમ્બર<br>સવારે ૧૦:૦૦ વાગ્યાથી</p>
+            <p class="function__note">હળદરની હૂંફ અને પરિવારના આશીર્વાદ</p>
+            <p class="function__place">તાજ પેલેસ, મુંબઈ</p>
+          </figcaption>
+        </div>
+      </figure>
+
+      <figure class="function">
+        <div class="function__frame">
+          <video data-src="/shared/media/videos/wedding.mp4" muted loop playsinline preload="none"></video>
+          <figcaption class="function__caption">
+            <p class="function__name">હસ્ત મેળાપ</p>
+            <p class="function__when">૨૫ નવેમ્બર<br>સાંજે ૭:૦૦ વાગ્યાથી</p>
+            <p class="function__note">સાત ફેરા અને શાશ્વત વચન</p>
+            <p class="function__place">તાજ પેલેસ, મુંબઈ</p>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+
+    <button class="functions__arrow functions__arrow--left" type="button"
+            id="functions-prev" aria-label="ડાબી બાજુ સરકાવો">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="functions__arrow functions__arrow--right" type="button"
+            id="functions-next" aria-label="જમણી બાજુ સરકાવો">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  </div>
+
+  <p class="functions__hint">બધા પ્રસંગો જોવા આડા ખેંચો કે સ્ક્રોલ કરો</p>
+</section>
+
+<!-- ==========================================================================
+     6a. ટહુકો — a note from the children before the venue details.
+     ========================================================================== -->
+<section class="tahuko" aria-labelledby="tahuko-title">
+  <div class="tahuko__inner">
+    <img class="tahuko__bird tahuko__bird--peacock"
+         src="/shared/media/images/tahuko-peacock.png" width="420" height="630"
+         loading="lazy" decoding="async" alt="">
+    <img class="tahuko__bird tahuko__bird--songbirds"
+         src="/shared/media/images/tahuko-songbirds.png" width="540" height="360"
+         loading="lazy" decoding="async" alt="">
+
+    <div class="tahuko__card">
+      <div class="tahuko__flourish" aria-hidden="true"><span>✦</span></div>
+      <h2 id="tahuko-title" class="tahuko__title">॥ ટહુકો ॥</h2>
+      <div class="tahuko__verse">
+        <p>પત્રિકા લેજો સંભાળી, જોજો પડી ન જાય;</p>
+        <p>ધીરે ધીરે વાંચજો, કોઈ લીટી રહી ન જાય.</p>
+        <p>સમયની ઘડી છે ન્યારી, કુદરતની કૃપા છે પ્યારી;</p>
+        <p>અમે જોઈ રહ્યા છીએ તમારી રાહ,</p>
+        <p class="tahuko__invitation">તો કરો ને અમારા કાકાના લગ્નમાં આવવાની તૈયારી!</p>
+      </div>
+      <p class="tahuko__signature">રિદ્ધિશાબા <span aria-hidden="true">·</span> ત્રિશવસિંહ <span aria-hidden="true">·</span> પાર્થવીબા</p>
+      <div class="tahuko__flourish tahuko__flourish--end" aria-hidden="true"><span>✦</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     7. Venue — map plus a paper plane that flies off to Google Maps.
+     ========================================================================== -->
+<section class="venue">
+  <img class="venue__bg" src="/shared/media/images/taj-palace.webp"
+       width="426" height="240" loading="lazy" decoding="async"
+       alt="બંદર તરફથી દેખાતી તાજ મહલ પેલેસ હોટેલ, મુંબઈ">
+  <div class="venue__scrim"></div>
+
+  <div class="plane" id="plane" hidden>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16Z"/>
+    </svg>
+  </div>
+
+  <div class="venue__inner">
+    <p class="eyebrow eyebrow--wide">સ્થળ</p>
+    <h2 class="venue__title">અમે આપની રાહ જોઈએ છીએ<br>તાજ પેલેસ, મુંબઈ ખાતે</h2>
+
+    <div class="venue__map">
+      <iframe title="તાજ મહલ પેલેસ, મુંબઈનો નકશો" loading="lazy"
+              src="https://maps.google.com/maps?q=18.921984,72.833044&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+
+    <button class="directions" type="button" id="directions">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16Z"/>
+      </svg>
+      રસ્તો બતાવો
+    </button>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     8. RSVP — a sample form, revealed on scroll. Replies are acknowledged but
+        not sent anywhere; assets/js/sections.js is where to wire up your own
+        endpoint.
+     ========================================================================== -->
+<section class="rsvp" id="rsvp">
+  <div class="rsvp__glow rsvp__glow--gold"></div>
+  <div class="rsvp__glow rsvp__glow--rose"></div>
+
+  <div class="rsvp__inner">
+    <div class="rsvp__intro" data-rsvp-reveal>
+      <p class="eyebrow eyebrow--wide">અમારા મહેમાન બનો</p>
+      <h2 class="section-title">કૃપા કરી જવાબ આપશો</h2>
+      <p class="rsvp__lede">આપ અમારી સાથે આ ઉજવણીમાં જોડાશો કે નહીં તે જણાવશો. આપને ત્યાં મળવાની અમે આતુરતાથી રાહ જોઈએ છીએ.</p>
+    </div>
+
+    <div class="rsvp__card" data-rsvp-reveal style="transition-delay:150ms">
+      <div class="rsvp__card-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>મયંક અને શ્રેયા</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <div class="rsvp__form">
+        <!-- A sample form: nothing is sent anywhere. On a real invitation this
+             posts to the couple's own RSVP inbox — see assets/js/sections.js. -->
+        <form class="rsvp__fields" id="rsvp-form">
+          <label class="rsvp__field">
+            <span>આપનું નામ</span>
+            <input name="fullName" type="text" placeholder="પૂરું નામ" required>
+          </label>
+
+          <label class="rsvp__field">
+            <span>ફોન નંબર</span>
+            <input name="phoneNumber" type="tel" placeholder="+91 ..." required>
+          </label>
+
+          <div class="rsvp__field">
+            <span>આપ પધારશો?</span>
+            <div class="rsvp__choice" data-choice="attendingStatus">
+              <button class="rsvp__pick" type="button" aria-pressed="true">આનંદથી હા</button>
+              <button class="rsvp__pick" type="button" aria-pressed="false">માફ કરશો, ના</button>
+            </div>
+          </div>
+
+          <!-- Hidden unless the guest is coming. -->
+          <label class="rsvp__field" id="rsvp-guests-field">
+            <span>મહેમાનોની સંખ્યા</span>
+            <input name="numberOfGuests" type="number" min="1" max="10" value="1">
+          </label>
+
+          <label class="rsvp__field">
+            <span>યુગલ માટે સંદેશ</span>
+            <textarea name="message" rows="2" placeholder="આપના આશીર્વાદ અને શુભેચ્છાઓ..."></textarea>
+          </label>
+
+          <button class="rsvp__send" type="submit" id="rsvp-send">
+            <span id="rsvp-send-label">જવાબ મોકલો</span>
+          </button>
+        </form>
+
+        <!-- Shown when the answer is "આનંદથી હા". -->
+        <div class="rsvp__thanks" id="rsvp-thanks" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <h3>આભાર!</h3>
+          <p>આપનો જવાબ સુરક્ષિત રીતે અમને મળી ગયો છે. આપને ત્યાં મળવાની અમે આતુરતાથી રાહ જોઈએ છીએ.</p>
+          <button class="rsvp__again" type="button" id="rsvp-again">બીજો જવાબ મોકલો</button>
+        </div>
+
+        <!-- And when it is "માફ કરશો, ના" — there is no seat to confirm, so
+             the card says something else instead. -->
+        <div class="rsvp__thanks rsvp__thanks--regrets" id="rsvp-regrets" tabindex="-1" hidden>
+          <svg class="rsvp__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></svg>
+          <h3>આપની ખોટ સાલશે, <span class="rsvp__guest" id="rsvp-regrets-name">મિત્ર</span></h3>
+          <p>આપની યોજના ક્યારેય બદલાય, તો આપની જગ્યા હંમેશાં આપના માટે રાખેલી જ રહેશે.&#128155;</p>
+          <button class="rsvp__again" type="button" id="rsvp-regrets-again">મારો જવાબ બદલો</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="rsvp__note" data-rsvp-reveal style="transition-delay:300ms">
+      આ એક નમૂનારૂપ આમંત્રણ છે, એટલે અહીંના જવાબો ક્યાંય સંગ્રહાતા નથી. આપના
+      પોતાના આમંત્રણમાં દરેક જવાબ સીધો આપના ઇનબોક્સમાં પહોંચશે.
+    </p>
+  </div>
+</section>
+
+<footer class="design-credit" aria-label="ડિઝાઇન શ્રેય">
+  <p>સદાકાળનો એક નાનકડો ટુકડો, <a href="/">Sweet Events</a> દ્વારા સર્જિત.</p>
+</footer>
+
+<script src="assets/js/config.js?v=3c5423eb7b"></script>
+<script src="assets/js/network.js?v=5c63b6de3e"></script>
+<script src="assets/js/effects.js?v=2fe425fc04"></script>
+<script src="assets/js/opening.js?v=1cbfd85c6d"></script>
+<script src="assets/js/countdown.js?v=09db8a93c9"></script>
+<script src="assets/js/scratch-card.js?v=db16a7f719"></script>
+<script src="assets/js/carousels.js?v=432e9a76b3"></script>
+<script src="assets/js/sections.js?v=bae44fd640"></script>
+<script src="assets/js/main.js?v=9082381194"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e306d405b2cb4480a8f231b05c3d99fc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

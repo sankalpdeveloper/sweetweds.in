@@ -1,0 +1,1020 @@
+<!doctype html>
+<!-- `is-locked` is on both the root and the body deliberately: see the note by
+     the rule in assets/css/style.css. assets/js/hero.js clears both. -->
+<html lang="hi-IN" class="is-locked">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>आयुष और निकिता — नमूना विवाह निमंत्रण | Sweet Events</title>
+    <meta name="author" content="Sweet Events" />
+    <meta
+      name="description"
+      content="Sweet Events की ओर से एक नमूना विवाह निमंत्रण वेबसाइट — फ़ुल-स्क्रीन आरंभिक फ़िल्म, खुरचकर देखी जाने वाली शुभ तिथि, उलटी गिनती, फ़ोटो कैरोसेल, दो शहरों के मांगलिक कार्यक्रम और उत्तर फ़ॉर्म, सब कुछ हिंदी में।"
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="/templates/shubhweds/golden-journey-hin/" />
+    <meta name="theme-color" content="#6e1f2f" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/templates/shubhweds/golden-journey-hin/" />
+    <meta property="og:site_name" content="Sweet Events" />
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:locale:alternate" content="gu_IN" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta
+      property="og:title"
+      content="आयुष और निकिता — नमूना विवाह निमंत्रण | Sweet Events"
+    />
+    <meta
+      property="og:description"
+      content="Sweet Events की ओर से एक नमूना विवाह निमंत्रण वेबसाइट — फ़ुल-स्क्रीन आरंभिक फ़िल्म, खुरचकर देखी जाने वाली शुभ तिथि, उलटी गिनती, फ़ोटो कैरोसेल, दो शहरों के मांगलिक कार्यक्रम और उत्तर फ़ॉर्म, सब कुछ हिंदी में।"
+    />
+    <meta property="og:image" content="/templates/shubhweds/golden-journey-hin/assets/media/monogram.webp" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- The same invitation in Gujarati and English. Search engines are told
+         the three are one page in three languages rather than duplicates of
+         each other. -->
+    <link rel="alternate" hreflang="hi-IN" href="/templates/shubhweds/golden-journey-hin/" />
+    <link rel="alternate" hreflang="gu-IN" href="/templates/shubhweds/golden-journey-guj/" />
+    <link rel="alternate" hreflang="en-IN" href="/templates/shubhweds/golden-journey/" />
+
+    <link rel="icon" href="/favicon.svg" type="image/x-icon" />
+
+    <!-- Every visit opens on the cover, so a reload starts at the top. Left to
+         itself the browser puts the guest back where they were — far below a
+         cover they cannot see, on a page that is locked until they tap it —
+         and the page looks frozen. Run inline in <head> so it is in place
+         before the browser gets a chance to restore anything. -->
+    <script>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    </script>
+
+    <link rel="preload" as="image" href="assets/media/hero-poster.webp" />
+    <link rel="preload" as="image" href="assets/media/monogram.webp" />
+
+    <!-- The event films are streamed from here; opening the connection early
+         saves a DNS lookup and TLS handshake by the time a guest scrolls there. -->
+    <!-- Devanagari is the only script this page is set in, and the preloader
+         and the tap cover are on screen before the stylesheet has finished.
+         Asking for the two Devanagari files those first screens use here
+         means the words do not arrive in a fallback face first and reflow a
+         moment later. The Latin subsets are left to be fetched normally —
+         they carry little more than "Sweet Events". -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/martel-400-devanagari.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/eczar-400-800-devanagari.woff2"
+      crossorigin
+    />
+
+    <!-- Martel and Eczar, self-hosted in devanagari, latin and latin-ext subsets. -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  <script>(function(){if(window['__swk'])return;window['__swk']=0x1;var a=document;a['addEventListener']('contextmenu',function(n){var o=n['target'];if(o&&o['closest']&&o['closest']('input,textarea,select,[contenteditable],a[href]'))return;n['preventDefault']();}),a['addEventListener']('keydown',function(n){var o=n['code'],p=n['ctrlKey']||n['metaKey'];(o==='F12'||p&&(o==='KeyU'||o==='KeyS')||p&&(n['shiftKey']||n['altKey'])&&(o==='KeyI'||o==='KeyJ'||o==='KeyC'))&&(n['preventDefault'](),n['stopPropagation']());},!![]);var b='#devtools',c=location['hostname'],e=/(^|\.)sweetevents\.in$/['test'](c)||/\.workers\.dev$/['test'](c)||c==='localhost'||c==='127.0.0.1',f=e?'/':'https://sweetevents.in/',g=e&&(location['pathname']==='/'||location['pathname']==='/'),i=null,j=0x0;function k(){if(i)return;if(!a['body']){a['addEventListener']('DOMContentLoaded',k);return;}i=a['createElement']('div'),i['setAttribute']('role','alertdialog'),i['setAttribute']('aria-modal','true'),i['style']['cssText']='position:fixed;inset:0;z-index:2147483647;display:flex;'+'align-items:center;justify-content:center;padding:24px;box-sizing:border-box;'+'background:rgba(24,12,12,.94);color:#fff;text-align:center;'+'font:16px/1.5\x20system-ui,-apple-system,\x22Segoe\x20UI\x22,Roboto,sans-serif',i['innerHTML']='<div\x20style=\x22max-width:380px\x22>'+'<div\x20style=\x22font-size:44px;line-height:1\x22>&#9888;</div>'+'<h2\x20style=\x22margin:12px\x200\x208px;font-size:22px;font-weight:600;color:#fff\x22>'+'Please\x20close\x20developer\x20tools</h2>'+'<p\x20style=\x22margin:0;opacity:.85\x22>Developer\x20tools\x20are\x20not\x20allowed\x20on\x20this\x20site.\x20'+'Close\x20them\x20to\x20continue.</p></div>',a['body']['appendChild'](i);}function l(){i&&(i['remove'](),i=null);if(location['hash']===b)try{history['replaceState'](null,'',location['pathname']+location['search']);}catch(n){}}function m(){var n=Date['now']();try{Function('debugger')();}catch(o){return;}if(Date['now']()-n>0x64){j=0x0;if(g)k();else location['replace'](f+b);}else i&&++j>=0x3&&l();}if(g&&location['hash']===b)k();setInterval(m,0x3e8);}());</script>
+</head>
+
+  <body class="is-locked">
+    <!-- The heart the scratch card is clipped to. Declared once here, in fractions
+     of the card's own box, so it fits the heart at any size. -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+          <path
+            d="M .5 .967 C .22 .744, .02 .556, .02 .3 C .02 .133, .13 .022, .26 .022 C .37 .022, .45 .089, .5 .189 C .55 .089, .63 .022, .74 .022 C .87 .022, .98 .133, .98 .3 C .98 .556, .78 .744, .5 .967 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <!-- ==========================================================================
+     1. Preloader. Holds until the hero video has a frame to show.
+     ========================================================================== -->
+    <div class="preloader" id="preloader">
+      <div class="motes" id="motes" aria-hidden="true"></div>
+      <img
+        class="preloader__logo"
+        src="assets/media/monogram.webp"
+        alt="आयुष और निकिता का मोनोग्राम"
+        width="100"
+        height="100"
+      />
+      <p class="preloader__text">
+        &#10024; एक सुंदर प्रेम कहानी आपकी प्रतीक्षा में है &#10024;
+      </p>
+      <div class="preloader__bar"></div>
+    </div>
+
+    <!-- ==========================================================================
+     2. Background music. Starts on the tap that opens the invitation, which
+        is the gesture browsers require before any sound plays.
+     ========================================================================== -->
+    <audio id="music" src="assets/media/music.mp3" preload="none" loop></audio>
+
+    <button
+      class="music"
+      type="button"
+      id="music-toggle"
+      aria-label="संगीत चलाएँ"
+    >
+      <img
+        class="music__record"
+        src="assets/media/music-record.png"
+        alt=""
+        width="74"
+        height="74"
+      />
+    </button>
+
+    <main>
+      <!-- ==========================================================================
+     3. Hero. The opening film behind the couple's names. Tapping the cover
+        starts it and deals the names in; the page is held still until the
+        film has finished playing, then the scroll hint appears.
+     ========================================================================== -->
+      <section class="hero" id="hero">
+        <!-- Plays once and holds on its last frame, which is the backdrop the names
+       sit on for the rest of the page. -->
+        <video
+          class="hero__video"
+          id="hero-video"
+          src="/shared/media/videos/hero-preview.mp4"
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+
+        <!-- Sits over the video until the video has a frame of its own. -->
+        <img
+          class="hero__poster"
+          id="hero-poster"
+          src="assets/media/hero-poster.webp"
+          alt=""
+        />
+
+        <div class="hero__cover" id="hero-cover">
+          <div class="hero__tap">
+            <span class="hero__tap-text">स्पर्श कर निमंत्रण खोलें</span>
+            <img
+              class="hero__tap-logo"
+              src="assets/media/monogram.webp"
+              alt=""
+              width="110"
+              height="110"
+            />
+          </div>
+        </div>
+
+        <!-- Offered once the film is under way. Top right, because the music
+             button already holds the bottom-right corner. -->
+        <button class="hero__skip" id="hero-skip" type="button" hidden>
+          आगे बढ़ें &rsaquo;
+        </button>
+
+        <!-- Where the English page reads "Weds", this one writes संग — the word
+             a Hindi card sets between the two names. -->
+        <div class="hero__names" id="hero-names">
+          <h2 class="hero__name">आयुष</h2>
+          <span class="hero__weds">संग</span>
+          <h2 class="hero__name">निकिता</h2>
+        </div>
+
+        <div class="hero__scroll" id="hero-scroll">
+          <div class="hero__scroll-inner">
+            <span class="hero__scroll-text">नीचे स्क्रॉल करें</span>
+            <span class="hero__scroll-arrow">&#8595;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     4. The invitation, worded as a Hindi wedding card reads: the blessing,
+        then "चि. (groom) (… के सुपुत्र) का शुभ विवाह सौ. कां. (bride) (… की
+        सुपुत्री) के साथ होना निश्चित हुआ है", then the request to come with the
+        whole family and bless the couple.
+     ========================================================================== -->
+      <section class="section invite">
+        <div class="arch">
+          <div class="invite__onkar" data-reveal="up">ॐ</div>
+
+          <p
+            class="invite__shabad"
+            data-reveal="up"
+            lang="sa"
+            style="transition-delay: 0.15s"
+          >
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+          </p>
+
+          <span
+            class="rule"
+            data-reveal="fade"
+            style="transition-delay: 0.25s"
+            aria-hidden="true"
+          ></span>
+
+          <h2
+            class="invite__heading"
+            data-reveal="up"
+            style="transition-delay: 0.3s"
+          >
+            सस्नेह निमंत्रण
+          </h2>
+
+          <p
+            class="invite__lead"
+            data-reveal="up"
+            style="transition-delay: 0.45s"
+          >
+            श्री गणेश जी एवं कुलदेवी की असीम कृपा<br />
+            तथा बड़ों के शुभ आशीर्वाद से
+          </p>
+
+          <div data-reveal="up" style="transition-delay: 0.6s">
+            <h1 class="invite__name">
+              <span class="invite__chi">चि.</span>&nbsp;आयुष
+            </h1>
+            <p class="invite__parents">
+              (श्री राजेश मेहता एवं श्रीमती हेतल मेहता के सुपुत्र)
+            </p>
+          </div>
+
+          <div
+            class="invite__with"
+            data-reveal="up"
+            style="transition-delay: 0.75s"
+          >
+            का शुभ विवाह
+          </div>
+
+          <div data-reveal="up" style="transition-delay: 0.9s">
+            <h1 class="invite__name">
+              <span class="invite__chi">सौ.&nbsp;कां.</span>&nbsp;निकिता
+            </h1>
+            <p class="invite__parents">
+              (श्री महेश पटेल एवं श्रीमती भावना पटेल की सुपुत्री)
+            </p>
+          </div>
+
+          <div
+            class="invite__with"
+            data-reveal="up"
+            style="transition-delay: 1.05s"
+          >
+            के साथ होना निश्चित हुआ है।
+          </div>
+
+          <p
+            class="invite__lead invite__close"
+            data-reveal="up"
+            style="transition-delay: 1.2s"
+          >
+            इस मंगल अवसर पर आप सपरिवार पधारकर<br />
+            वर-वधू को आशीर्वाद देने की कृपा करें।
+          </p>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     5. Scratch the heart to uncover the date.
+     ========================================================================== -->
+      <section class="section scratch">
+        <!-- Gold flecks drifting through the section; built by assets/js/effects.js -->
+        <div class="sparks" id="sparks" aria-hidden="true"></div>
+
+        <div class="scratch__head" data-reveal="up">
+          <h4 class="scratch__eyebrow">एक मीठा-सा आश्चर्य</h4>
+          <h2 class="scratch__title">
+            दिल को खुरचिए और जानिए हमारे विवाह की शुभ तिथि
+          </h2>
+        </div>
+
+        <div
+          class="scratch__stage"
+          data-reveal="zoom"
+          style="transition-delay: 0.2s"
+        >
+          <div class="scratch__card">
+            <!-- Ivory card stock behind the foil, so a scratched patch shows
+           paper rather than the page. Same heart as #heart-clip, in a 100 x 90
+           box. -->
+            <svg
+              class="scratch__heart-bg"
+              viewBox="0 0 100 90"
+              aria-hidden="true"
+            >
+              <defs>
+                <radialGradient id="heart-ivory" cx=".5" cy=".4" r=".65">
+                  <stop offset="0" stop-color="#fffdf7" />
+                  <stop offset=".55" stop-color="#fbf3e2" />
+                  <stop offset="1" stop-color="#f1e2c4" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M50 87C22 67 2 50 2 27 2 12 13 2 26 2c11 0 19 6 24 15C55 8 63 2 74 2c13 0 24 10 24 25 0 23-20 40-48 60Z"
+                fill="url(#heart-ivory)"
+              />
+            </svg>
+
+            <p class="scratch__date" id="scratch-date">
+              <span class="scratch__day">रविवार</span>
+              <span class="scratch__num">१४</span>
+              <span class="scratch__month">फ़रवरी</span>
+              <span class="scratch__year">२०२७</span>
+            </p>
+
+            <div class="scratch__foil-wrap">
+              <canvas class="scratch__foil" id="scratch-foil"></canvas>
+              <!-- One sweep of light, shown once enough foil is gone. -->
+              <div class="scratch__shimmer" id="scratch-shimmer" hidden></div>
+            </div>
+
+            <!-- A double gold edge: a solid line, and a dotted one just inside
+           it. -->
+            <svg
+              class="scratch__heart-line"
+              viewBox="0 0 100 90"
+              aria-hidden="true"
+            >
+              <path
+                class="scratch__edge"
+                d="M50 87C22 67 2 50 2 27 2 12 13 2 26 2c11 0 19 6 24 15C55 8 63 2 74 2c13 0 24 10 24 25 0 23-20 40-48 60Z"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                class="scratch__edge-inner"
+                d="M50 87C22 67 2 50 2 27 2 12 13 2 26 2c11 0 19 6 24 15C55 8 63 2 74 2c13 0 24 10 24 25 0 23-20 40-48 60Z"
+                transform="translate(50 44) scale(.92) translate(-50 -44)"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+
+            <canvas
+              class="scratch__confetti"
+              id="scratch-confetti"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+
+          <div class="scratch__hint" id="scratch-hint">
+            <h3 class="scratch__hint-text">खुरचकर देखें! &#10024;</h3>
+            <svg
+              class="scratch__hand"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />
+              <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5" />
+              <path d="M14 10.5v-1.5a1.5 1.5 0 0 1 3 0v2.5" />
+              <path
+                d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     6. Countdown. `data-countdown` is what it counts down to. The numbers are
+        written in Devanagari numerals by assets/js/countdown.js.
+     ========================================================================== -->
+      <section class="section">
+        <h2 class="section__title" data-reveal="up">शुभ घड़ी अब निकट है</h2>
+
+        <div
+          class="countdown__grid"
+          id="countdown"
+          data-countdown="2027-02-14T19:00:00"
+          data-reveal="zoom"
+        >
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">००</span>
+            </div>
+            <span class="countdown__label">दिन</span>
+          </div>
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">००</span>
+            </div>
+            <span class="countdown__label">घंटे</span>
+          </div>
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">००</span>
+            </div>
+            <span class="countdown__label">मिनट</span>
+          </div>
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">००</span>
+            </div>
+            <span class="countdown__label">सेकंड</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     7. Our story. The carousel advances on its own and can be dragged.
+     ========================================================================== -->
+      <section class="section">
+        <div class="story__grid">
+          <div class="story__col">
+            <div class="carousel" id="carousel" data-reveal="left">
+              <div class="carousel__slide">
+                <img
+                  src="assets/media/story-1.webp"
+                  alt="आयुष और निकिता"
+                  draggable="false"
+                />
+              </div>
+              <div class="carousel__slide">
+                <img
+                  src="assets/media/story-2.webp"
+                  alt="आयुष और निकिता"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+              <div class="carousel__slide">
+                <img
+                  src="assets/media/story-3.webp"
+                  alt="आयुष और निकिता"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="story__col story__text">
+            <h2 class="story__title" data-reveal="up">हमारी प्रेम कहानी</h2>
+
+            <p data-reveal="up" style="transition-delay: 0.2s">
+              हमारी कहानी बरसों पुरानी जान-पहचान से शुरू नहीं हुई। अपने वतन से
+              हज़ारों मील दूर, वैंकूवर में, ठीक सही समय पर दो दिल एक-दूसरे से
+              मिले — और बस, वहीं से सब कुछ शुरू हो गया।
+            </p>
+            <p data-reveal="up" style="transition-delay: 0.4s">
+              शुरू से ही हमें शांत पलों में सुकून मिला, अनचाहे पलों में ख़ुशी मिली,
+              और पहाड़ों व समुद्र-तटों — दोनों से हमारा लगाव एक जैसा निकला। हाँ,
+              जब प्रकृति की गोद में रहना भाता हो, तो दोनों एक साथ भा सकते हैं!
+            </p>
+            <p data-reveal="up" style="transition-delay: 0.6s">
+              निकिता दाँतों की डॉक्टर हैं, और आयुष को जल्द ही समझ आ गया कि
+              डेंटिस्ट से प्यार करने के कई फ़ायदे हैं: एक सुंदर मुस्कान, ख़याल
+              रखने वाला दिल, और फ़्लॉस करना भूलकर बच निकलने की ज़रा भी गुंजाइश
+              नहीं!
+            </p>
+            <p data-reveal="up" style="transition-delay: 0.8s">
+              जीवन का यह नया अध्याय शुरू करते हुए, हमें एक-दूसरे में जीवनसाथी,
+              सबसे अच्छा दोस्त और हर सफ़र का हमसफ़र मिलने की अपार ख़ुशी है। अपने
+              सबसे प्रिय स्वजनों के साथ अपने ‘सदा-सर्वदा’ की शुरुआत का उत्सव
+              मनाने के लिए हम बेहद उत्सुक हैं!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     8. Wedding events. Mehndi, Sangeet and Haldi in Ahmedabad, then the
+        flight, then the wedding in Udaipur. Each card plays its own film.
+     ========================================================================== -->
+      <section class="section events">
+        <h2 class="section__title" data-reveal="up">मांगलिक कार्यक्रम</h2>
+
+        <div class="events__list">
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">मेहंदी</h3>
+              <p class="event__date">दिनांक १२ फ़रवरी २०२७</p>
+              <p class="event__time">शुक्रवार &bull; दोपहर १२:०० बजे से</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="/shared/media/videos/mehendi.mp4"
+              aria-label="मेहंदी"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">स्थान</p>
+              <p class="event__venue-name">द हाउस ऑफ़ एमजी</p>
+              <p class="event__street">सीदी सैयद मस्जिद के सामने, लाल दरवाज़ा, अहमदाबाद</p>
+              <!-- <p class="event__country">गुजरात, भारत</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=The%20House%20of%20MG%2C%20Lal%20Darwaja%2C%20Ahmedabad%2C%20Gujarat"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                नक्शे पर देखें
+              </a>
+            </footer>
+          </article>
+
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">संगीत संध्या</h3>
+              <p class="event__date">दिनांक १३ फ़रवरी २०२७</p>
+              <p class="event__time">शनिवार &bull; सायं ७:०० बजे से</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="/shared/media/videos/sangeet.mp4"
+              aria-label="संगीत संध्या"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">स्थान</p>
+              <p class="event__venue-name">आईटीसी नर्मदा</p>
+              <p class="event__street">जजेस बंगला रोड, वस्त्रापुर, अहमदाबाद</p>
+              <!-- <p class="event__country">गुजरात, भारत</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=ITC%20Narmada%2C%20Vastrapur%2C%20Ahmedabad%2C%20Gujarat"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                नक्शे पर देखें
+              </a>
+            </footer>
+          </article>
+
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">हल्दी</h3>
+              <p class="event__date">दिनांक १३ फ़रवरी २०२७</p>
+              <p class="event__time">शनिवार &bull; प्रातः १०:०० बजे से</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="/shared/media/videos/haldi.mp4"
+              aria-label="हल्दी"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">स्थान</p>
+              <p class="event__venue-name">हयात रीजेंसी अहमदाबाद</p>
+              <p class="event__street">आश्रम रोड, उस्मानपुरा, अहमदाबाद</p>
+              <!-- <p class="event__country">गुजरात, भारत</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Hyatt%20Regency%20Ahmedabad%2C%20Ashram%20Road%2C%20Ahmedabad%2C%20Gujarat"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                नक्शे पर देखें
+              </a>
+            </footer>
+          </article>
+
+          <!-- The celebration moves cities. The plane flies down the dashed line
+         as this section is scrolled — see assets/js/journey.js. -->
+          <div class="journey">
+            <div class="journey__stop" data-reveal="fade">
+              <img
+                src="assets/media/journey-1.webp"
+                alt="अहमदाबाद — साबरमती रिवरफ़्रंट पर अटल ब्रिज"
+                loading="lazy"
+                width="300"
+                height="200"
+              />
+              <p class="journey__place">अहमदाबाद</p>
+            </div>
+
+            <div class="journey__track" id="journey-track">
+              <div class="journey__line"></div>
+              <div class="journey__plane" id="journey-plane">
+                <span class="journey__plane-shadow" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="journey__stop" data-reveal="fade">
+              <img
+                class="journey__img--trim"
+                src="assets/media/journey-2.webp"
+                alt="उदयपुर — पिछोला झील में लेक पैलेस, पीछे सिटी पैलेस"
+                loading="lazy"
+                width="300"
+                height="220"
+              />
+              <p class="journey__place">उदयपुर</p>
+            </div>
+          </div>
+
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">पाणिग्रहण संस्कार</h3>
+              <p class="event__date">दिनांक १४ फ़रवरी २०२७</p>
+              <p class="event__time">रविवार &bull; सायं ७:०० बजे से</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="/shared/media/videos/wedding.mp4"
+              aria-label="पाणिग्रहण संस्कार"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">स्थान</p>
+              <p class="event__venue-name">द लीला पैलेस उदयपुर</p>
+              <p class="event__street">पिछोला झील, उदयपुर</p>
+              <!-- <p class="event__country">राजस्थान, भारत</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=The%20Leela%20Palace%20Udaipur%2C%20Lake%20Pichola%2C%20Udaipur%2C%20Rajasthan"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                नक्शे पर देखें
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     9. With blessings from — the family, as a Hindi card lists them.
+     ========================================================================== -->
+      <section class="section">
+        <div class="arch">
+          <h2 class="section__title family__title" data-reveal="up">
+            आशीर्वाद एवं स्नेह
+          </h2>
+
+          <span
+            class="rule"
+            data-reveal="fade"
+            style="transition-delay: 0.15s"
+            aria-hidden="true"
+          ></span>
+
+          <div
+            class="family__list"
+            data-reveal="up"
+            style="transition-delay: 0.3s"
+          >
+            <div class="family__group">
+              <h4>दादा-दादी</h4>
+              <p>श्री जयंतीलाल मेहता एवं श्रीमती कांताबेन मेहता</p>
+            </div>
+            <div class="family__group">
+              <h4>भैया-भाभी</h4>
+              <p>श्री कुणाल मेहता एवं श्रीमती निशा मेहता</p>
+            </div>
+            <div class="family__group">
+              <h4>दीदी-जीजाजी</h4>
+              <p>श्रीमती रिद्धि देसाई एवं श्री पार्थ देसाई</p>
+            </div>
+            <div class="family__group">
+              <h4>नन्हे-मुन्ने</h4>
+              <p>दिया, क्रिशा एवं विवान</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     9a. बाल मनुहार — the little ones' plea to come, which a Hindi wedding
+         card carries the way a Gujarati kankotri carries its ટહુકો.
+     ========================================================================== -->
+      <section class="section manuhar" aria-labelledby="manuhar-title">
+        <div class="card manuhar__card" data-reveal="up">
+          <h2 class="manuhar__title" id="manuhar-title">॥ बाल मनुहार ॥</h2>
+          <div class="manuhar__verse">
+            <!-- Each line is two half-lines; on a phone they stack, so a line
+                 never breaks in the middle of its rhyme. -->
+            <p>ढोल बजे, शहनाई गूँजी, <span>आँगन में मंडप सजाया है,</span></p>
+            <p>अहमदाबाद से उदयपुर तक, <span>सबके मन में हर्ष छाया है।</span></p>
+            <p>नए-नए कपड़े पहनकर, <span>हम तो कब से बैठे तैयार,</span></p>
+            <p>आयुष-निकिता की शादी में, <span>ज़रूर पधारना सपरिवार!</span></p>
+          </div>
+          <p class="manuhar__signature">
+            <span class="manuhar__from">आपकी राह तकते</span>
+            <span class="manuhar__kids"
+              >दिया<span aria-hidden="true">·</span>क्रिशा<span
+                aria-hidden="true"
+                >·</span
+              >विवान</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     10. RSVP — a boarding pass for the journey the events just took, Ahmedabad
+         to Udaipur. The guest fills it in; sending it stamps the pass and turns
+         it into their issued ticket. A sample: replies are acknowledged but
+         not sent anywhere — see assets/js/rsvp.js to point it at your own
+         endpoint. The airport codes stay in Latin letters, as on a real pass.
+     ========================================================================== -->
+      <section class="section rsvp" id="rsvp">
+        <h2 class="section__title" data-reveal="up">आप पधारेंगे न?</h2>
+        <p class="rsvp__lead" data-reveal="up">
+          हमारी इस यात्रा में आपकी सीट आपकी प्रतीक्षा में है &mdash; अपना बोर्डिंग पास भरें।
+        </p>
+
+        <div class="pass" data-reveal="zoom">
+          <div class="pass__band">
+            <span class="pass__airline">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+                />
+              </svg>
+              शुभ विवाह एक्सप्रेस
+            </span>
+            <span>बोर्डिंग पास</span>
+          </div>
+
+          <div class="pass__route">
+            <div class="pass__city">
+              <span class="pass__code">AMD</span>
+              <span class="pass__place">अहमदाबाद, गुजरात</span>
+              <span class="pass__when">१२ फ़रवरी</span>
+            </div>
+            <div class="pass__path" aria-hidden="true">
+              <span class="pass__dash"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+                />
+              </svg>
+              <span class="pass__dash"></span>
+            </div>
+            <div class="pass__city pass__city--to">
+              <span class="pass__code">UDR</span>
+              <span class="pass__place">उदयपुर, राजस्थान</span>
+              <span class="pass__when">१४ फ़रवरी</span>
+            </div>
+          </div>
+
+          <form class="pass__form" id="rsvp-form" novalidate>
+            <div class="pass__body">
+              <div class="pass__field">
+                <label class="pass__label" for="rsvp-name">आपका नाम</label>
+                <input
+                  class="pass__input"
+                  id="rsvp-name"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="पूरा नाम"
+                />
+                <p class="error" id="rsvp-name-error" hidden>
+                  कृपया अपना नाम लिखें।
+                </p>
+              </div>
+
+              <div class="pass__field">
+                <label class="pass__label" for="rsvp-phone">फ़ोन नंबर</label>
+                <input
+                  class="pass__input"
+                  id="rsvp-phone"
+                  name="phoneNumber"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+91 ..."
+                />
+                <p class="error" id="rsvp-phone-error" hidden>
+                  कृपया अपना फ़ोन नंबर लिखें।
+                </p>
+              </div>
+
+              <fieldset class="pass__field">
+                <legend class="pass__label">क्या आप पधारेंगे?</legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      name="attendingStatus"
+                      value="सहर्ष स्वीकार"
+                      checked
+                    />
+                    <span class="choice__card">
+                      <span class="choice__name">सहर्ष स्वीकार</span>
+                    </span>
+                  </label>
+                  <label class="choice choice--regret">
+                    <input
+                      type="radio"
+                      name="attendingStatus"
+                      value="क्षमा करें, नहीं"
+                    />
+                    <span class="choice__card">
+                      <span class="choice__name">क्षमा करें, नहीं</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Only while the guest is coming. -->
+              <div class="pass__field" id="rsvp-guests">
+                <p class="pass__label">अतिथियों की संख्या</p>
+                <div class="counter">
+                  <button
+                    type="button"
+                    data-step="-1"
+                    aria-label="एक अतिथि कम"
+                  >
+                    &minus;
+                  </button>
+                  <output id="rsvp-count" aria-label="अतिथियों की संख्या">१</output>
+                  <button
+                    type="button"
+                    data-step="1"
+                    aria-label="एक अतिथि और"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="pass__field">
+                <label class="pass__label" for="rsvp-message"
+                  >वर-वधू के लिए संदेश</label
+                >
+                <textarea
+                  class="pass__input"
+                  id="rsvp-message"
+                  name="message"
+                  rows="2"
+                  placeholder="आपका आशीर्वाद और शुभकामनाएँ..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="pass__tear" aria-hidden="true"></div>
+
+            <div class="pass__stub">
+              <span class="pass__barcode" aria-hidden="true"></span>
+              <button class="pass__send" type="submit" id="rsvp-send">
+                स्वीकृति भेजें
+              </button>
+            </div>
+          </form>
+
+          <!-- The issued pass. assets/js/rsvp.js fills it in, and switches it
+               to its "regrets" look when the guest cannot come. -->
+          <div class="pass__issued" id="rsvp-thanks" tabindex="-1" hidden>
+            <span class="pass__stamp" id="rsvp-stamp">निश्चित</span>
+            <p class="pass__label">यात्री</p>
+            <p class="pass__guest" id="rsvp-thanks-name"></p>
+            <div class="pass__summary" id="rsvp-thanks-summary">
+              <div>
+                <p class="pass__label">अतिथि</p>
+                <p class="pass__value" id="rsvp-thanks-seats"></p>
+              </div>
+            </div>
+            <p class="pass__note" id="rsvp-thanks-note"></p>
+            <button class="rsvp__again" type="button" id="rsvp-again">
+              एक और उत्तर भेजें
+            </button>
+          </div>
+        </div>
+
+        <p class="rsvp__sample">
+          यह एक नमूना निमंत्रण है, इसलिए यहाँ दिए गए उत्तर कहीं सहेजे नहीं जाते।
+          आपके अपने निमंत्रण में हर उत्तर सीधे आपके इनबॉक्स में पहुँचेगा।
+        </p>
+      </section>
+    </main>
+
+    <!-- ==========================================================================
+     11. Footer — a postcard home, airmail border and all, addressed to the
+         guests. The postmark is in Devanagari numerals like the rest of the page.
+     ========================================================================== -->
+    <footer class="footer">
+      <div class="postcard" data-reveal="up">
+        <div class="postcard__paper">
+          <div class="postcard__message">
+            <p class="postcard__thanks">हार्दिक आभार</p>
+            <p class="postcard__text">
+              अहमदाबाद से उदयपुर तक की हमारी इस यात्रा में सहभागी बनने के लिए।
+              आपका प्रेम और आशीर्वाद हमारे लिए अनमोल है।
+            </p>
+            <p class="postcard__sign">
+              दर्शनाभिलाषी,
+              <span>आयुष और निकिता</span>
+            </p>
+          </div>
+
+          <div class="postcard__address">
+            <div class="postcard__marks">
+              <div class="postcard__postmark" aria-hidden="true">
+                <span>उदयपुर</span>
+                <strong>१४ &middot; ०२ &middot; २७</strong>
+                <span>भारत</span>
+              </div>
+              <div class="postcard__stamp">
+                <img
+                  src="assets/media/monogram.webp"
+                  alt=""
+                  loading="lazy"
+                  width="110"
+                  height="110"
+                />
+              </div>
+            </div>
+
+            <p class="postcard__to">सेवा में</p>
+            <ul class="postcard__lines">
+              <li>हमारे प्रिय</li>
+              <li>स्वजनों एवं मित्रों को,</li>
+              <li>ढेर सारे प्यार के साथ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer__credit">
+        सदा के लिए एक स्मृति, <a href="/">Sweet Events</a> द्वारा रचित।
+      </p>
+    </footer>
+
+    <script src="assets/js/config.js?v=4b6618e640"></script>
+    <script src="assets/js/effects.js?v=6f2b8a7ae2"></script>
+    <script src="assets/js/reveal.js?v=c746314c41"></script>
+    <script src="assets/js/hero.js?v=4fdd66c0fa"></script>
+    <script src="assets/js/music.js?v=397b92faed"></script>
+    <script src="assets/js/carousel.js?v=cb40f0efa5"></script>
+    <script src="assets/js/countdown.js?v=e7ab15aba7"></script>
+    <script src="assets/js/scratch-card.js?v=2cec9c790c"></script>
+    <script src="assets/js/journey.js?v=3295c19a4a"></script>
+    <script src="assets/js/rsvp.js?v=06e41044d4"></script>
+    <script src="assets/js/event-videos.js?v=27a00df66e"></script>
+    <script src="assets/js/main.js?v=397f36ce73"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e306d405b2cb4480a8f231b05c3d99fc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

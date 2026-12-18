@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Krishna in Vrindavan: bansuri, dahi handi, peacock, Purnima |
 | Opening | Hero film: bansuri → reveal → jhula |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/vrindavan`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |

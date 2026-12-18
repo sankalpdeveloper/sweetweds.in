@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Template-3: Ahmedabad → Udaipur journey, boarding pass |
 | Opening | Preloader → "Tap to Begin" → film |
-| Came from | Shubh Weds (`—`) |
+| Came from | Shubh Weds (`/shubhweds/demo/template-3`) |
 | Build pattern | B · modular assets/js/*.js (minified) + assets/css + config.js (timings only); text in index.html |
 | RSVP | sample form |
 | Music | song file |
@@ -74,24 +74,24 @@ _Generated from the template's files: page sections and their code comments in o
 
 - 💬 The heart the scratch card is clipped to. Declared once here, in fractions of the card's own box, so it fits the heart at any size.
 - 💬 ========================================================================== 1. Preloader. Holds until the hero video has a frame to show. ==========================================================================
-- **<div> id="preloader" class="preloader"**
+- **&lt;div> id="preloader" class="preloader"**
 - 💬 ========================================================================== 2. Background music. Starts on the tap that opens the invitation, which is the gesture browsers require before any sound plays. ==========================================================================
-- **<main>**
+- **&lt;main>**
 - 💬 ========================================================================== 3. Hero. The opening film behind the couple's names. Tapping the cover starts it and deals the names in; the page is held still until the film has finished playing, then the scroll hint appears. ==========================================================================
-  - **<section> id="hero" class="hero"**
+  - **&lt;section> id="hero" class="hero"**
   - 💬 Plays once and holds on its last frame, which is the backdrop the names sit on for the rest of the page.
   - 💬 Sits over the video until the video has a frame of its own.
-    - **<div> id="hero-cover" class="hero__cover"**
+    - **&lt;div> id="hero-cover" class="hero__cover"**
   - 💬 Offered once the film is under way. Top right, because the music button already holds the bottom-right corner.
       - H2: Aayush
       - H2: Nikita
 - 💬 ========================================================================== 4. The invitation. ==========================================================================
-  - **<section> class="section invite"**
+  - **&lt;section> class="section invite"**
       - H2: We Cordially Invite You
       - H1: Aayush
       - H1: Nikita
 - 💬 ========================================================================== 5. Scratch the heart to uncover the date. ==========================================================================
-  - **<section> class="section scratch"**
+  - **&lt;section> class="section scratch"**
   - 💬 Gold flecks drifting through the section; built by assets/js/effects.js
       - H4: A Special Surprise
       - H2: Scratch the heart to reveal our wedding date
@@ -100,45 +100,45 @@ _Generated from the template's files: page sections and their code comments in o
     - 💬 A double gold edge: a solid line, and a dotted one just inside it.
       - H3: Scratch to reveal! ✨
 - 💬 ========================================================================== 6. Countdown. `data-countdown` is what it counts down to. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: The Big Day Approaches
 - 💬 ========================================================================== 7. Our story. The carousel advances on its own and can be dragged. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: Our Story
 - 💬 ========================================================================== 8. Wedding events. Mehndi, Sangeet and Haldi in Ahmedabad, then the flight, then the wedding in Udaipur. ==========================================================================
-  - **<section> class="section events"**
+  - **&lt;section> class="section events"**
       - H2: Wedding Events
-    - **<article> class="event"**
-      - **<header>**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: Mehndi
-      - **<footer> class="event__venue"**
-    - **<article> class="event"**
-      - **<header>**
+      - **&lt;footer> class="event__venue"**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: Sangeet & Cocktail Party
-      - **<footer> class="event__venue"**
-    - **<article> class="event"**
-      - **<header>**
+      - **&lt;footer> class="event__venue"**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: Haldi
-      - **<footer> class="event__venue"**
+      - **&lt;footer> class="event__venue"**
     - 💬 The celebration moves cities. The plane flies down the dashed line as this section is scrolled — see assets/js/journey.js.
-    - **<article> class="event"**
-      - **<header>**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: Wedding
-      - **<footer> class="event__venue"**
+      - **&lt;footer> class="event__venue"**
 - 💬 ========================================================================== 9. With blessings from. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: With Blessings From
       - H4: Grand Parents
       - H4: Bhabhi & Brother
       - H4: Sister & Jiju
       - H4: Nieces & Nephew
 - 💬 ========================================================================== 10. RSVP — a boarding pass for the journey the events just took, Ahmedabad to Udaipur. The guest fills it in; sending it stamps the pass and turns it into their issued ticket. A sample: replies are acknowledged but not sent anywhere — see assets/js/rsvp.js to point it at your own endpoint. ==================================
-  - **<section> id="rsvp" class="section rsvp"**
+  - **&lt;section> id="rsvp" class="section rsvp"**
       - H2: Kindly Respond
     - 💬 Only while the guest is coming.
     - 💬 The issued pass. assets/js/rsvp.js fills it in, and switches it to its "regrets" look when the guest cannot come.
 - 💬 ========================================================================== 11. Footer — a postcard home, airmail border and all, addressed to the guests. ==========================================================================
-- **<footer> class="footer"**
+- **&lt;footer> class="footer"**
 
 **Buttons:** Play background music · Skip › · One guest fewer · One guest more · Send RSVP · Send another response
 

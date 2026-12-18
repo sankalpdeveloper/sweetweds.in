@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Emerald & gold jharokha, flora ornaments |
 | Opening | Animated lotus medallion opens into a portal |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/emerald-jharokha`) |
 | Build pattern | C · content.js + css/ js/ images/ audio/ fonts/ (GSAP/Lenis) |
 | RSVP | API (rsvp-client) |
 | Music | song file + synthesised |
@@ -377,43 +377,43 @@ window.INVITE = {
 ### Page sequence (from index.html, in order)
 
 - 💬 ===================== The lotus medallion (opening animation) =====================
-- **<div> id="intro" class="intro"**
-- **<main> id="main"**
+- **&lt;div> id="intro" class="intro"**
+- **&lt;main> id="main"**
 - 💬 ===================== Hero =====================
-  - **<section> id="home" class="hero"**
+  - **&lt;section> id="home" class="hero"**
 - 💬 ===================== Shlok / blessing =====================
-  - **<section> id="blessing" class="sec shlok" aria-label="Blessing"**
+  - **&lt;section> id="blessing" class="sec shlok" aria-label="Blessing"**
 - 💬 ===================== Couple / hosts =====================
-  - **<section> id="couple" class="sec hosts"**
-    - **<header> class="head"**
+  - **&lt;section> id="couple" class="sec hosts"**
+    - **&lt;header> class="head"**
 - 💬 ===================== Our story =====================
-  - **<section> id="story" class="sec story"**
-    - **<header> class="head"**
+  - **&lt;section> id="story" class="sec story"**
+    - **&lt;header> class="head"**
 - 💬 ===================== Events =====================
-  - **<section> id="celebrations" class="sec events"**
-    - **<header> class="head"**
+  - **&lt;section> id="celebrations" class="sec events"**
+    - **&lt;header> class="head"**
 - 💬 ===================== Countdown =====================
-  - **<section> id="countdown" class="sec countdown"**
-    - **<header> class="head head--light"**
+  - **&lt;section> id="countdown" class="sec countdown"**
+    - **&lt;header> class="head head--light"**
 - 💬 ===================== Venue =====================
-  - **<section> id="venue" class="sec venue"**
-    - **<header> class="head"**
+  - **&lt;section> id="venue" class="sec venue"**
+    - **&lt;header> class="head"**
 - 💬 ===================== Gallery =====================
-  - **<section> id="gallery" class="sec gallery"**
-    - **<header> class="head"**
+  - **&lt;section> id="gallery" class="sec gallery"**
+    - **&lt;header> class="head"**
 - 💬 ===================== Family =====================
-  - **<section> id="family" class="sec family"**
-    - **<header> class="head"**
+  - **&lt;section> id="family" class="sec family"**
+    - **&lt;header> class="head"**
 - 💬 ===================== RSVP =====================
-  - **<section> id="rsvp" class="sec rsvp"**
-    - **<header> class="head"**
+  - **&lt;section> id="rsvp" class="sec rsvp"**
+    - **&lt;header> class="head"**
 - 💬 ===================== Footer =====================
-- **<footer> id="footer" class="footer"**
+- **&lt;footer> id="footer" class="footer"**
 - 💬 the ending: the whole sign-off sits inside a frame of white roses and gold
 - 💬 music: appears once the invitation is open (if content.js has a song)
 - 💬 a rose that fills with gold, bottom to top, as the guest scrolls down the page (like Moonlit Vows' waxing moon)
 - 💬 photo viewer
-- **<div> id="lb" class="lb" aria-label="Photo viewer" role="dialog"**
+- **&lt;div> id="lb" class="lb" aria-label="Photo viewer" role="dialog"**
 
 **Buttons:** Open your invitation · Skip · Add every event to your calendar · Previous page · Next page · Pause the pages turning · One fewer guest · One more guest · Send my reply · Change my reply · Copy a link to change it from another phone · Tap to copy · Pause the music · Close · Previous photo · Next photo
 

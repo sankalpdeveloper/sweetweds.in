@@ -5,7 +5,7 @@
 | Occasion | House warming |
 | Theme | Grah Pravesh: gate, marigolds, temple bell |
 | Opening | Painted doors open |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/grihapravesh`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | synthesised |
@@ -147,26 +147,26 @@ const CONFIG = {
 ### Page sequence (from index.html, in order)
 
 - 💬 ============== GATE ==============
-- **<div> id="intro" aria-label="Invitation cover" role="dialog"**
+- **&lt;div> id="intro" aria-label="Invitation cover" role="dialog"**
   - H1: Grah Pravesh
 - 💬 ============== PAGE ==============
-- **<main> id="main"**
-  - **<section> id="welcome" class="sec"**
+- **&lt;main> id="main"**
+  - **&lt;section> id="welcome" class="sec"**
       - H2: Grah Pravesh
-  - **<section> id="invite" class="sec bg-pattern"**
+  - **&lt;section> id="invite" class="sec bg-pattern"**
       - H2: Come bless our homeआपका स्वागत है
-  - **<section> id="muhurat" class="sec"**
+  - **&lt;section> id="muhurat" class="sec"**
       - H2: Shubh Muhuratशुभ मुहूर्त
-  - **<section> id="programme" class="sec"**
+  - **&lt;section> id="programme" class="sec"**
       - H2: Puja Programmeकार्यक्रम
-  - **<section> id="home" class="sec"**
+  - **&lt;section> id="home" class="sec"**
       - H2: Our New Homeहमारा नया घर
-  - **<section> id="family" class="sec"**
+  - **&lt;section> id="family" class="sec"**
       - H2: Our Familyपरिवार
-  - **<section> id="rsvp" class="sec"**
+  - **&lt;section> id="rsvp" class="sec"**
       - H2: Will you come?आपकी प्रतीक्षा रहेगी
       - H3: Thank you!
-  - **<section> id="closing" class="sec"**
+  - **&lt;section> id="closing" class="sec"**
       - H2: A house becomes a home with you
 
 **Buttons:** Ring & enter · Enter without music · Skip · Add to calendar · Fewer guests · More guests · Send on WhatsApp · Edit reply · Music on or off

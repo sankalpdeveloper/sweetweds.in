@@ -5,7 +5,7 @@
 | Occasion | Baby shower |
 | Theme | Peach bow, clouds, cradle, teddy bears |
 | Opening | Film: bow unties, clouds part |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/baby_shower/cloud-cradle`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | — |
 | Music | song file |
@@ -191,24 +191,24 @@ Cloud Cradle – tap the glowing peach bow: it unties on film, the cloud it held
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 ===== Opening film: tap the glow on the peach bow; it unties, the cloud drifts apart and the sky opens onto a cradle and a toy bunny among roses and peonies. The words are written in the clear sky while the film is still playing, and it stays on its last frame with them in place. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
     - 💬 preload="none": script.js asks for the film only once the bow is on the screen, so it never slows down the first picture
     - 💬 data-src: script.js asks for the last frame once the bow is on the screen
     - 💬 a fine gold line with a little heart
-    - **<div> id="gate" class="film__gate"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===== 2. The details: plain peach paper (941 × 1672, cut in three): a peony spray at the top left and two little stars at the top right (details-top.webp, rows 0–262), plain peach (details-mid.webp, rows 260–1382, which stretches to fit the words), and a satin bow and a pair of knitted booties among peonies at the foot (details-bottom.webp, rows 1380–1672). Its top melts out of the film's clouds t
-  - **<section> id="details-page" class="bd" aria-label="The details"**
+  - **&lt;section> id="details-page" class="bd" aria-label="The details"**
     - 💬 the parents-to-be: their photo in an arched frame, their names under it
     - 💬 the date: the month and the year either side of the day, between fine gold lines
     - 💬 the programme: what happens, one line each
     - 💬 the venue, with a Directions button
 - 💬 ===== 3. The countdown (media/countdown.webp, 941 × 1672): peach paper under a band of ivory clouds, a satin bow over four small gold-edged frames, and two plush bunnies asleep on a cloud at the foot. The frames show the days, hours, minutes and seconds to the celebration (script.js, from date.start in content.js); the date itself is written under them. =====
-  - **<section> id="countdown" class="ph" aria-label="Counting down"**
+  - **&lt;section> id="countdown" class="ph" aria-label="Counting down"**
     - 💬 the four frames: days, hours, minutes and seconds, filled in every second while the page is near
 - 💬 ===== 4. Thank you (media/thanks.webp, 941 × 1672): a clear blush sky over soft peach clouds, where a big teddy bear hugs a little present and a small one naps on a sage gift box beside a tall peach one, with two gold twinkles. The words are in the open sky; three butterflies flutter round the teddies (drawn by the stylesheet from media/butterfly-*.svg). =====
-  - **<section> id="thank-you" class="ty" aria-label="Thank you"**
+  - **&lt;section> id="thank-you" class="ty" aria-label="Thank you"**
 - 💬 pause or play the song (shown once the bow is tapped; script.js, from music in content.js). While it plays, the heart beats softly and a soft gold ring goes out from it.
 - 💬 smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt)
 

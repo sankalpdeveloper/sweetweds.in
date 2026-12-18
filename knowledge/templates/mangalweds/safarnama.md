@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Jungle safari journey: tiger, misty hills, lake lanterns |
 | Opening | Two leafy curtains part |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/safarnama`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file |
@@ -252,8 +252,8 @@ const CONFIG = {
 
 ### Page sequence (from index.html, in order)
 
-- **<div> id="intro" aria-label="Invitation cover" role="dialog"**
-- **<main> id="main"**
+- **&lt;div> id="intro" aria-label="Invitation cover" role="dialog"**
+- **&lt;main> id="main"**
 
 **Buttons:** Music on or off
 

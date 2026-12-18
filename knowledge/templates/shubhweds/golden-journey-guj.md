@@ -5,7 +5,7 @@
 | Occasion | Wedding (Gujarati) |
 | Theme | Template-3 Gujarati edition |
 | Opening | Same as golden-journey |
-| Came from | Shubh Weds (`—`) |
+| Came from | Shubh Weds (`/shubhweds/demo/template-3-guj`) |
 | Build pattern | B · modular assets/js/*.js (minified) + assets/css + config.js (timings only); text in index.html |
 | RSVP | sample form |
 | Music | song file |
@@ -67,25 +67,25 @@ _Generated from the template's files: page sections and their code comments in o
 
 - 💬 The heart the scratch card is clipped to. Declared once here, in fractions of the card's own box, so it fits the heart at any size.
 - 💬 ========================================================================== 1. Preloader. Holds until the hero video has a frame to show. ==========================================================================
-- **<div> id="preloader" class="preloader"**
+- **&lt;div> id="preloader" class="preloader"**
 - 💬 ========================================================================== 2. Background music. Starts on the tap that opens the invitation, which is the gesture browsers require before any sound plays. ==========================================================================
-- **<main>**
+- **&lt;main>**
 - 💬 ========================================================================== 3. Hero. The opening film behind the couple's names. Tapping the cover starts it and deals the names in; the page is held still until the film has finished playing, then the scroll hint appears. ==========================================================================
-  - **<section> id="hero" class="hero"**
+  - **&lt;section> id="hero" class="hero"**
   - 💬 Plays once and holds on its last frame, which is the backdrop the names sit on for the rest of the page.
   - 💬 Sits over the video until the video has a frame of its own.
-    - **<div> id="hero-cover" class="hero__cover"**
+    - **&lt;div> id="hero-cover" class="hero__cover"**
   - 💬 Offered once the film is under way. Top right, because the music button already holds the bottom-right corner.
   - 💬 Where the English page reads "Weds", this one writes સંગ — the word a Gujarati card sets between the two names.
       - H2: આયુષ
       - H2: નિકિતા
 - 💬 ========================================================================== 4. The invitation, worded as a kankotri reads: the blessing, then "ચિ. (groom) … ના શુભ લગ્ન ચિ. સૌ. કાં. (bride) … સાથે નિર્ધાર્યાં છે", then the request to come with the whole family. ==========================================================================
-  - **<section> class="section invite"**
+  - **&lt;section> class="section invite"**
       - H2: સ્નેહભર્યું નિમંત્રણ
       - H1: ચિ. આયુષ
       - H1: ચિ. નિકિતા
 - 💬 ========================================================================== 5. Scratch the heart to uncover the date. ==========================================================================
-  - **<section> class="section scratch"**
+  - **&lt;section> class="section scratch"**
   - 💬 Gold flecks drifting through the section; built by assets/js/effects.js
       - H4: એક મીઠું આશ્ચર્ય
       - H2: અમારા લગ્નની શુભ તારીખ જાણવા હૃદય પર ઘસો
@@ -94,52 +94,52 @@ _Generated from the template's files: page sections and their code comments in o
     - 💬 A double gold edge: a solid line, and a dotted one just inside it.
       - H3: ઘસીને જુઓ! ✨
 - 💬 ========================================================================== 6. Countdown. `data-countdown` is what it counts down to. The numbers are written in Gujarati numerals by assets/js/countdown.js. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: શુભ ઘડી હવે નજીક છે
 - 💬 ========================================================================== 7. Our story. The carousel advances on its own and can be dragged. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: અમારી પ્રેમકહાણી
 - 💬 ========================================================================== 8. Wedding events. Mehndi, Sangeet and Pithi in Ahmedabad, then the flight, then the wedding in Udaipur. Each card plays its own film. ==========================================================================
-  - **<section> class="section events"**
+  - **&lt;section> class="section events"**
       - H2: મંગલ પ્રસંગો
-    - **<article> class="event"**
-      - **<header>**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: મહેંદી
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">ગુજરાત, ભારત</p>
-    - **<article> class="event"**
-      - **<header>**
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">ગુજરાત, ભારત&lt;/p>
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: સંગીત સંધ્યા
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">ગુજરાત, ભારત</p>
-    - **<article> class="event"**
-      - **<header>**
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">ગુજરાત, ભારત&lt;/p>
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: પીઠી
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">ગુજરાત, ભારત</p>
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">ગુજરાત, ભારત&lt;/p>
     - 💬 The celebration moves cities. The plane flies down the dashed line as this section is scrolled — see assets/js/journey.js.
-    - **<article> class="event"**
-      - **<header>**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: હસ્તમેળાપ
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">રાજસ્થાન, ભારત</p>
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">રાજસ્થાન, ભારત&lt;/p>
 - 💬 ========================================================================== 9. With blessings from — the family, as a kankotri lists them. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: આશીર્વાદ અને સ્નેહ
       - H4: દાદા-દાદી
       - H4: ભાઈ-ભાભી
       - H4: બહેન-બનેવી
       - H4: ભૂલકાં
 - 💬 ========================================================================== 9a. ટહુકો — the little ones' rhyme every Gujarati kankotri carries. ==========================================================================
-  - **<section> class="section tahuko"**
+  - **&lt;section> class="section tahuko"**
       - H2: ॥ ટહુકો ॥
 - 💬 ========================================================================== 10. RSVP — a boarding pass for the journey the events just took, Ahmedabad to Udaipur. The guest fills it in; sending it stamps the pass and turns it into their issued ticket. A sample: replies are acknowledged but not sent anywhere — see assets/js/rsvp.js to point it at your own endpoint. The airport codes stay in Latin le
-  - **<section> id="rsvp" class="section rsvp"**
+  - **&lt;section> id="rsvp" class="section rsvp"**
       - H2: આપ પધારશો ને?
     - 💬 Only while the guest is coming.
     - 💬 The issued pass. assets/js/rsvp.js fills it in, and switches it to its "regrets" look when the guest cannot come.
 - 💬 ========================================================================== 11. Footer — a postcard home, airmail border and all, addressed to the guests. The postmark is in Gujarati numerals like the rest of the page. ==========================================================================
-- **<footer> class="footer"**
+- **&lt;footer> class="footer"**
 
 **Buttons:** સંગીત ચાલુ કરો · છોડો › · એક સભ્ય ઓછો · એક સભ્ય વધુ · જવાબ મોકલો · બીજો જવાબ મોકલો
 

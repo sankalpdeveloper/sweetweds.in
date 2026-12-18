@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Beach / destination: postcards, sand, sailboat |
 | Opening | Postcard flips, a wave washes it away |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/beach`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |
@@ -221,31 +221,31 @@ const CONFIG = {
 ### Page sequence (from index.html, in order)
 
 - 💬 ============ INTRO: postcard ============
-- **<div> id="intro" aria-label="Invitation cover"**
-- **<nav> id="nav" aria-label="Sections"**
-- **<main>**
-  - **<section> id="hero"**
+- **&lt;div> id="intro" aria-label="Invitation cover"**
+- **&lt;nav> id="nav" aria-label="Sections"**
+- **&lt;main>**
+  - **&lt;section> id="hero"**
 - 💬 POSTCARD INVITE
-  - **<section> id="invite" class="section bg-sand2 center"**
+  - **&lt;section> id="invite" class="section bg-sand2 center"**
       - H2: A note from the shore
-  - **<section> id="couple" class="section bg-sand center"**
+  - **&lt;section> id="couple" class="section bg-sand center"**
       - H2: Meet the couple
 - 💬 COUNTDOWN
-  - **<section> id="countdown" class="section bg-sea center"**
+  - **&lt;section> id="countdown" class="section bg-sea center"**
       - H2: Until we say I do
-  - **<section> id="story" class="section bg-sand2"**
+  - **&lt;section> id="story" class="section bg-sand2"**
       - H2: Our story, written in sand
-  - **<section> id="events" class="section bg-deep"**
+  - **&lt;section> id="events" class="section bg-deep"**
       - H2: Sun, sand & celebrations
-  - **<section> id="journey" class="section bg-sand center"**
+  - **&lt;section> id="journey" class="section bg-sand center"**
       - H2: From the city to the sea
-  - **<section> id="family" class="section bg-sand2 center"**
+  - **&lt;section> id="family" class="section bg-sand2 center"**
       - H2: Our families
-  - **<section> id="rsvp" class="section bg-sea center"**
+  - **&lt;section> id="rsvp" class="section bg-sea center"**
       - H2: Send us a postcard
-  - **<section> id="thanks" class="section"**
+  - **&lt;section> id="thanks" class="section"**
       - H2: See you on the shore
-- **<footer> id="credits"**
+- **&lt;footer> id="credits"**
 
 **Buttons:** Open without sound · Play or pause music · Fewer guests · More guests · Post my reply · Send another reply
 

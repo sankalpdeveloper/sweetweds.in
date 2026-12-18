@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Night sky, moon, stardust |
 | Opening | Break the seal, doors swing open |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/moonlit-vows`) |
 | Build pattern | C · content.js + css/ js/ images/ audio/ fonts/ (GSAP/Lenis) |
 | RSVP | API (rsvp-client) |
 | Music | song file + synthesised |
@@ -292,45 +292,45 @@ Moonlit Vows — rendering, motion and every click interaction
 
 - 💬 shared drawings
 - 💬 ===== The gate: break the seal to enter =====
-- **<div> id="gate" class="gate"**
-- **<main>**
+- **&lt;div> id="gate" class="gate"**
+- **&lt;main>**
 - 💬 ===== Hero =====
-  - **<section> id="home" class="hero"**
+  - **&lt;section> id="home" class="hero"**
       - H1: and
 - 💬 ===== Countdown =====
-  - **<section> id="countdown" class="countdown"**
+  - **&lt;section> id="countdown" class="countdown"**
       - H2: Until we say forever
 - 💬 ===== The invitation wording =====
-  - **<section> class="invite paper" aria-label="Invitation"**
+  - **&lt;section> class="invite paper" aria-label="Invitation"**
 - 💬 ===== Our story =====
-  - **<section> id="story" class="story"**
-    - **<header> class="head"**
+  - **&lt;section> id="story" class="story"**
+    - **&lt;header> class="head"**
         - H2: Told in three moons
 - 💬 ===== Celebrations =====
-  - **<section> id="celebrations" class="events paper"**
-    - **<header> class="head head--split"**
+  - **&lt;section> id="celebrations" class="events paper"**
+    - **&lt;header> class="head head--split"**
         - H2: Five evenings, one story
 - 💬 ===== Gallery =====
-  - **<section> id="gallery" class="gallery"**
-    - **<header> class="head head--center"**
+  - **&lt;section> id="gallery" class="gallery"**
+    - **&lt;header> class="head head--center"**
         - H2: Kept by moonlight
     - 💬 the photos orbit a glowing moon; tap the moon (or any photo) to open the album
 - 💬 ===== Venue =====
-  - **<section> id="venue" class="venue"**
+  - **&lt;section> id="venue" class="venue"**
 - 💬 ===== RSVP =====
-  - **<section> id="rsvp" class="rsvp paper"**
-    - **<header> class="rsvp__head"**
+  - **&lt;section> id="rsvp" class="rsvp paper"**
+    - **&lt;header> class="rsvp__head"**
         - H2: Will you join us?
     - 💬 takes the form's place while the reply is on its way
 - 💬 ===== Footer =====
-- **<footer> class="footer"**
+- **&lt;footer> class="footer"**
 - 💬 moon that waxes as you scroll; takes you back to the top. With a song set in content.js it plays and pauses the song instead, like terracotta-sun's sun button.
 - 💬 photo album: opens out of the moon
-- **<div> id="album" class="album" aria-label="Our photo album" role="dialog"**
-- **<header> class="album__top"**
+- **&lt;div> id="album" class="album" aria-label="Our photo album" role="dialog"**
+- **&lt;header> class="album__top"**
     - H3: Kept by moonlight
 - 💬 photo viewer
-- **<div> id="lb" class="lb" aria-label="Photo viewer" role="dialog"**
+- **&lt;div> id="lb" class="lb" aria-label="Photo viewer" role="dialog"**
 
 **Buttons:** Break the seal and open the invitation · Make a wish on the moon · Add every event to your calendar · Previous celebrations · Next celebrations · Open our photo album · One fewer guest · One more guest · Seal & send · Change my reply · Copy a link to change it from another phone · Tap to copy · Back to the top · Close album · Previous photo · Next photo · Close
 

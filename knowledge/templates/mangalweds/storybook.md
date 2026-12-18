@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Illustrated storybook: ink, quill, pop-up |
 | Opening | Painted doors in a marble jharokha |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/storybook`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |
@@ -223,10 +223,10 @@ const CONFIG = {
 
 ### Page sequence (from index.html, in order)
 
-- **<div> id="cover" aria-label="Invitation cover" role="dialog"**
-- **<div> id="doorL" class="door l"**
-- **<div> id="doorR" class="door r"**
-- **<main> id="book"**
+- **&lt;div> id="cover" aria-label="Invitation cover" role="dialog"**
+- **&lt;div> id="doorL" class="door l"**
+- **&lt;div> id="doorR" class="door r"**
+- **&lt;main> id="book"**
 
 **Buttons:** Open with music · open without music · Pause autoplay · Music on or off
 

@@ -14,7 +14,7 @@ Inside the file, in order:
 3. `#intro` / `#cover` / `#gate`: the cover dialog (doors, envelope, book, leaves)
 4. `#app` / `#main`: empty; filled by script
 5. `<script>`: `const CONFIG = { … }` under an **"EDIT EVERYTHING HERE"** banner (`build.js` replaces this block with each customer's `wedding.json`)
-6. Helpers → **build the page** (`S.push(\`<section …>\`)`; sections with no data are skipped) → FX canvas (petals, sparks, embers) → **music** (synthesised live with WebAudio, or `CONFIG.song` mp3) → `.ics` → **RSVP to WhatsApp** → countdown (rolling digits) → reveal on scroll → **open** (the cover animation) → finale
+6. Helpers → **build the page** (`` S.push(`<section …>`) ``; sections with no data are skipped) → FX canvas (petals, sparks, embers) → **music** (synthesised live with WebAudio, or `CONFIG.song` mp3) → `.ics` → **RSVP to WhatsApp** → countdown (rolling digits) → reveal on scroll → **open** (the cover animation) → finale
 
 Art is mostly **drawn in code** (inline SVG: toran, diyas, kolam, alpana, peacocks, palaces), plus photos.
 

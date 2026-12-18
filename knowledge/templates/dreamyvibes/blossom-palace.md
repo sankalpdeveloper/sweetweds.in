@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Cherry blossom, blush marble, cream & gold palace |
 | Opening | Film: cherry trees part |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/blossom-palace`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -297,30 +297,30 @@ Blossom Palace – tap the glow between two cherry blossom trees, they part on f
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 ===== Opening film: tap the glow between two cherry blossom trees, they part onto a cream and gold palace; the names are written in the open sky while the film is still playing. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
-    - **<div> id="gate" class="film__gate"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===== The blush marble arch (media/arch-top.webp and arch.webp, 941 × 1972 together): the marble walk from the film carries on down into it. The invitation and the two families are filled in from content.js by script.js; a line with nothing to show is hidden. =====
-  - **<section> id="invitation" class="arch" aria-label="The invitation"**
+  - **&lt;section> id="invitation" class="arch" aria-label="The invitation"**
     - 💬 3. Blessings and the formal invitation
     - 💬 a fine gold rule with a cherry blossom
     - 💬 4. The families: built by script.js from families in content.js
 - 💬 ===== 5. Save the date: a rose-gold cherry blossom medallion on the same blush marble as the arch, carrying straight on from it (media/date.webp, 941 × 1176, its flower painted white inside). Over the white lies the rose-gold cover (media/date-cover.webp, drawn on the canvas by script.js): scratch it away and the date shows, then a few petals spread out of the flower. Everything is placed in % of 
-  - **<section> id="date" class="sd" aria-label="Save the date"**
+  - **&lt;section> id="date" class="sd" aria-label="Save the date"**
     - 💬 the petals that spread out once the date shows (script.js adds them)
     - 💬 a cartoon hand rubbing over the rose gold, until the first scratch
 - 💬 ===== 6. The celebrations begin (media/fest.webp, 941 × 1393): the couple side by side on a gold and ivory sofa under a cherry branch. Its top rows take on save the date's own blush, so the two pages meet with no line. The heading and the words are in the open sky above them. =====
-  - **<section> id="celebrations" class="fest" aria-label="The celebrations"**
+  - **&lt;section> id="celebrations" class="fest" aria-label="The celebrations"**
 - 💬 ===== 7. The ceremonies: one gold cherry blossom frame each, on the same blush (media/event-top, -mid and -bottom.webp, cut from one see-through 1122 × 1402 picture). Built by script.js from the events in content.js, in the order they happen. =====
-  - **<section> id="ceremonies" class="evs" aria-label="The ceremonies"**
+  - **&lt;section> id="ceremonies" class="evs" aria-label="The ceremonies"**
 - 💬 the album and RSVP share one blush sheet, carrying on from the ceremonies
   - 💬 ===== 8. The couple's photographs: one at a time in an arched gold frame, the ones on either side peeking in. Swipe, or the arrows on a computer. Built by script.js from gallery in content.js. =====
-  - **<section> id="album" class="paper alb"**
+  - **&lt;section> id="album" class="paper alb"**
   - 💬 ===== 11. RSVP: an ivory card with a double gold edge and a cherry blossom badge. Its lines rise in one after another; the choice slides between accept and decline; the count pops; a blossom turns while the reply is sent, and blooms, with a burst of petals, once it is saved. Replies go through the shared RSVP client (assets/lib/rsvp-client.js) to rsvp.endpoint in content.js. =====
-  - **<section> id="rsvp" class="paper rsv"**
+  - **&lt;section> id="rsvp" class="paper rsv"**
 - 💬 ===== 12. The thank-you (media/ending.webp, 941 × 1672): a cherry blossom pavilion at dusk, its top rows taking on the sheet's own blush. The words are in its open sky; the button sends the couple a guest's blessings (script.js, bless). =====
-  - **<section> id="thank-you" class="end" aria-label="Thank you"**
+  - **&lt;section> id="thank-you" class="end" aria-label="Thank you"**
 - 💬 pause or play the song (shown once the trees are tapped; script.js, from music in content.js). While it plays, the blossom turns slowly and a soft gold ring goes out from it.
 - 💬 smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt)
 

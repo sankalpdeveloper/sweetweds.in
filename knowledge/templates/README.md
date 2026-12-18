@@ -61,7 +61,7 @@ Occasions: 41 weddings (counting the 6 Gujarati/Hindi editions), 3 engagements (
 | **B** | `index.html` · `assets/css/style.css` · `assets/js/*.js` (one per feature) · `assets/fonts/` | Text written directly in `index.html`; `config.js` only holds timings (`window.WEDDING`) | grand-entrance, palace-story, golden-journey (+ guj/hin) |
 | **C** | `index.html` · `content.js` · `css/` · `js/` · `images/` · `audio/` · `fonts/` | `content.js`; rendering in `js/<name>.js` with GSAP + ScrollTrigger + Lenis | emerald-jharokha, moonlit-vows |
 | **D** | `index.html` · `assets/css/style.css` · `assets/js/main.js` (+ `rsvp.js`) | `<script type="application/json" class="…-config">` blocks inside `index.html` | fairytale-shaadi, anand-karaj, garden-doors, moonlight-mahal |
-| **E** | One `index.html` (≈1,000–2,800 lines: inline `<style>` + `<script>`) + `assets/` media | `const CONFIG = {…}` near the bottom, marked "EDIT EVERYTHING HERE". Sections are built with `S.push(\`<section …>\`)` | All Mangal Weds (19) |
+| **E** | One `index.html` (≈1,000–2,800 lines: inline `<style>` + `<script>`) + `assets/` media | `const CONFIG = {…}` near the bottom, marked "EDIT EVERYTHING HERE". Sections are built with `` S.push(`<section …>`) `` | All Mangal Weds (19) |
 
 ### Pattern A in detail (the cleanest to copy)
 

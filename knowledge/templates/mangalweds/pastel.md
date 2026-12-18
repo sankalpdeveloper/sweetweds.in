@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Pastel watercolour blooms |
 | Opening | Envelope opens |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/pastel`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |
@@ -213,29 +213,29 @@ const CONFIG = {
 
 - 💬 shared watercolour paints for every inline SVG bloom
 - 💬 ============ INTRO ============
-- **<div> id="intro" aria-label="Invitation envelope" role="dialog"**
-- **<div> id="introNames" class="intro-names"**
-- **<nav> id="nav" aria-label="Sections"**
-- **<main>**
-  - **<section> id="hero"**
-  - **<section> id="couple" class="section center"**
+- **&lt;div> id="intro" aria-label="Invitation envelope" role="dialog"**
+- **&lt;div> id="introNames" class="intro-names"**
+- **&lt;nav> id="nav" aria-label="Sections"**
+- **&lt;main>**
+  - **&lt;section> id="hero"**
+  - **&lt;section> id="couple" class="section center"**
       - H2: We're getting married
 - 💬 COUNTDOWN
-  - **<section> id="countdown" class="section bg-sage center"**
+  - **&lt;section> id="countdown" class="section bg-sage center"**
       - H2: Until we say forever
-  - **<section> id="story" class="section center"**
+  - **&lt;section> id="story" class="section center"**
       - H2: Our little story
-  - **<section> id="events" class="section bg-blush"**
+  - **&lt;section> id="events" class="section bg-blush"**
       - H2: The celebrations
-  - **<section> id="journey" class="section center"**
+  - **&lt;section> id="journey" class="section center"**
       - H2: From to
-  - **<section> id="family" class="section bg-sage center"**
+  - **&lt;section> id="family" class="section bg-sage center"**
       - H2: Our families
-  - **<section> id="rsvp" class="section bg-blush center"**
+  - **&lt;section> id="rsvp" class="section bg-blush center"**
       - H2: Will you join us?
-  - **<section> id="closing" class="section center"**
+  - **&lt;section> id="closing" class="section center"**
       - H2: With love & gratitude
-- **<footer> id="credits"**
+- **&lt;footer> id="credits"**
 
 **Buttons:** Open the invitation · Open without music · Play or pause music · Fewer guests · More guests · Send my reply · Change my reply
 

@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Shiv ji & Parvati ji, Himalayan pines, lotus pond |
 | Opening | Film: velvet curtains draw apart |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/gauri-shankar`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -220,40 +220,40 @@ Gauri Shankar – tap the velvet curtains, they draw apart onto Shiv ji and Parv
 ### Page sequence (from index.html, in order)
 
 - 💬 the painted scenery behind the whole walk, held still while the page moves over it: Himalayan pines and a lotus pond on one side, a Shiva temple with its saffron flag on the other, peach paper and mist between (media/scenery.webp)
-- **<main> id="stage" class="stage"**
+- **&lt;main> id="stage" class="stage"**
 - 💬 ============ The scene: one 9:16 picture, the same shape as the film ============ It covers a phone's screen, and on wider screens stands in the middle at full height (over a soft, blurred copy of itself), so Shiv ji and Parvati ji are never cut off. Everything below is placed in shares of this box, so the glows, petals and words always sit on the same spot of the picture.
   - 💬 the film: the velvet curtains draw apart onto Shiv ji and Parvati ji. It plays once and stops on its last frame, which then stays on screen as the page's background. MP4 (H.264) for phones and most browsers; WebM (VP9) for browsers without H.264.
   - 💬 backup only: the film's last frame as a picture, used if the film can't play or on "Skip"
   - 💬 ===== the living picture: after the film stops, its last frame keeps breathing, so the film never seems to end – the lanterns flicker, the gods' halos glow, petals keep drifting down as they did in the film, and gold dust rises =====
   - 💬 ============ The first page, over the parchment ============
-  - **<section> id="card" class="card" aria-label="Wedding invitation"**
+  - **&lt;section> id="card" class="card" aria-label="Wedding invitation"**
       - H1: Arjun Siya
 - 💬 invites the guest down the page
 - 💬 ============ First view: tap the closed curtains (over the film's first frame) ============
-  - **<div> id="curtain" class="curtain" aria-label="Tap to open the invitation" role="button"**
+  - **&lt;div> id="curtain" class="curtain" aria-label="Tap to open the invitation" role="button"**
 - 💬 the song: starts from its beginning with the guest's tap on the curtains (phones only allow sound that a tap starts), and loops. The round button – Shiv ji's golden trishul with its damru and red cloth (media/trishul.webp) – pauses it or plays it again (script.js, music(); music in content.js).
 - 💬 =================================================================== Everything below appears once the curtains have opened: one continuous walk from the balcony down to the lotus pond. The painted scenery stays still behind all of it and each picture melts into it at its edges, so it reads as one scene. ===================================================================
 - 💬 ============ The balcony ============ As the guest starts to scroll, a carved sandstone jharokha balcony – bougainvillea and white lilies spilling over its ends – rises up in front of Shiv ji and Parvati ji (the first page holds still for a moment), and its base melts into the mist below.
 - 💬 ============ 3. The couple ============ Their portrait in a gold-edged frame on a paper mount, a lotus sprig at its corner; the frame rises in and the picture drifts slowly. The picture is couplePhoto in content.js.
-- **<section> id="milan" class="milan" aria-label="The couple"**
+- **&lt;section> id="milan" class="milan" aria-label="The couple"**
 - 💬 two lanterns from the first page, hanging on gold chains either side, swaying gently, their light flickering
-  - **<header> class="milan__words"**
-- **<section> id="vow" class="vow" aria-label="Wedding date and venue"**
+  - **&lt;header> class="milan__words"**
+- **&lt;section> id="vow" class="vow" aria-label="Wedding date and venue"**
   - 💬 the wedding's week: seven days, the day itself ringed by a gold lotus
   - 💬 the countdown: the days left in the middle of a dial of 60 gold ticks, which empty one by one as the seconds go; hours, minutes and seconds beneath
 - 💬 ============ 5. The celebrations ============ One painted page each, stepping left and right down the page in a zig-zag, each hung from the one above by a golden lotus vine with jhumka bells; static, no animation (built by script.js, events()).
-- **<section> id="utsav" class="utsav"**
-  - **<header> class="utsav__head"**
+- **&lt;section> id="utsav" class="utsav"**
+  - **&lt;header> class="utsav__head"**
       - H2: Mangal Utsav
 - 💬 ============ 5b. The album ============ The couple's photos inside a tall gold frame (media/album-frame.webp). Each new photo blooms in through an opening lotus while the last one softly fades back; it moves on by itself every few seconds, and a swipe, a tap or the arrows turn it by hand (built by script.js, album(), from album in content.js).
-- **<section> id="album" class="album"**
+- **&lt;section> id="album" class="album"**
     - H2: Our Album
 - 💬 ============ 6. The RSVP ============
-- **<section> id="rsvp" class="rsvp"**
-  - **<header> class="rsvp__head"**
+- **&lt;section> id="rsvp" class="rsvp"**
+  - **&lt;header> class="rsvp__head"**
       - H2: Will you bless us?
 - 💬 ============ 7. The lotus pond at dusk ============
-- **<section> id="finale" class="finale" aria-label="Closing words"**
+- **&lt;section> id="finale" class="finale" aria-label="Closing words"**
 - 💬 the ending: Shiv ji's hand from the left, palm open, and Parvati ji's from the right, holding a lotus out to him; they glide in towards each other as the ending comes into view, a soft light blooming between them, then rest there, floating gently
 - 💬 a small lotus mark, drawn once and used by the dividers
 

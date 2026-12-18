@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Bengali: paan leaves, alpana, shankha-pola |
 | Opening | Paan leaves part |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/bengali`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |
@@ -215,29 +215,29 @@ const CONFIG = {
 
 - 💬 shared gradients for the paan leaves
 - 💬 ============ INTRO ============
-- **<div> id="intro" aria-label="Invitation cover" role="dialog"**
-- **<div> id="introAlp" class="alp"**
-- **<nav> id="nav" aria-label="Sections"**
-- **<main>**
-  - **<section> id="hero"**
+- **&lt;div> id="intro" aria-label="Invitation cover" role="dialog"**
+- **&lt;div> id="introAlp" class="alp"**
+- **&lt;nav> id="nav" aria-label="Sections"**
+- **&lt;main>**
+  - **&lt;section> id="hero"**
 - 💬 BLESSING + COUPLE
-  - **<section> id="blessing" class="section light center"**
+  - **&lt;section> id="blessing" class="section light center"**
       - H2: You are warmly invited
 - 💬 COUNTDOWN
-  - **<section> id="countdown" class="section red center"**
+  - **&lt;section> id="countdown" class="section red center"**
       - H2: Until the lagna
-  - **<section> id="story" class="section light"**
+  - **&lt;section> id="story" class="section light"**
       - H2: Our story
-  - **<section> id="events" class="section red"**
+  - **&lt;section> id="events" class="section red"**
       - H2: The celebrations
-  - **<section> id="journey" class="section light center"**
-  - **<section> id="family" class="section light-2 center"**
+  - **&lt;section> id="journey" class="section light center"**
+  - **&lt;section> id="family" class="section light-2 center"**
       - H2: Our families
-  - **<section> id="rsvp" class="section red center"**
+  - **&lt;section> id="rsvp" class="section red center"**
       - H2: Will you join us?
-  - **<section> id="thanks" class="section light center"**
+  - **&lt;section> id="thanks" class="section light center"**
       - H2: With love & gratitude
-- **<footer> id="credits"**
+- **&lt;footer> id="credits"**
 
 **Buttons:** Lower the leaves · Open without music · Play or pause music · Blow the shankha · Fewer guests · More guests · Send my reply · Send another reply
 

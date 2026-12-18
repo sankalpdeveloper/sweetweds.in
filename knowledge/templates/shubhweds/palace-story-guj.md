@@ -5,7 +5,7 @@
 | Occasion | Wedding (Gujarati) |
 | Theme | Template-2 Gujarati edition |
 | Opening | Same as palace-story |
-| Came from | Shubh Weds (`—`) |
+| Came from | Shubh Weds (`/shubhweds/demo/template-2-guj`) |
 | Build pattern | B · modular assets/js/*.js (minified) + assets/css + config.js (timings only); text in index.html |
 | RSVP | sample form |
 | Music | song file |
@@ -63,40 +63,40 @@ _Generated from the template's files: page sections and their code comments in o
 
 ### Page sequence (from index.html, in order)
 
-- **<main> class="page"**
+- **&lt;main> class="page"**
 - 💬 ========================================================================== 1. The envelope. Tapping the seal plays the opening film, which fades away and hands over to the invitation behind it. ==========================================================================
-  - **<div> id="envelope" class="envelope"**
+  - **&lt;div> id="envelope" class="envelope"**
 - 💬 ========================================================================== 1a. Background music — starts when the seal is tapped (the click is the user gesture browsers require for audio autoplay); the toggle stays put over the rest of the page. ==========================================================================
 - 💬 ========================================================================== 2. Hero — the palace at dawn, with rising lanterns and drifting petals. ==========================================================================
-  - **<section> class="hero"**
+  - **&lt;section> class="hero"**
   - 💬 Filled by assets/js/effects.js
       - H1: ચિ. અનુષ્કા અને ચિ. શિવમ
 - 💬 ========================================================================== 3. The invitation — three stacked layers, as in template-5: a watercolour wash, the Ganesha card, and the jhumars that sway in front of it. The card's lines rise in one after another once it scrolls into view. ==========================================================================
-  - **<section> class="invite"**
+  - **&lt;section> class="invite"**
       - H2: ચિ. અનુષ્કા (શ્રી રાજેશભાઈ તથા અ.સૌ. સુનિતાબેન મહેરાનાં સુપુત્રી) અને ચિ. શિવમ (શ્રી અરવિંદભાઈ તથા અ.સૌ. કવિતાબેન મલ્હોત્રાના સુપુત્ર)
 - 💬 ========================================================================== 5. Chapter Two — the ceremonies. Each one is a hand-fan that opens as it scrolls into view (assets/js/reveal.js toggles .is-open, and closes it again on the way back). The artwork behind them is decoration only: it sits under the fans and ignores the pointer. =================================================================
-  - **<section> id="events" class="band band--events"**
+  - **&lt;section> id="events" class="band band--events"**
       - H2: મંગલ પ્રસંગો
     - 💬 Fans alternate left/right down the page; the frame art matches the side.
-    - **<article> class="event event--left" aria-label="મહેંદી રસમ — ૪માંથી ૧" role="listitem"**
+    - **&lt;article> class="event event--left" aria-label="મહેંદી રસમ — ૪માંથી ૧" role="listitem"**
         - H3: મહેંદી રસમ
-    - **<article> class="event event--right" aria-label="પીઠી ચોળ — ૪માંથી ૨" role="listitem"**
+    - **&lt;article> class="event event--right" aria-label="પીઠી ચોળ — ૪માંથી ૨" role="listitem"**
         - H3: પીઠી ચોળ
-    - **<article> class="event event--left" aria-label="સંગીત સંધ્યા — ૪માંથી ૩" role="listitem"**
+    - **&lt;article> class="event event--left" aria-label="સંગીત સંધ્યા — ૪માંથી ૩" role="listitem"**
         - H3: સંગીત સંધ્યા
-    - **<article> class="event event--right" aria-label="હસ્તમેળાપ — ૪માંથી ૪" role="listitem"**
+    - **&lt;article> class="event event--right" aria-label="હસ્તમેળાપ — ૪માંથી ૪" role="listitem"**
         - H3: હસ્તમેળાપ
 - 💬 ========================================================================== 6. Chapter Three — the album. One framed photo at a time, with dots and a thumbnail strip; tapping the frame opens it full screen. assets/js/gallery.js reads the thumbnails below for its photos. ==========================================================================
-  - **<section> id="gallery" class="band band--gallery"**
+  - **&lt;section> id="gallery" class="band band--gallery"**
       - H2: યાદગાર પળો
     - 💬 The photos live here; the framed photo and the lightbox both read them.
 - 💬 The full-screen viewer the album opens into.
-  - **<div> id="gallery-lightbox" class="lightbox" aria-label="ફોટો દર્શક" role="dialog"**
+  - **&lt;div> id="gallery-lightbox" class="lightbox" aria-label="ફોટો દર્શક" role="dialog"**
 - 💬 ========================================================================== 6a. ટહુકો — the little ones' rhyme every Gujarati kankotri carries. ==========================================================================
-  - **<section> class="band band--tahuko"**
+  - **&lt;section> class="band band--tahuko"**
       - H2: ॥ ટહુકો ॥
 - 💬 ========================================================================== 7. Chapter Four — the reply. A sample form: nothing is sent anywhere. See assets/js/rsvp.js to point it at the couple's own sheet. ==========================================================================
-  - **<section> id="rsvp" class="band band--rsvp"**
+  - **&lt;section> id="rsvp" class="band band--rsvp"**
       - H2: આપ પધારશો ને?
     - 💬 Hidden unless the guest is coming.
     - 💬 Shown when the answer is "જરૂર પધારીશું".
@@ -105,10 +105,10 @@ _Generated from the template's files: page sections and their code comments in o
       - H3: આપની ખોટ સાલશે, મિત્ર
 - 💬 ========================================================================== The closing scene — the countdown and the send-off share one sunset sky, painted once behind both so it runs unbroken from one into the other. ==========================================================================
   - 💬 ========================================================================== The countdown — four plaques hanging on a painted garland, as in template-5. Their centres are measured off the artwork: x = 17.9 / 39.6 / 60.4 / 81.9%. `data-countdown` is the moment it counts down to. ==========================================================================
-  - **<section> class="finale"**
+  - **&lt;section> class="finale"**
       - H2: શુભ ઘડીને હવે બાકી છે શુભ લગ્નોત્સવ
   - 💬 ========================================================================== 8. The send-off. ==========================================================================
-  - **<footer> class="farewell"**
+  - **&lt;footer> class="farewell"**
   - 💬 Released lanterns are added here by assets/js/wishes.js
       - H2: આપ સહકુટુંબ પધારીનવદંપતીને આશીર્વાદ આપશોજી.
 - 💬 /.closing

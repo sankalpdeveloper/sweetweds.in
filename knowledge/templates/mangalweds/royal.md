@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Royal Rajasthan: palace doors, camel, jharokhas |
 | Opening | Carved palace gate opens |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/royal`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |
@@ -238,41 +238,41 @@ const CONFIG = {
 ### Page sequence (from index.html, in order)
 
 - 💬 ============ INTRO ============
-- **<div> id="intro" aria-label="Invitation cover"**
-- **<div> id="introGanesh" class="intro-ganesh"**
-- **<div> id="introMono" class="monogram gold-text"**
-- **<nav> id="nav" aria-label="Sections"**
-- **<main>**
-  - **<section> id="hero" aria-label="Wedding invitation"**
-  - **<section> id="ganesh" class="section cream center"**
+- **&lt;div> id="intro" aria-label="Invitation cover"**
+- **&lt;div> id="introGanesh" class="intro-ganesh"**
+- **&lt;div> id="introMono" class="monogram gold-text"**
+- **&lt;nav> id="nav" aria-label="Sections"**
+- **&lt;main>**
+  - **&lt;section> id="hero" aria-label="Wedding invitation"**
+  - **&lt;section> id="ganesh" class="section cream center"**
 - 💬 RESORT / VENUE SCREEN (optional, from CONFIG.venue)
-  - **<section> id="resort" class="section dark center"**
+  - **&lt;section> id="resort" class="section dark center"**
 - 💬 QUICK LINKS (optional)
-  - **<section> id="links" class="section dark center"**
-  - **<section> id="invite" class="section dark center"**
+  - **&lt;section> id="links" class="section dark center"**
+  - **&lt;section> id="invite" class="section dark center"**
       - H2: We cordially invite you
-  - **<section> id="surprise" class="section cream center"**
+  - **&lt;section> id="surprise" class="section cream center"**
       - H2: Save the date
 - 💬 COUNTDOWN
-  - **<section> id="countdown" class="section dark center"**
+  - **&lt;section> id="countdown" class="section dark center"**
       - H2: The big day approaches
-  - **<section> id="story" class="section cream"**
+  - **&lt;section> id="story" class="section cream"**
       - H2: Our story
-  - **<section> id="events" class="section dark"**
+  - **&lt;section> id="events" class="section dark"**
       - H2: Wedding festivities
-  - **<section> id="journey" class="section cream center"**
+  - **&lt;section> id="journey" class="section cream center"**
       - H2: The journey
 - 💬 MEMORIES (optional: CONFIG.memories) — auto slideshow
-  - **<section> id="memories" class="section cream center"**
+  - **&lt;section> id="memories" class="section cream center"**
       - H2: Our memories
-  - **<section> id="family" class="section cream-2 center"**
+  - **&lt;section> id="family" class="section cream-2 center"**
       - H2: Our families
-  - **<section> id="rsvp" class="section dark center"**
+  - **&lt;section> id="rsvp" class="section dark center"**
       - H2: Board the wedding express
-  - **<section> id="thanks" class="section dark"**
-    - **<div> id="endDoors" class="end-doors"**
+  - **&lt;section> id="thanks" class="section dark"**
+    - **&lt;div> id="endDoors" class="end-doors"**
       - H2: With love & gratitude
-- **<footer> id="credits"**
+- **&lt;footer> id="credits"**
 
 **Buttons:** Open the invitation · Open without music · Play or pause music · Ring the temple bell · Fewer guests · More guests · Send RSVP · Send another response
 

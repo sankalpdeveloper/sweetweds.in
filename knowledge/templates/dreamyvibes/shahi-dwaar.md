@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Royal palace doors, Banarasi red & cream, haveli sunset |
 | Opening | Film: carved palace doors open |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/shahi-dwaar`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -284,33 +284,33 @@ Shahi Dwaar – tap the glow between the brass knockers, the carved palace doors
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 ===== Opening film: tap the glow between the brass knockers, the carved palace doors open onto a courtyard mandap; the names are written in the open sky while the film is still playing, and it stays on its last frame with the names in place. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
     - 💬 preload="none": script.js asks for the film only once the doors are on the screen, so it never slows down the picture of the doors on arrival
     - 💬 data-src: script.js asks for the last frame once the doors are on the screen
-    - **<div> id="gate" class="film__gate"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===== 2. The cream Banarasi jharokha arch (939 × 1674, cut into four: jharokha-edge, -top, -mid and -bottom.webp): the red carpet from the film carries down into it, under a scalloped gold arch with a jharokha on each side, rose vines and brass bowls of roses. The invitation and the two families are filled in from content.js by script.js; a line with nothing to show is hidden. =====
-  - **<section> id="invitation" class="jh" aria-label="The invitation"**
+  - **&lt;section> id="invitation" class="jh" aria-label="The invitation"**
     - 💬 the blessings and the formal invitation
     - 💬 a fine gold rule with a red rose
     - 💬 the families: built by script.js from families in content.js
 - 💬 ===== 3. Save the date (media/save-date.webp, 941 × 1672): a carved sandstone jharokha on cream paper, a red Banarasi dupatta thrown over its corner, bougainvillea and a brass bowl of petals. Its window (x 257–684, y 638–1017) is cut out of the picture: behind the stone hang two red curtains, and behind them the date. Swipe the curtains in any direction and they draw apart. =====
-  - **<section> id="date" class="sd" aria-label="Save the date"**
+  - **&lt;section> id="date" class="sd" aria-label="Save the date"**
     - 💬 the date, behind the curtains
     - 💬 the two red curtains: drag them apart with a finger (or the mouse), in any direction
-    - **<div> id="sd-curtains" class="sd__curtains" aria-label="Draw the curtains apart to reveal the date" role="button"**
+    - **&lt;div> id="sd-curtains" class="sd__curtains" aria-label="Draw the curtains apart to reveal the date" role="button"**
 - 💬 ===== 4. The flower shower (media/flower-shower.webp, 941 × 1671): the bride and groom in a palace courtyard while their friends throw rose petals over them. Its top rows are blended from the save the date's last rows, so the two meet with no line. The words sit in the open sky, under the gold rule. When the page first comes into view a shower of rose petals falls over it. =====
-  - **<section> id="blessings" class="fs" aria-label="Your blessings"**
+  - **&lt;section> id="blessings" class="fs" aria-label="Your blessings"**
 - 💬 ===== 5. The celebrations, one page each (media/event-*.webp, 941 × 1672): a silk dupatta on a brass rod over a carved sandstone shelf, with the ceremony's own things on the shelf. Each picture's top rows are blended from the last rows of the one before (the first from the flower shower's), so they meet with no line. Built by script.js from events in content.js, in the order they happen. =====
-  - **<section> id="celebrations" class="evs" aria-label="The celebrations"**
+  - **&lt;section> id="celebrations" class="evs" aria-label="The celebrations"**
 - 💬 ===== 6. Our moments (media/moments.webp, 941 × 1672, its top rows blended from the reception page's last rows): the couple's photographs one at a time in a carved gold frame (media/moments-frame.webp, see-through where the photo shows), the ones either side peeking in, over a carved sandstone shelf. Swipe, tap a neighbour, or the arrows. Built by script.js from gallery in content.js. =====
-  - **<section> id="moments" class="mo"**
+  - **&lt;section> id="moments" class="mo"**
 - 💬 ===== 7. RSVP: on the same cream paper (media/paper.webp), an ivory card with a double gold edge and a red rose badge. Its lines rise in one after another; the choice slides between accept and decline; the count pops; the rose turns while the reply is sent, and blooms, with a burst of petals, once it is saved. Replies go through the shared RSVP client (assets/lib/rsvp-client.js) to rsvp.endpoint i
-  - **<section> id="rsvp" class="rsv"**
+  - **&lt;section> id="rsvp" class="rsv"**
     - 💬 accept: how many, and which celebrations; decline: a warm word instead. Both share one place, so the card keeps its size and the two simply cross-fade (script.js, sync)
 - 💬 ===== 8. The thank-you (media/ending.webp, 941 × 1672, its top rows blended from the RSVP's paper): a haveli terrace at sunset, carved jali screens hung with bougainvillea, lanterns, brass peacocks on the balustrade and a wine silk dupatta over it. The words keep to the open sky. A few sky lanterns rise over the balustrade on the right the first time it comes into view, and more with each tap on t
-  - **<section> id="thanks" class="end"**
+  - **&lt;section> id="thanks" class="end"**
     - 💬 the lantern hanging in the jharokha: tap it, and sky lanterns rise over the balustrade on the right
 - 💬 pause or play the song (shown once the doors are tapped; script.js, from music in content.js). While it plays, the rose turns slowly and a soft gold ring goes out from it.
 - 💬 smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt)

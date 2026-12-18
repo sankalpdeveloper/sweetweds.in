@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Ivory curtains, garden pavilion, cream floral wallpaper |
 | Opening | Film: ivory curtains part |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/ivory-pavilion`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -263,37 +263,37 @@ Ivory Pavilion – tap the seam of the ivory curtains, they part on film onto a 
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 ===== Opening film: tap the seam of the ivory curtains, they part onto a garden with a white pavilion; the names and families are written into the open cream sky while the film plays on. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
     - 💬 preload="none": script.js asks for the film only once the curtains are on the screen, so it never slows down the first picture
     - 💬 data-src: script.js asks for the last frame once the curtains are on the screen
     - 💬 built by script.js: each name, "Daughter of" / "Son of", the parents, and "&" between them
     - 💬 the cream floral wallpaper grows out of the foot of the film once it has finished
-    - **<div> id="gate" class="film__gate"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===== After the film: the page scrolls on over the cream floral wallpaper (media/wallpaper.webp, the same as Ring Box's). =====
   - 💬 2. the invitation in the gold frame (media/frame.webp, Ring Box's): the heading, the words, then each name with their family (from content.js, by script.js)
-  - **<section> id="couple" class="invite" aria-label="The invitation"**
+  - **&lt;section> id="couple" class="invite" aria-label="The invitation"**
   - 💬 3. save the date: the champagne gold emblem (media/date-cover.webp, drawn on the canvas by script.js) over the same shape in ivory with the same gold rim (media/date-under.webp), where the date lies: scratch the gold away and the date shows, then a few petals spread out
-  - **<section> id="date" class="sd" aria-label="Save the date"**
+  - **&lt;section> id="date" class="sd" aria-label="Save the date"**
     - 💬 the petals that spread out once the date shows (script.js adds them)
     - 💬 a cartoon hand rubbing over the gold, until the first scratch
   - 💬 4. the celebrations begin: the heading and a few words under an ivory and champagne-gold vine with white roses above them (media/vine.webp, 1100 × 138, see-through)
-  - **<section> id="celebrations" class="cel" aria-label="The celebrations"**
+  - **&lt;section> id="celebrations" class="cel" aria-label="The celebrations"**
   - 💬 the bride and groom on an ivory and gold sofa under a garland of white roses (media/couple.webp, see-through)
   - 💬 5. the ceremonies: one ivory and champagne-gold Jharokha frame each (media/jharokha-top, -mid and -bottom.webp, cut from one 1122 × 1402 picture: only the plain middle of its sides stretches), with the ceremony's own picture. Built by script.js from events in content.js.
-  - **<section> id="ceremonies" class="evs" aria-label="The ceremonies"**
+  - **&lt;section> id="ceremonies" class="evs" aria-label="The ceremonies"**
   - 💬 the venue, the same for every ceremony: written once, with one Directions button
-  - **<section> id="venue" class="venue" aria-label="The venue"**
+  - **&lt;section> id="venue" class="venue" aria-label="The venue"**
   - 💬 8. the couple's photographs: one at a time in an arched gold frame, the ones either side peeking in. Swipe, or the arrows on a computer (Blossom Palace's album). Built from gallery in content.js.
-  - **<section> id="album" class="alb"**
+  - **&lt;section> id="album" class="alb"**
   - 💬 11. RSVP: Ring Box's form, in the Banarasi Jharokha frame (media/rsvp-top, -mid, -bottom.webp). Replies go through the shared RSVP client (assets/lib/rsvp-client.js).
-  - **<section> id="rsvp" class="rsvp"**
+  - **&lt;section> id="rsvp" class="rsvp"**
     - 💬 only when accepting: opens and closes smoothly
     - 💬 "Regretfully decline": a few warm words in the guests' place, so the card never feels empty
     - 💬 which celebrations: one gold pill each, all ticked to begin with (script.js; hidden with only one)
   - 💬 12. The thank-you (media/ending.webp, 941 × 1672): an ivory mandap with two seats, white peacocks and jasmine vines at sunset; its top fades into the wallpaper. The words are in its open cream sky.
-  - **<section> id="thank-you" class="end" aria-label="Thank you"**
+  - **&lt;section> id="thank-you" class="end" aria-label="Thank you"**
 - 💬 pause or play the song (shown once the curtains are tapped; script.js, from music in content.js). While it plays, the ivory blossom turns slowly and a soft gold ring goes out from it.
 - 💬 smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt)
 

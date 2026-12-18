@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Jasmine swing by Lake Pichola, Udaipur |
 | Opening | Still image + tap → film |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/mogra-jhula`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -116,16 +116,16 @@ window.INVITE = {
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
-  - **<section> id="home" class="film" aria-label="Opening"**
-  - **<section> id="couple" class="arch" aria-label="Invitation and families"**
-  - **<section> id="date" aria-label="Wedding date"**
-  - **<section> id="celebrations"**
-    - **<header> class="reveal"**
-  - **<section> id="album" aria-label="Photographs"**
-  - **<section> id="venue"**
-  - **<section> id="rsvp"**
-  - **<section> id="thank-you"**
+- **&lt;main>**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="couple" class="arch" aria-label="Invitation and families"**
+  - **&lt;section> id="date" aria-label="Wedding date"**
+  - **&lt;section> id="celebrations"**
+    - **&lt;header> class="reveal"**
+  - **&lt;section> id="album" aria-label="Photographs"**
+  - **&lt;section> id="venue"**
+  - **&lt;section> id="rsvp"**
+  - **&lt;section> id="thank-you"**
 
 **Buttons:** Open the wedding invitation · Skip · Previous photo · Next photo · Send my reply · Change my reply · Copy edit link · Play music
 

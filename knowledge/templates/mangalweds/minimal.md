@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Minimal luxe: monogram, gold dust |
 | Opening | Monogram draws, box opens |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/minimal`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | synthesised |
@@ -206,30 +206,30 @@ const CONFIG = {
 ### Page sequence (from index.html, in order)
 
 - 💬 ============ INTRO ============
-- **<div> id="intro" aria-label="Invitation cover"**
-- **<div> id="introNames" class="intro-names"**
-- **<nav> id="nav" aria-label="Sections"**
-- **<main>**
-  - **<section> id="hero"**
+- **&lt;div> id="intro" aria-label="Invitation cover"**
+- **&lt;div> id="introNames" class="intro-names"**
+- **&lt;nav> id="nav" aria-label="Sections"**
+- **&lt;main>**
+  - **&lt;section> id="hero"**
 - 💬 INVITATION
-  - **<section> id="invite" class="section"**
+  - **&lt;section> id="invite" class="section"**
       - H2: Two families,one celebration.
 - 💬 COUNTDOWN
-  - **<section> id="countdown" class="section dark"**
+  - **&lt;section> id="countdown" class="section dark"**
       - H2: Until wesay yes
-  - **<section> id="story" class="section"**
+  - **&lt;section> id="story" class="section"**
       - H2: How we gothere.
-  - **<section> id="events" class="section paper-2"**
+  - **&lt;section> id="events" class="section paper-2"**
       - H2: Where to be,and when.
-  - **<section> id="journey" class="section dark"**
+  - **&lt;section> id="journey" class="section dark"**
       - H2: Two cities,one long weekend.
-  - **<section> id="family" class="section"**
+  - **&lt;section> id="family" class="section"**
       - H2: With love fromour families.
-  - **<section> id="rsvp" class="section paper-2"**
+  - **&lt;section> id="rsvp" class="section paper-2"**
       - H2: Will youjoin us?
-  - **<section> id="thanks" class="section dark"**
+  - **&lt;section> id="thanks" class="section dark"**
       - H2: See you onthe dance floor.
-- **<footer> id="credits"**
+- **&lt;footer> id="credits"**
 
 **Buttons:** Open the invitation · Open without music · Play or pause music · Fewer guests · More guests · Send reply · Change my reply
 

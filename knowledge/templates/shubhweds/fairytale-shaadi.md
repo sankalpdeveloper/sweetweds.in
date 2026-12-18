@@ -5,8 +5,8 @@
 | Occasion | Wedding |
 | Theme | Template-4: storybook film, pop-up palace mandap |
 | Opening | Film: closed storybook opens |
-| Came from | Shubh Weds (`—`) |
-| Build pattern | D · index.html + assets/js/main.js (minified); content in <script type="application/json"> blocks |
+| Came from | Shubh Weds (`/shubhweds/demo/template-4`) |
+| Build pattern | D · index.html + assets/js/main.js (minified); content in &lt;script type="application/json"> blocks |
 | RSVP | WhatsApp |
 | Music | song file |
 | On home page | no |
@@ -22,7 +22,7 @@
 5. RSVP: composed into a WhatsApp message
 6. Counting down to forever: countdown pendants on a toran, closing line, "Send a blessing" paper dove, footer
 
-**Notes:** Same code as anand-karaj with different art; content in <script type="application/json"> blocks (book-config, gallery-config, finale-config).
+**Notes:** Same code as anand-karaj with different art; content in &lt;script type="application/json"> blocks (book-config, gallery-config, finale-config).
 
 > **Note:** this template's JS is minified and starts with a guard that blocks right-click and dev tools and redirects to sweetevents.in on any other domain. Read the CSS and index.html comments; there is no readable JS source here.
 
@@ -146,23 +146,23 @@ _Generated from the template's files: page sections and their code comments in o
 
 - 💬 One small ornament, drawn once and reused under every heading.
 - 💬 1. Opening film ========================================================== The page opens on the film's first frame, the closed storybook, with a "Tap to open" button; a tap anywhere on the book plays the film. It plays once, muted, and stops on its last frame: the couple under a mandap in a pop-up palace, with an empty banner the doves carry in above them. assets/js/main.js writes the names onto 
-- **<header> class="intro"**
+- **&lt;header> class="intro"**
   - 💬 the picture and the names zoom together, so the names stay on the banner
     - H1: Arjun & Kiara
 - 💬 Background music: starts with the tap that opens the book (or Skip), the gesture browsers need before a page may play sound, and loops. The round button bottom-right turns it off and on; it appears once the film ends. To change the song, change the src.
-- **<main>**
+- **&lt;main>**
 - 💬 2. The invitation ===================================================== Three layers, as in template-2: misty mustard fields and a Gurdwara behind, the ivory arch with every word inside it, and jhumars swaying in front. The arch grows with its text — longer names simply add another flower to its sides — so edit the words freely.
-  - **<section> id="invitation" class="invitation"**
+  - **&lt;section> id="invitation" class="invitation"**
     - 💬 one jhumar, hung three times on chains of different lengths
     - 💬 one line each, so a narrow screen wraps within a line
       - H2: Arjun S/O Shri Rajesh Malhotra & Smt. Sunita Malhotra & Kiara D/O Shri Vikram Mehta & Smt. Neha Mehta
 - 💬 3. Our events ========================================================= One small closed storybook per event, stacked down the page and joined by a gold vine. As each book scrolls up the screen its cover swings open onto that event's page, and closes again on the way back. The books take turns: odd chapters open to the left, even ones to the right. assets/js/main.js builds the whole section from t
-  - **<section> id="events" class="tale" aria-label="Our events"**
+  - **&lt;section> id="events" class="tale" aria-label="Our events"**
   - 💬 petals drifting slowly behind the books
 - 💬 4. Gallery ============================================================ One photo at a time inside the phulkari frame, a kalira hanging beneath it, with arrows, dots and a row of framed thumbnails; a tap opens it full screen. assets/js/main.js builds it from the JSON below. Each photo needs two copies in assets/media/: "src", 1200px on its long side, and "thumb", 240px. "focus" is where to crop it
-  - **<section> id="gallery" class="gallery section" aria-label="Gallery"**
+  - **&lt;section> id="gallery" class="gallery section" aria-label="Gallery"**
 - 💬 5. RSVP =============================================================== Nothing is submitted anywhere: the reply is composed into a WhatsApp message to data-whatsapp and the guest presses send themselves. Set data-whatsapp to the family's number, country code first.
-  - **<section> class="section rsvp-section"**
+  - **&lt;section> class="section rsvp-section"**
       - H2: Will you come?
     - 💬 Hidden unless the guest is coming.
 - 💬 6. Counting down to forever ========================================== The close of the page, under one watercolour sky: the countdown on four pendants hanging from a toran, a closing line, "Send a blessing" — a paper dove carries a blessing to a string of notes — and the footer. assets/js/main.js builds it all from the JSON below. weddingDateTime is the moment it counts down to, with its time zon

@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Rose arbour garden |
 | Opening | Garden gate opens |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/rosegarden`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file |
@@ -212,8 +212,8 @@ const CONFIG = {
 
 ### Page sequence (from index.html, in order)
 
-- **<div> id="gate" aria-label="Invitation cover" role="dialog"**
-- **<main> id="main"**
+- **&lt;div> id="gate" aria-label="Invitation cover" role="dialog"**
+- **&lt;main> id="main"**
 
 **Buttons:** Open the invitation · Step into the garden · open without music · Music on or off
 

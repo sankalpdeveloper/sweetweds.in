@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Shri Krishna, Dwarka palace, Gujarati kankotri wording |
 | Opening | Film: teal curtains part |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/dwarkadhish`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -318,30 +318,30 @@ Dwarkadhish – tap the teal curtains, they part on Shri Krishna at a palace win
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 ===== Opening film: tap the teal curtains, they part on Shri Krishna at a palace window above Dwarka; the details are written in the open sky while the film is still playing. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
-    - **<div> id="gate" class="film__gate"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===== The golden palace niche (media/niche.webp, 941 × 1731): the blessing, the invitation and the two families. Everything is filled in from content.js by script.js; a line with nothing to show is hidden. =====
-  - **<section> id="invitation" class="niche" aria-label="The invitation"**
+  - **&lt;section> id="invitation" class="niche" aria-label="The invitation"**
     - 💬 3. Traditional blessings and formal invitation
     - 💬 a fine gold rule with the eye of Krishna's peacock feather
     - 💬 4. The families: built by script.js from families in content.js
 - 💬 ===== Save the date (media/save-the-date.webp, 887 × 1774; its arch and frames are part of the picture). The golden rail along its top is the ledge the niche's lamps stand on. Every word and number is real text, placed by style.css. =====
-  - **<section> id="save-the-date" class="std" aria-label="Save the date"**
+  - **&lt;section> id="save-the-date" class="std" aria-label="Save the date"**
 - 💬 ===== The celebrations begin (media/hindola.webp, 941 × 1672): a bride and groom on a golden hindola. The heading is in the open parchment above them, the welcome under the swing between the two lamps, and the days of the celebrations in the arch at its foot. Every word is real text, placed by style.css; a box with nothing to show is hidden. =====
-  - **<section> id="celebrations" class="cel" aria-label="The celebrations"**
+  - **&lt;section> id="celebrations" class="cel" aria-label="The celebrations"**
 - 💬 ===== Each ceremony, in date order, in its own golden temple card (media/event-card-*.webp: the frame's crest, its plain sides and its foot, so the card grows with a ceremony's words without stretching a carving). Built by script.js from events in content.js. =====
-  - **<section> id="ceremonies" class="evs"**
+  - **&lt;section> id="ceremonies" class="evs"**
       - H2: The ceremonies
 - 💬 the album and RSVP share one sheet of parchment, so it runs on from one to the other
   - 💬 ===== The couple's photographs, on the cards' parchment (media/parchment.webp): one at a time in a golden arch, the ones on either side peeking in. Swipe, or the arrows on a computer. Built by script.js from gallery in content.js. =====
-  - **<section> id="album" class="paper alb"**
+  - **&lt;section> id="album" class="paper alb"**
   - 💬 the end of the ceremonies: the flowered arch from the foot of the hindola page, upside down, on its own (media/events-foot.webp, 941 × 310, transparent around it)
   - 💬 ===== RSVP, on the same parchment. Replies go through the shared RSVP client (assets/lib/rsvp-client.js) to rsvp.endpoint in content.js. =====
-  - **<section> id="rsvp" class="paper rsv"**
+  - **&lt;section> id="rsvp" class="paper rsv"**
   - 💬 ===== The ending: a palace garden above Dwarka at sunset, with peacocks on its path (media/ending.webp, 939 × 1674), its sky fading in from the parchment. The thank-you is written in the open sky between its two pavilions, and the page ends on the picture. =====
-  - **<footer> id="thanks" class="paper end"**
+  - **&lt;footer> id="thanks" class="paper end"**
 - 💬 pause or play the song (shown once the curtains are tapped; script.js, from music in content.js). The conch fills with gold, from its tip up, as the guest scrolls down the page.
 - 💬 smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt)
 

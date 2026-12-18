@@ -5,7 +5,7 @@
 | Occasion | House warming |
 | Theme | Green door under wisteria, Shri Ganesh courtyard, lavender arch |
 | Opening | Film: front door swings open |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/home_warming/template-1`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | — |
 | Music | song file |
@@ -141,15 +141,15 @@ Housewarming · Template 1 – tap the green door, it swings open onto a cream c
 
 ### Page sequence (from index.html, in order)
 
-- 💬 the gold rule between parts, used several times with <use>
-- **<main>**
+- 💬 the gold rule between parts, used several times with &lt;use>
+- **&lt;main>**
 - 💬 ===== Opening film: tap the door, it opens on Shri Ganesh; the details are written on the last frame. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
     - 💬 written onto the empty cream wall of the last frame
     - 💬 once page 1 is written: a soft cue down to the details
-    - **<div> id="gate" class="film__gate"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===== Page 2: the details, inside a cream arch between lavender flowers (media/arch.webp, 941 × 1671) =====
-  - **<section> id="details" class="arch" aria-label="The details"**
+  - **&lt;section> id="details" class="arch" aria-label="The details"**
     - 💬 on the floor under the arch
 - 💬 pause or play the song (shown once it starts; script.js, from music in content.js)
 - 💬 a brass bell: it sways while the song plays, with soft rings of sound

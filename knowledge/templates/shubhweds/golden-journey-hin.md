@@ -5,7 +5,7 @@
 | Occasion | Wedding (Hindi) |
 | Theme | Template-3 Hindi edition |
 | Opening | Same as golden-journey |
-| Came from | Shubh Weds (`—`) |
+| Came from | Shubh Weds (`/shubhweds/demo/template-3-hin`) |
 | Build pattern | B · modular assets/js/*.js (minified) + assets/css + config.js (timings only); text in index.html |
 | RSVP | sample form |
 | Music | song file |
@@ -67,25 +67,25 @@ _Generated from the template's files: page sections and their code comments in o
 
 - 💬 The heart the scratch card is clipped to. Declared once here, in fractions of the card's own box, so it fits the heart at any size.
 - 💬 ========================================================================== 1. Preloader. Holds until the hero video has a frame to show. ==========================================================================
-- **<div> id="preloader" class="preloader"**
+- **&lt;div> id="preloader" class="preloader"**
 - 💬 ========================================================================== 2. Background music. Starts on the tap that opens the invitation, which is the gesture browsers require before any sound plays. ==========================================================================
-- **<main>**
+- **&lt;main>**
 - 💬 ========================================================================== 3. Hero. The opening film behind the couple's names. Tapping the cover starts it and deals the names in; the page is held still until the film has finished playing, then the scroll hint appears. ==========================================================================
-  - **<section> id="hero" class="hero"**
+  - **&lt;section> id="hero" class="hero"**
   - 💬 Plays once and holds on its last frame, which is the backdrop the names sit on for the rest of the page.
   - 💬 Sits over the video until the video has a frame of its own.
-    - **<div> id="hero-cover" class="hero__cover"**
+    - **&lt;div> id="hero-cover" class="hero__cover"**
   - 💬 Offered once the film is under way. Top right, because the music button already holds the bottom-right corner.
   - 💬 Where the English page reads "Weds", this one writes संग — the word a Hindi card sets between the two names.
       - H2: आयुष
       - H2: निकिता
 - 💬 ========================================================================== 4. The invitation, worded as a Hindi wedding card reads: the blessing, then "चि. (groom) (… के सुपुत्र) का शुभ विवाह सौ. कां. (bride) (… की सुपुत्री) के साथ होना निश्चित हुआ है", then the request to come with the whole family and bless the couple. ==========================================================================
-  - **<section> class="section invite"**
+  - **&lt;section> class="section invite"**
       - H2: सस्नेह निमंत्रण
       - H1: चि. आयुष
       - H1: सौ. कां. निकिता
 - 💬 ========================================================================== 5. Scratch the heart to uncover the date. ==========================================================================
-  - **<section> class="section scratch"**
+  - **&lt;section> class="section scratch"**
   - 💬 Gold flecks drifting through the section; built by assets/js/effects.js
       - H4: एक मीठा-सा आश्चर्य
       - H2: दिल को खुरचिए और जानिए हमारे विवाह की शुभ तिथि
@@ -94,53 +94,53 @@ _Generated from the template's files: page sections and their code comments in o
     - 💬 A double gold edge: a solid line, and a dotted one just inside it.
       - H3: खुरचकर देखें! ✨
 - 💬 ========================================================================== 6. Countdown. `data-countdown` is what it counts down to. The numbers are written in Devanagari numerals by assets/js/countdown.js. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: शुभ घड़ी अब निकट है
 - 💬 ========================================================================== 7. Our story. The carousel advances on its own and can be dragged. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: हमारी प्रेम कहानी
 - 💬 ========================================================================== 8. Wedding events. Mehndi, Sangeet and Haldi in Ahmedabad, then the flight, then the wedding in Udaipur. Each card plays its own film. ==========================================================================
-  - **<section> class="section events"**
+  - **&lt;section> class="section events"**
       - H2: मांगलिक कार्यक्रम
-    - **<article> class="event"**
-      - **<header>**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: मेहंदी
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">गुजरात, भारत</p>
-    - **<article> class="event"**
-      - **<header>**
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">गुजरात, भारत&lt;/p>
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: संगीत संध्या
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">गुजरात, भारत</p>
-    - **<article> class="event"**
-      - **<header>**
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">गुजरात, भारत&lt;/p>
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: हल्दी
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">गुजरात, भारत</p>
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">गुजरात, भारत&lt;/p>
     - 💬 The celebration moves cities. The plane flies down the dashed line as this section is scrolled — see assets/js/journey.js.
-    - **<article> class="event"**
-      - **<header>**
+    - **&lt;article> class="event"**
+      - **&lt;header>**
         - H3: पाणिग्रहण संस्कार
-      - **<footer> class="event__venue"**
-      - 💬 <p class="event__country">राजस्थान, भारत</p>
+      - **&lt;footer> class="event__venue"**
+      - 💬 &lt;p class="event__country">राजस्थान, भारत&lt;/p>
 - 💬 ========================================================================== 9. With blessings from — the family, as a Hindi card lists them. ==========================================================================
-  - **<section> class="section"**
+  - **&lt;section> class="section"**
       - H2: आशीर्वाद एवं स्नेह
       - H4: दादा-दादी
       - H4: भैया-भाभी
       - H4: दीदी-जीजाजी
       - H4: नन्हे-मुन्ने
 - 💬 ========================================================================== 9a. बाल मनुहार — the little ones' plea to come, which a Hindi wedding card carries the way a Gujarati kankotri carries its ટહુકો. ==========================================================================
-  - **<section> class="section manuhar"**
+  - **&lt;section> class="section manuhar"**
       - H2: ॥ बाल मनुहार ॥
     - 💬 Each line is two half-lines; on a phone they stack, so a line never breaks in the middle of its rhyme.
 - 💬 ========================================================================== 10. RSVP — a boarding pass for the journey the events just took, Ahmedabad to Udaipur. The guest fills it in; sending it stamps the pass and turns it into their issued ticket. A sample: replies are acknowledged but not sent anywhere — see assets/js/rsvp.js to point it at your own endpoint. The airport codes stay in Latin le
-  - **<section> id="rsvp" class="section rsvp"**
+  - **&lt;section> id="rsvp" class="section rsvp"**
       - H2: आप पधारेंगे न?
     - 💬 Only while the guest is coming.
     - 💬 The issued pass. assets/js/rsvp.js fills it in, and switches it to its "regrets" look when the guest cannot come.
 - 💬 ========================================================================== 11. Footer — a postcard home, airmail border and all, addressed to the guests. The postmark is in Devanagari numerals like the rest of the page. ==========================================================================
-- **<footer> class="footer"**
+- **&lt;footer> class="footer"**
 
 **Buttons:** संगीत चलाएँ · आगे बढ़ें › · एक अतिथि कम · एक अतिथि और · स्वीकृति भेजें · एक और उत्तर भेजें
 

@@ -5,7 +5,7 @@
 | Occasion | Wedding (Gujarati) |
 | Theme | One diya lights the haveli |
 | Opening | Hero film: diya ignites → haveli → names |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/deepak`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file |

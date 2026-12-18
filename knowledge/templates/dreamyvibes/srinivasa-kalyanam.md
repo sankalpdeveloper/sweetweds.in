@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Telugu/Tirupati: Sri Venkateswara & Padmavathi, burgundy silk |
 | Opening | Film: temple doors open |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/srinivasa-kalyanam`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -297,33 +297,33 @@ Srinivasa Kalyanam – tap the temple doors, they open on Sri Venkateswara and P
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 ===== Opening film: tap the doors, they open on Sri Venkateswara and Padmavathi Thayar; the couple's names and their parents' names are written on the last frame. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
     - 💬 written on the open maroon velvet of the last frame
-    - **<div> id="gate" class="film__gate"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===== The golden lotus divider (media/divider.webp): its beam lies along the line where the film's last frame meets the hall, so the two join behind it. =====
 - 💬 ===== The burgundy silk hall (media/hall.webp, 941 × 2024): the blessing, the formal invitation and the two families. Everything is filled in from content.js by script.js; a line with nothing to show is hidden. =====
-  - **<section> id="invitation" class="hall" aria-label="The invitation"**
+  - **&lt;section> id="invitation" class="hall" aria-label="The invitation"**
     - 💬 a fine gold rule with a lotus, like the lotuses carved on the doors
     - 💬 4. The families: built by script.js from families in content.js
 - 💬 ===== Save the date (media/countdown.webp, 941 × 1672; its big arch is part of the picture) and the countdown on four hanging plaques (media/plaques.webp, 1722 × 804, see-through). Every word and number is real text, placed by style.css. =====
-  - **<section> id="save-the-date" class="std" aria-label="Save the date"**
+  - **&lt;section> id="save-the-date" class="std" aria-label="Save the date"**
       - H2: Save the Date
 - 💬 ===== The celebrations: Sri Venkateswara above a carved temple doorway (media/temple.webp, 1122 × 1358, see-through), on velvet that carries on from the page above (media/velvet.webp). The arch rises between the two lamp birds; the words are in the doorway. =====
-  - **<section> id="celebrations" class="fest" aria-label="The celebrations"**
+  - **&lt;section> id="celebrations" class="fest" aria-label="The celebrations"**
 - 💬 ===== The events: one silk banner each, built by script.js from events in content.js. Two see-through photos take turns: media/silk-a.webp (roses on the left) and silk-b.webp (roses on the right), 1009 × 1526. =====
-  - **<section> id="ceremonies" class="evs" aria-label="The events"**
+  - **&lt;section> id="ceremonies" class="evs" aria-label="The events"**
 - 💬 ===== The venue, on the same velvet, with a button that opens Google Maps =====
-  - **<section> id="venue" class="venue" aria-label="The venue"**
+  - **&lt;section> id="venue" class="venue" aria-label="The venue"**
 - 💬 ===== The photographs, one at a time in a golden temple arch (media/frame.webp, 1004 × 1499, see-through inside). The photographs lie behind the arch. Filled in by script.js from gallery in content.js; the arrows, the dots, a sideways swipe and the arrow keys all change them. It opens under a pointed silk arch (media/arch-start.webp, 941 × 640): the canopy that ends the page, turned the other way 
-  - **<section> id="photos" class="album" aria-label="Our photographs"**
+  - **&lt;section> id="photos" class="album" aria-label="Our photographs"**
       - H2: Moments Together
 - 💬 ===== The RSVP, on cream with a burgundy and gold edge. script.js fills in the events and sends the reply with the shared RSVP code (assets/lib/rsvp-client.js). =====
-  - **<section> id="rsvp" class="rsvp" aria-label="RSVP"**
+  - **&lt;section> id="rsvp" class="rsvp" aria-label="RSVP"**
       - H2: Kindly RSVP
 - 💬 ===== The thank you. The words grow narrower as they run down into the pointed canopy of the wedding hall (media/ending.webp, 941 × 1672, its top fades in from the velvet), which ends the page; the credit is on its dark floor. =====
-  - **<section> id="thanks" class="thanks" aria-label="Thank you"**
+  - **&lt;section> id="thanks" class="thanks" aria-label="Thank you"**
 - 💬 The song's button, at the bottom right (shown once the doors are tapped; script.js): Lord Venkateswara's tilak, the same shape as on the temple doorway. It starts as a fine gold outline and its white and red rise from the foot as the guest scrolls, full at the end of the page. It moves only while the song plays. The coloured tilak sits in a window that slides up while the tilak inside slides down 
 - 💬 smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt)
 

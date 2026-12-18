@@ -5,8 +5,8 @@
 | Occasion | Wedding |
 | Theme | Template-6: sage doors, rose garden, pearls, butterflies |
 | Opening | Film: carved sage doors open |
-| Came from | Shubh Weds (`—`) |
-| Build pattern | D · index.html + assets/js/main.js (minified); content in <script type="application/json"> blocks |
+| Came from | Shubh Weds (`/shubhweds/demo/template-6`) |
+| Build pattern | D · index.html + assets/js/main.js (minified); content in &lt;script type="application/json"> blocks |
 | RSVP | sample form |
 | Music | song file |
 | On home page | no |
@@ -166,7 +166,7 @@ _Generated from the template's files: page sections and their code comments in o
 
 - 💬 Gold ornament, drawn once and reused.
 - 💬 1. Opening film ========================================================== The page opens on the film's first frame: two carved sage doors, with the words "Tap to open" in the cartouche where they meet. A tap anywhere plays the film (muted, it has no sound of its own): the doors open, ivory curtains part, and a rose garden with a fountain is revealed. The film stops on that garden, and the words b
-- **<header> class="intro"**
+- **&lt;header> class="intro"**
   - 💬 The first frame, laid over the video until the film is actually moving, so no browser ever shows a black frame in between.
   - 💬 The last frame, swapped in as the film ends: a still is drawn once, a paused video is redrawn every frame.
   - 💬 The whole picture is the button; what it says sits in the cartouche.
@@ -175,34 +175,34 @@ _Generated from the template's files: page sections and their code comments in o
   - 💬 A few motes of gold light drifting up through the garden.
 - 💬 appears with the garden words, once scrolling is handed back
 - 💬 Background music: starts with the tap that opens the doors (or Skip), the gesture browsers need before a page may play sound, and loops. The round button bottom-right turns it off and on; it appears once the film ends. To change the song, change the src.
-- **<main>**
+- **&lt;main>**
 - 💬 2. The invitation ===================================================== As in template-4: the pearl-edged ivory arch with every word inside it, and jhumars swaying in front of its shoulders, here on the page's leaf-and-pearl wallpaper. The arch grows with its text — its pearl border simply repeats — so edit the words freely. The pictures here carry data-src, not src: main.js gives them their src o
-  - **<section> id="invitation" class="invitation"**
+  - **&lt;section> id="invitation" class="invitation"**
     - 💬 one jhumar, hung three times on chains of different lengths
     - 💬 one line each, so a narrow screen wraps within a line
       - H2: Vihaan S/O Shri Rajiv Kapoor & Smt. Meera Kapoor & Anaya D/O Shri Arvind Shah & Smt. Kavita Shah
 - 💬 3. Scratch to reveal ================================================== A heart of sage glitter, edged in gold, hides the date. Scratching it away (assets/js/main.js paints the glitter on a canvas) reveals the date on ivory underneath; once enough is gone the rest melts away, the heart beats, small hearts burst out, and "Save the date" appears, which adds the wedding to the guest's own calendar. T
-  - **<section> id="save-date" class="save-date"**
-    - **<header> class="save-date__head reveal"**
+  - **&lt;section> id="save-date" class="save-date"**
+    - **&lt;header> class="save-date__head reveal"**
         - H2: Scratch to Reveal
     - 💬 the heart's shadow and ivory ground, drawn once behind everything
     - 💬 the gold edge, over the glitter
     - 💬 a finger that shows what to do, until the guest has started
 - 💬 4. The celebrations =================================================== One arched card per function, hung from a string of pearls that draws itself down the page as you scroll. Each card is built by assets/js/main.js from the JSON below — edit that, not the cards: couple the couple's names (kept for later use) id a short name; also the alt text ("Haldi ceremony …") name shown in script on the car
-  - **<section> id="functions" class="functions"**
-    - **<header> class="functions__head reveal"**
+  - **&lt;section> id="functions" class="functions"**
+    - **&lt;header> class="functions__head reveal"**
         - H2: The Celebrations
 - 💬 5. Counting down ===================================================== The days, hours, minutes and seconds to the wedding, in the four sage windows of a pearl-and-rose plaque (countdown-plaque.webp). The numbers are text set over the windows; main.js counts down to data-target (ISO time with the +05:30 offset), and only while the section is on screen. Once the moment has passed it rests on zeros 
-  - **<section> id="countdown" class="countdown"**
-    - **<header> class="countdown__head reveal"**
+  - **&lt;section> id="countdown" class="countdown"**
+    - **&lt;header> class="countdown__head reveal"**
         - H2: Our Forever
 - 💬 6. Our moments ======================================================== As in template-4's gallery: one photo at a time inside the scalloped sage-and-pearl frame (gallery-frame-rect.webp), arrows either side, its caption, dots, and a row of small arched frames (gallery-frame-arch.webp) to jump to. A new photo bleeds in like watercolour; it moves on by itself every 5 seconds while on screen (a line
-  - **<section> id="gallery" class="gallery"**
-    - **<header> class="gallery__head reveal"**
+  - **&lt;section> id="gallery" class="gallery"**
+    - **&lt;header> class="gallery__head reveal"**
         - H2: Our Moments
 - 💬 7. RSVP ============================================================== An arched soft blush card with the reply form: name, phone, coming or not, how many (only when coming) and a message. Like every sample here it sends nothing anywhere: assets/js/rsvp.js gathers the reply, logs it and thanks the guest. To collect real replies, POST its `reply` to the couple's own endpoint. The two answers end on
-  - **<section> id="rsvp" class="rsvp"**
-    - **<header> class="rsvp__head reveal"**
+  - **&lt;section> id="rsvp" class="rsvp"**
+    - **&lt;header> class="rsvp__head reveal"**
         - H2: Will You Join Us?
     - 💬 hidden unless the guest is coming
     - 💬 after "Joyfully accept"
@@ -210,13 +210,13 @@ _Generated from the template's files: page sections and their code comments in o
     - 💬 after "Regretfully decline"
       - H3: You will be missed, friend
 - 💬 8. Thank you ========================================================== The last page: the rose terrace and its fountain, a screen tall, with the closing words in the open sky above the trees. Its top melts into the wallpaper above. A phone or a tablet held upright gets the tall picture (thanks-garden.webp, 941 × 1672); a laptop or any screen wider than it is tall gets the wide one (thanks-garden-
-  - **<section> id="thanks" class="thanks"**
+  - **&lt;section> id="thanks" class="thanks"**
       - H2: Thank You
   - 💬 rose petals falling over the terrace, and a few motes of gold light drifting up
   - 💬 two butterflies wandering round the fountain (main.js adds them)
   - 💬 The blessings "Send a blessing" (in the footer below) sends, in turn, round and round. Add or reword them freely.
 - 💬 The foot of the page: the walkway that runs on from the terrace (thanks-walk.webp, 1671 × 521, the lower part of "Peach Rose Garden Pathway"), with everything standing on its path. "Send a blessing": a butterfly lifts off the button and carries the next blessing up over the terrace and away, while the blessing shows in the note below.
-  - **<footer> class="foot"**
+  - **&lt;footer> class="foot"**
   - 💬 the butterflies carrying blessings, over the whole screen
 
 **Buttons:** Open the invitation · Skip intro · Turn music on · Joyfully accept · Regretfully decline · One fewer guest · One more guest · Send RSVP · Change my reply · Send a blessing

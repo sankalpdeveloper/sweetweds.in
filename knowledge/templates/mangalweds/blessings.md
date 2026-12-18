@@ -5,7 +5,7 @@
 | Occasion | Baby shower |
 | Theme | Nursery: doors, heart frame, toy train |
 | Opening | Doors open |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/blessings`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |
@@ -146,9 +146,9 @@ const CONFIG = {
 ### Page sequence (from index.html, in order)
 
 - 💬 Shared painted pieces (gradients, filters, symbols)
-- **<div> id="intro"**
-- **<main> id="story"**
-- **<nav> id="dots" class="hud" aria-label="Scenes"**
+- **&lt;div> id="intro"**
+- **&lt;main> id="story"**
+- **&lt;nav> id="dots" class="hud" aria-label="Scenes"**
 
 **Buttons:** Open with music · open without music · Music on or off · Pause or play the slideshow
 

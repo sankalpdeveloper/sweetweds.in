@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Krishna/Braj: lotus pond, swing, bansuri |
 | Opening | Gate opens |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/madhuban`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file |
@@ -194,28 +194,28 @@ const CONFIG = {
 ### Page sequence (from index.html, in order)
 
 - 💬 ============== GATE ==============
-- **<div> id="intro" aria-label="Invitation cover" role="dialog"**
+- **&lt;div> id="intro" aria-label="Invitation cover" role="dialog"**
   - H1: Anjali&Kunal
-- **<main> id="main"**
+- **&lt;main> id="main"**
 - 💬 1. Ganesh on the lotus pond
-  - **<section> id="ganesh" class="scene"**
+  - **&lt;section> id="ganesh" class="scene"**
 - 💬 2. Temple + red scroll
-  - **<section> id="families" class="scene"**
+  - **&lt;section> id="families" class="scene"**
 - 💬 3. Bride & groom
-  - **<section> id="couple" class="scene"**
+  - **&lt;section> id="couple" class="scene"**
 - 💬 4. A heart drawn on the water
-  - **<section> id="love" class="scene"**
+  - **&lt;section> id="love" class="scene"**
 - 💬 5. The swing: names
-  - **<section> id="swing" class="scene"**
+  - **&lt;section> id="swing" class="scene"**
 - 💬 photos on the pond
-  - **<section> id="photos" class="scene"**
+  - **&lt;section> id="photos" class="scene"**
       - H2: Two hearts, one story
-  - **<section> id="family" class="scene"**
+  - **&lt;section> id="family" class="scene"**
       - H2: Our Families
-  - **<section> id="rsvp" class="scene"**
+  - **&lt;section> id="rsvp" class="scene"**
       - H2: Will you join us?
       - H3: Thank you!
-  - **<section> id="closing" class="scene"**
+  - **&lt;section> id="closing" class="scene"**
 
 **Buttons:** Tap to open · Open without music · Fewer guests · More guests · Send on WhatsApp · Edit reply · Music on or off
 

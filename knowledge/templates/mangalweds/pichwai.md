@@ -5,7 +5,7 @@
 | Occasion | Baby shower (Seemantham) |
 | Theme | Pichwai painting: peacock, lotus pond, marigold toran |
 | Opening | Temple doors open |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/pichwai`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | song file + synthesised |
@@ -148,28 +148,28 @@ const CONFIG = {
 
 - 💬 shared SVG definitions
 - 💬 ============ COVER ============
-- **<div> id="cover" aria-label="Invitation cover" role="dialog"**
-- **<div> id="doorL" class="door l"**
-- **<div> id="doorR" class="door r"**
-- **<main> id="story" class="story"**
+- **&lt;div> id="cover" aria-label="Invitation cover" role="dialog"**
+- **&lt;div> id="doorL" class="door l"**
+- **&lt;div> id="doorR" class="door r"**
+- **&lt;main> id="story" class="story"**
 - 💬 S1: invocation / title
-  - **<section> id="s-hero" class="scene g-mustard" aria-label="Invitation"**
+  - **&lt;section> id="s-hero" class="scene g-mustard" aria-label="Invitation"**
 - 💬 S2: little one on the way
-  - **<section> id="s-cradle" class="scene g-indigo" aria-label="Good news"**
+  - **&lt;section> id="s-cradle" class="scene g-indigo" aria-label="Good news"**
       - H2: A little blessing is on its way
 - 💬 S3: parents-to-be
-  - **<section> id="s-parents" class="scene g-cream" aria-label="The parents-to-be"**
+  - **&lt;section> id="s-parents" class="scene g-cream" aria-label="The parents-to-be"**
 - 💬 S4: date + countdown
-  - **<section> id="s-date" class="scene g-mustard" aria-label="Date"**
+  - **&lt;section> id="s-date" class="scene g-mustard" aria-label="Date"**
 - 💬 S5: events (one scene per event, generated)
 - 💬 S6: blessings + family
-  - **<section> id="s-family" class="scene g-indigo" aria-label="Blessings"**
-  - **<section> id="s-rsvp" class="scene g-mustard" aria-label="RSVP"**
+  - **&lt;section> id="s-family" class="scene g-indigo" aria-label="Blessings"**
+  - **&lt;section> id="s-rsvp" class="scene g-mustard" aria-label="RSVP"**
       - H2: Will you join us?
       - H3: Thank you
 - 💬 S8: closing
-  - **<section> id="s-close" class="scene g-saffron" aria-label="With love"**
-- **<nav> id="dots" class="dots" aria-label="Scenes"**
+  - **&lt;section> id="s-close" class="scene g-saffron" aria-label="With love"**
+- **&lt;nav> id="dots" class="dots" aria-label="Scenes"**
 
 **Buttons:** Open with music · open without music · Fewer guests · More guests · Send RSVP · Change my reply · Play or pause music · Pause auto-play
 

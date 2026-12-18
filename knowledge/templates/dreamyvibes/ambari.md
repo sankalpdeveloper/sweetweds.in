@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | South Indian temple wedding: palace doors, temple elephant, Chettinad courtyard |
 | Opening | Film: palace doors open |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/ambari`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -275,38 +275,38 @@ Ambari – tap the palace doors, they open on the couple riding a temple elephan
 
 ### Page sequence (from index.html, in order)
 
-- 💬 the drawn ornaments: each is used several times with <use>
+- 💬 the drawn ornaments: each is used several times with &lt;use>
 - 💬 the parchment behind everything after the film: fixed to the screen, panned top to bottom by script.js
-- **<main>**
+- **&lt;main>**
 - 💬 ===== Opening film: tap the doors, they open on the couple; the details are written on the last frame. =====
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
     - 💬 #t= starts the film past the still doors (film.startAt in content.js)
     - 💬 written into the empty cream sky of the last frame
       - H1: &
-    - **<div> id="gate" class="film__gate"**
+    - **&lt;div> id="gate" class="film__gate"**
 - 💬 ===================================================================== After the film: the invitation as plain text, in the standard order (docs/sequence.txt, sections 2–12). Everything is filled in from content.js by script.js; a section with nothing to show is hidden. =====================================================================
 - 💬 3–4. The blessings and the families, together inside one temple arch (media/patra-frame.webp). The arch stretches down its plain pillar shafts to fit the words; a lotus divider (media/lotus-divider.webp) separates the two parts.
-  - **<section> id="couple" class="patra" aria-label="The invitation"**
+  - **&lt;section> id="couple" class="patra" aria-label="The invitation"**
     - 💬 3. Traditional blessings and formal invitation
     - 💬 4. Bride and groom families
 - 💬 5. Save the date and countdown
 - 💬 The art (media/countdown-art.webp, 941 × 1330) is cut into bands at its empty rows: the hanging lamps and lotus divider, the muhurtham frame, the thin rule, the brass rod with its four bell plaques, and the calendar pill. The bands stack with real space between them, where the city and the closing line sit. The temple tank (media/temple-tank.webp) closes it: the lotus pond and gopuram, the water s
-  - **<section> id="save-the-date" class="std" aria-label="Save the date"**
+  - **&lt;section> id="save-the-date" class="std" aria-label="Save the date"**
       - H2: Save the Date
 - 💬 6. Wedding celebrations introduction: written into the open lower half of the temple tank above
-  - **<section> id="celebrations" class="sec" aria-label="The celebrations"**
+  - **&lt;section> id="celebrations" class="sec" aria-label="The celebrations"**
 - 💬 7. Individual ceremonies (one article each, in date order)
-  - **<section> id="ceremonies" class="sec" aria-label="Ceremonies"**
+  - **&lt;section> id="ceremonies" class="sec" aria-label="Ceremonies"**
 - 💬 8. The venue and the couple's photographs. It opens with the way to the wedding, written in the open space above a pair of golden annapakshi swans on a lotus pond between banana plants (media/swan-pond.webp, background keyed out), which carry the water of the lotuses above into the couple's own photographs.
-  - **<section> id="photos" class="sec" aria-label="Photographs"**
+  - **&lt;section> id="photos" class="sec" aria-label="Photographs"**
     - 💬 a brass rod with lotuses (media/rod.webp); four brass lamps hang from it on long chains, down past the heading to either side of the archway
       - H2: Moments Together
     - 💬 the album: one photograph at a time inside the floral temple archway (media/arch-frame.webp), with arrows, the caption, dots and small arch thumbnails. Built by script.js from C.gallery.
 - 💬 11. RSVP, on a simple South Indian board: cream card, fine double gold border, the lotus ornament (media/lotus-divider.webp) as its crown and a row of kolam dots at its foot
-  - **<section> id="rsvp" class="sec" aria-label="RSVP"**
+  - **&lt;section> id="rsvp" class="sec" aria-label="RSVP"**
       - H2: Kindly RSVP
 - 💬 12. Thank you and closing: the words in the evening sky above a Chettinad courtyard (media/ending.webp), the oonjal (wedding swing) hung with jasmine and marigold, the brass lamps and the kolam closing the page
-- **<footer> id="thanks" class="sec"**
+- **&lt;footer> id="thanks" class="sec"**
 - 💬 pause or play the song (shown once it starts; script.js, from music in content.js)
 - 💬 a brass temple bell (mani): it sways while the song plays, with soft rings of sound
 - 💬 smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt)

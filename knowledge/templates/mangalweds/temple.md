@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | South Indian temple: kolam, jasmine, veena |
 | Opening | Temple doors open |
-| Came from | Mangal Weds (`—`) |
+| Came from | Mangal Weds (`/mangalweds/demo/temple`) |
 | Build pattern | E · one self-contained index.html: inline CSS + JS + `const CONFIG = {…}` |
 | RSVP | WhatsApp |
 | Music | synthesised |
@@ -215,30 +215,30 @@ const CONFIG = {
 
 - 💬 shared gradients for the inline SVG ornaments
 - 💬 ============ INTRO: temple doors ============
-- **<div> id="intro" aria-label="Invitation cover"**
-- **<div> id="introKolam" class="kolam"**
-- **<div> id="introMono" class="mono"**
-- **<nav> id="nav" aria-label="Sections"**
-- **<main>**
-  - **<section> id="hero"**
+- **&lt;div> id="intro" aria-label="Invitation cover"**
+- **&lt;div> id="introKolam" class="kolam"**
+- **&lt;div> id="introMono" class="mono"**
+- **&lt;nav> id="nav" aria-label="Sections"**
+- **&lt;main>**
+  - **&lt;section> id="hero"**
 - 💬 BLESSING + COUPLE
-  - **<section> id="blessing" class="section s-cream center"**
+  - **&lt;section> id="blessing" class="section s-cream center"**
 - 💬 COUNTDOWN
-  - **<section> id="countdown" class="section s-sandal center"**
+  - **&lt;section> id="countdown" class="section s-sandal center"**
       - H2: Counting down to the muhurtham
-  - **<section> id="story" class="section s-cream"**
+  - **&lt;section> id="story" class="section s-cream"**
       - H2: Our story
-  - **<section> id="events" class="section s-leaf"**
+  - **&lt;section> id="events" class="section s-leaf"**
       - H2: Wedding events
-  - **<section> id="journey" class="section s-sandal center"**
+  - **&lt;section> id="journey" class="section s-sandal center"**
       - H2: The journey
-  - **<section> id="family" class="section s-cream center"**
+  - **&lt;section> id="family" class="section s-cream center"**
       - H2: Our families
-  - **<section> id="rsvp" class="section s-sandal center"**
+  - **&lt;section> id="rsvp" class="section s-sandal center"**
       - H2: Will you join us?
-  - **<section> id="thanks" class="section center"**
+  - **&lt;section> id="thanks" class="section center"**
       - H2: With love and gratitude
-- **<footer> id="credits"**
+- **&lt;footer> id="credits"**
 
 **Buttons:** Open the temple doors · Open quietly, without sound · Play or pause music · Ring the temple bell · Fewer guests · More guests · Send my reply · Change my reply
 

@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Template-2 "Ever After Bloom": envelope, palace at dawn, jhumars |
 | Opening | Envelope seal → film |
-| Came from | Shubh Weds (`—`) |
+| Came from | Shubh Weds (`/shubhweds/demo/template-2`) |
 | Build pattern | B · modular assets/js/*.js (minified) + assets/css + config.js (timings only); text in index.html |
 | RSVP | sample form |
 | Music | song file |
@@ -69,40 +69,40 @@ _Generated from the template's files: page sections and their code comments in o
 
 ### Page sequence (from index.html, in order)
 
-- **<main> class="page"**
+- **&lt;main> class="page"**
 - 💬 ========================================================================== 1. The envelope. Tapping the seal plays the opening film, which fades away and hands over to the invitation behind it. ==========================================================================
-  - **<div> id="envelope" class="envelope"**
+  - **&lt;div> id="envelope" class="envelope"**
 - 💬 ========================================================================== 1a. Background music — starts when the seal is tapped (the click is the user gesture browsers require for audio autoplay); the toggle stays put over the rest of the page. ==========================================================================
 - 💬 ========================================================================== 2. Hero — the palace at dawn, with rising lanterns and drifting petals. ==========================================================================
-  - **<section> class="hero"**
+  - **&lt;section> class="hero"**
   - 💬 Filled by assets/js/effects.js
     - 💬 The lettering is a black-on-transparent image used as a mask, so it can be painted in the page's own colours (see .hero__invocation).
       - H1: Anushka & Shivam
 - 💬 ========================================================================== 3. The invitation — three stacked layers, as in template-5: a watercolour wash, the Ganesha card, and the jhumars that sway in front of it. The card's lines rise in one after another once it scrolls into view. ==========================================================================
-  - **<section> class="invite"**
+  - **&lt;section> class="invite"**
       - H2: Anushka D/O Mr. Rajesh & Mrs. Sunita Mehra & Shivam S/O Mr. Arvind & Mrs. Kavita Malhotra
 - 💬 ========================================================================== 5. Chapter Two — the ceremonies. Each one is a hand-fan that opens as it scrolls into view (assets/js/reveal.js toggles .is-open, and closes it again on the way back). The artwork behind them is decoration only: it sits under the fans and ignores the pointer. =================================================================
-  - **<section> id="events" class="band band--events"**
+  - **&lt;section> id="events" class="band band--events"**
       - H2: Our Events
     - 💬 Fans alternate left/right down the page; the frame art matches the side.
-    - **<article> class="event event--left" aria-label="1 of 5: Mehendi" role="listitem"**
+    - **&lt;article> class="event event--left" aria-label="1 of 5: Mehendi" role="listitem"**
         - H3: Mehendi
-    - **<article> class="event event--right" aria-label="2 of 5: Haldi" role="listitem"**
+    - **&lt;article> class="event event--right" aria-label="2 of 5: Haldi" role="listitem"**
         - H3: Haldi
-    - **<article> class="event event--left" aria-label="3 of 5: Sangeet" role="listitem"**
+    - **&lt;article> class="event event--left" aria-label="3 of 5: Sangeet" role="listitem"**
         - H3: Sangeet
-    - **<article> class="event event--right" aria-label="4 of 5: Shaadi" role="listitem"**
+    - **&lt;article> class="event event--right" aria-label="4 of 5: Shaadi" role="listitem"**
         - H3: Shaadi
-    - **<article> class="event event--left" aria-label="5 of 5: Reception" role="listitem"**
+    - **&lt;article> class="event event--left" aria-label="5 of 5: Reception" role="listitem"**
         - H3: Reception
 - 💬 ========================================================================== 6. Chapter Three — the album. One framed photo at a time, with dots and a thumbnail strip; tapping the frame opens it full screen. assets/js/gallery.js reads the thumbnails below for its photos. ==========================================================================
-  - **<section> id="gallery" class="band band--gallery"**
+  - **&lt;section> id="gallery" class="band band--gallery"**
       - H2: Painted moments
     - 💬 The photos live here; the framed photo and the lightbox both read them.
 - 💬 The full-screen viewer the album opens into.
-  - **<div> id="gallery-lightbox" class="lightbox" aria-label="Photo viewer" role="dialog"**
+  - **&lt;div> id="gallery-lightbox" class="lightbox" aria-label="Photo viewer" role="dialog"**
 - 💬 ========================================================================== 7. Chapter Four — the reply. A sample form: nothing is sent anywhere. See assets/js/rsvp.js to point it at the couple's own sheet. ==========================================================================
-  - **<section> id="rsvp" class="band band--rsvp"**
+  - **&lt;section> id="rsvp" class="band band--rsvp"**
       - H2: Will you come?
     - 💬 Hidden unless the guest is coming.
     - 💬 Shown when the answer is "Joyfully yes".
@@ -111,10 +111,10 @@ _Generated from the template's files: page sections and their code comments in o
       - H3: You will be missed, friend
 - 💬 ========================================================================== The closing scene — the countdown and the send-off share one sunset sky, painted once behind both so it runs unbroken from one into the other. ==========================================================================
   - 💬 ========================================================================== The countdown — four plaques hanging on a painted garland, as in template-5. Their centres are measured off the artwork: x = 17.9 / 39.6 / 60.4 / 81.9%. `data-countdown` is the moment it counts down to. ==========================================================================
-  - **<section> class="finale"**
+  - **&lt;section> class="finale"**
       - H2: Counting Down to Forever
   - 💬 ========================================================================== 8. The send-off. ==========================================================================
-  - **<footer> class="farewell"**
+  - **&lt;footer> class="farewell"**
   - 💬 Released lanterns are added here by assets/js/wishes.js
       - H2: Come early. Stay late.Dance badly with us.
 - 💬 /.closing

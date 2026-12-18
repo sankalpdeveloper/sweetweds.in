@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Nilgiri toy train to Coonoor, tea estates |
 | Opening | Still image + tap → film |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/resham-safar`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -110,16 +110,16 @@ window.INVITE = {
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
-  - **<section> id="home" class="film" aria-label="Opening"**
-  - **<section> id="couple"**
-  - **<section> id="date"**
-    - **<aside>**
-  - **<section> id="celebrations"**
-  - **<section> id="album"**
-  - **<section> id="venue"**
-  - **<section> id="rsvp"**
-  - **<section> id="thank-you"**
+- **&lt;main>**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="couple"**
+  - **&lt;section> id="date"**
+    - **&lt;aside>**
+  - **&lt;section> id="celebrations"**
+  - **&lt;section> id="album"**
+  - **&lt;section> id="venue"**
+  - **&lt;section> id="rsvp"**
+  - **&lt;section> id="thank-you"**
 
 **Buttons:** Open the wedding invitation · Skip · Scratch to reveal · Show next photo · Send my reply · Change my reply · Copy edit link · Play music
 

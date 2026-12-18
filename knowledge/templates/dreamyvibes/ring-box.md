@@ -5,7 +5,7 @@
 | Occasion | Engagement |
 | Theme | Ring box, gold circle, cream floral wallpaper, garden swing |
 | Opening | Film: ring box opens |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/engagement/ring-box`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -163,9 +163,9 @@ Engagement – tap, the ring box opens, and the film stops on its last frame. As
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 The opening film: tap, the ring box opens, and the film stops on its last frame.
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
   - 💬 wide screens only: the film's own picture, softly blurred, fills the sides (style.css)
     - 💬 #t= starts the film at 0.5 s, the frame shown as film-first.webp (START in script.js)
     - 💬 written into the gold circle of the last frame (from content.js, by script.js): each name with their family under it, "&" between them
@@ -173,19 +173,19 @@ Engagement – tap, the ring box opens, and the film stops on its last frame. As
   - 💬 appears in the top-right corner once the film is playing; goes straight to the last frame
 - 💬 After the film: the page scrolls on over the cream floral wallpaper (media/wallpaper.webp). Scrolling is locked until the film has finished (script.js).
   - 💬 the invitation in the gold frame (media/frame.webp): the heading, the words, then each name with their family (from content.js, by script.js)
-  - **<section> id="couple" class="invite" aria-label="The invitation"**
+  - **&lt;section> id="couple" class="invite" aria-label="The invitation"**
   - 💬 the date, under a gold locket cover (media/locket-cover.webp) in the round gold medallion frame (media/medallion.webp): scratch the gold away and the date shows (from content.js)
-  - **<section> id="date" class="medal" aria-label="The date"**
+  - **&lt;section> id="date" class="medal" aria-label="The date"**
     - 💬 a cartoon hand rubbing over the gold, until the first scratch
   - 💬 the ring ceremony: the gold vine (media/vine.webp), the heading, the couple's film in the ornate gold frame (media/photo-frame.webp), when and where, then the countdown in the four hanging gold frames (media/countdown.webp) (all from content.js)
-  - **<section> id="event" class="event" aria-label="The ring ceremony"**
+  - **&lt;section> id="event" class="event" aria-label="The ring ceremony"**
   - 💬 (its size, so it has its height before it loads: a lazy picture with no height that runs off the sides of the screen is never seen as coming near, and never loads)
     - 💬 the source is added by script.js as the film comes near, so it doesn't load before then
   - 💬 RSVP, in the gold frame with the rose (media/rsvp-frame.webp). The words come from content.js; the reply is sent by assets/lib/rsvp-client.js (script.js, rsvp()).
-  - **<section> id="rsvp" class="rsvp"**
+  - **&lt;section> id="rsvp" class="rsvp"**
     - 💬 only when accepting: opens and closes smoothly
   - 💬 the ending: the words in the evening sky above the garden swing (media/ending.webp): the rose arch, the swing with the two rings, the lanterns glowing (from content.js)
-  - **<footer> id="thanks" class="ending"**
+  - **&lt;footer> id="thanks" class="ending"**
 - 💬 pause or play the song (shown once it starts; script.js, from music in content.js): a gold ring with its diamond, swaying while the song plays
 - 💬 sends RSVP replies (and remembers them on this phone)
 - 💬 smooth scrolling (assets/lib/vendor/README.txt)

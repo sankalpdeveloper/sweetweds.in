@@ -5,7 +5,7 @@
 | Occasion | Engagement |
 | Theme | Carved garden doors, rose terrace, Mughal arch, gold locket |
 | Opening | Film: garden doors open, couple dance |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/engagement/vintage-garden`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file |
@@ -161,9 +161,9 @@ Vintage Garden (engagement) – tap, the carved garden doors open onto the rose 
 
 ### Page sequence (from index.html, in order)
 
-- **<main>**
+- **&lt;main>**
 - 💬 The opening film (10 s): tap, the carved garden doors open onto the rose terrace, the couple dance, and the film stops on its last frame, the two of them under the rose arch. From 0:07 the names are written into the sky above them (script.js, NAMES_AT).
-  - **<section> id="home" class="film" aria-label="Opening"**
+  - **&lt;section> id="home" class="film" aria-label="Opening"**
   - 💬 wide screens only: the film's own picture, softly blurred, fills the sides (style.css)
     - 💬 a soft glow round the door handles: where to tap
     - 💬 a soft cream haze in the sky, so the names read clearly on the blue
@@ -171,25 +171,25 @@ Vintage Garden (engagement) – tap, the carved garden doors open onto the rose 
   - 💬 appears in the top-right corner once the film is playing; goes straight to the last frame
 - 💬 After the film: the page scrolls on. Scrolling is locked until the names are being written (script.js).
   - 💬 The invitation under the Mughal arch (media/invite.webp, 941 × 1672): roses climbing the arch, a lantern glowing on the balustrade, the river and its pavilions beyond. Inside the arch: the heading, the words, then each name with their family (from content.js, by script.js).
-  - **<section> id="couple" class="invite" aria-label="The invitation"**
+  - **&lt;section> id="couple" class="invite" aria-label="The invitation"**
     - 💬 the lantern's flame, flickering warmly
     - 💬 a few petals drifting down from the roses at the top of the arch
   - 💬 the rest of the page, after the arch (on the page's floral parchment, style.css)
   - 💬 The date, under a gold locket cover (media/locket-cover.webp) in the round gold medallion (media/medallion.webp): scratch the gold away and the date shows (from content.js, by script.js), as in Ring Box.
-  - **<section> id="date" class="medal" aria-label="The date"**
+  - **&lt;section> id="date" class="medal" aria-label="The date"**
     - 💬 a hand rubbing the gold: where to scratch (gone at the first scratch)
     - 💬 once the date shows: a burst of petals out of the middle (as in Blossom Palace)
   - 💬 When and where (media/portrait.webp, 993 × 1947): a tall cream Mughal arch in gold and rose lines with a gold crest at its top; at its foot he kneels to put the ring on her finger, a sofa, roses and two lanterns behind them. The day, time and place are written in the arch's open space above them (from content.js, by script.js).
-  - **<section> id="venue" class="venue" aria-label="When and where"**
+  - **&lt;section> id="venue" class="venue" aria-label="When and where"**
     - 💬 the arch's frame, drawn (so it stays crisp and even at any size): one line, its middle, drawn three times: gold, cream over it, then red down the middle
   - 💬 The countdown, as in Ring Box: a gold rod with roses and four gold frames hanging from it (media/countdown.webp, 1200 × 571, transparent round it), their labels drawn in; the days, hours, minutes and seconds to countdown.to (content.js) written in them, live, by script.js.
-  - **<section> id="count" class="count" aria-label="Countdown"**
+  - **&lt;section> id="count" class="count" aria-label="Countdown"**
   - 💬 RSVP, under a cusped Mughal arch drawn in fine gold and rose lines like the arch in the couple's portrait, a small gold crest under its point. Inside, no card: the page's floral parchment shows through, with a soft cream glow behind the form. The words come from content.js; the reply is sent by assets/lib/rsvp-client.js (script.js, rsvp()), as in Ring Box.
-  - **<section> id="rsvp" class="rsvp"**
+  - **&lt;section> id="rsvp" class="rsvp"**
     - 💬 the frame: the arch's head, its straight sides (stretched to the form's height) and its foot. The lines are drawn as one path three times (gold, cream, then a rose line down the middle), so they always run exactly side by side; their widths stay the same at any size.
     - 💬 only when accepting: opens and closes smoothly
   - 💬 the ending, as in Ring Box: the words first, then the picture pulled up under them so they sit in its open sky (media/ending.webp, 941 × 1672: the couple on a gilded sofa under a rose-hung stone arch, a lantern on either side, the sunset garden beyond). The picture ends the page. All centred, from content.js.
-  - **<footer> id="thanks" class="ending"**
+  - **&lt;footer> id="thanks" class="ending"**
   - 💬 next: the rest of the invitation
 - 💬 pause or play the song (shown once it starts, only when content.js has one)
 - 💬 sends RSVP replies (and remembers them on this phone)

@@ -5,7 +5,7 @@
 | Occasion | Wedding |
 | Theme | Traditional Rajasthan: palace door, lake, chhatri, evening ghat |
 | Opening | Video: palace doors open, then pauses as backdrop |
-| Came from | Dreamy Vibes (`—`) |
+| Came from | Dreamy Vibes (`/dreamyvibes/templates/wedding/padharo-sa`) |
 | Build pattern | A · content.js + script.js + style.css + media/ |
 | RSVP | API (rsvp-client) |
 | Music | song file + synthesised |
@@ -224,10 +224,10 @@ Traditional Rajasthan – tap the palace door, it opens, the invitation appears.
 
 ### Page sequence (from index.html, in order)
 
-- **<main> id="stage" class="stage"**
+- **&lt;main> id="stage" class="stage"**
 - 💬 ============ The video: stays on screen the whole time ============ It plays the doors opening, the invitation's details appear over it while it is still playing, and at 0:08 it simply pauses and stays as the background. MP4 (H.264) for phones and most browsers; WebM (VP9) for browsers without H.264, such as VS Code's preview and some Linux builds. The browser picks the first it can play.
 - 💬 ============ The invitation, layered over the video ============
-  - **<section> id="card" class="card" aria-label="Wedding invitation"**
+  - **&lt;section> id="card" class="card" aria-label="Wedding invitation"**
   - 💬 backup only: the 0:08 frame as a picture, used if the video can't play or on "Skip"
   - 💬 portrait frame in the middle of the screen (the whole screen on phones)
     - 💬 gold Rajasthani arch
@@ -236,10 +236,10 @@ Traditional Rajasthan – tap the palace door, it opens, the invitation appears.
       - H1: Arjun and Siya
     - 💬 invites the guest down to the lake (and the wedding date)
 - 💬 ============ First view: tap the closed doors (sits over the video's first frame) ============
-  - **<div> id="door" class="door" aria-label="Tap the door to open the invitation" role="button"**
+  - **&lt;div> id="door" class="door" aria-label="Tap the door to open the invitation" role="button"**
 - 💬 shared drawing for both bells
 - 💬 ============ Scroll down: out across the lake, to the wedding date ============ Appears once the doors have opened. It starts on open water, continuing the water at the bottom of the first view, so the two read as one scene.
-- **<section> id="lake" class="lake" aria-label="Wedding date and venue"**
+- **&lt;section> id="lake" class="lake" aria-label="Wedding date and venue"**
 - 💬 the water's reflection of the view above: the 0:08 frame (chhatri, palace water) and the roses, mirrored at the join, rippled, fading into the open lake below
   - 💬 already mirrored and rippled (baked into the pictures, so the phone only shows them)
 - 💬 the couple in their sandstone chhatri, standing on the water in the middle of the lake, its rippled reflection below; the gold frame with the date begins under it
@@ -249,12 +249,12 @@ Traditional Rajasthan – tap the palace door, it opens, the invitation appears.
   - 💬 the Hindu calendar date (hidden when content.js leaves it empty)
   - 💬 the muhurat, and a live countdown to it (filled in by script.js from content.js)
 - 💬 ============ Next page: inside the palace – carved ivory wall ============ Follows the lake. The wall picture fills the screen; add this page's content inside .hall__content.
-- **<section> id="hall" class="hall" aria-label="Inside the palace"**
+- **&lt;section> id="hall" class="hall" aria-label="Inside the palace"**
 - 💬 the carved ivory wall runs all the way down to the mandap: the wall picture's top (media/wall-top.webp), its carved panels repeated as far as the celebrations need (media/wall-tile.webp), then its own lower part, melting into the ivory behind the mandap (media/wall-foot.webp). script.js sets its height (--wall-h).
 - 💬 the golden palace arch: two flowering chhatri pillars on the screen's two sides, joined by a wide scalloped arch. The date frame above sits on its beam, and its pillars hang down over the top of this page, tapering to points. Drawn in five pieces – pillar, beam, crown, beam, pillar – so only the plain beams stretch to span the screen; the pillars and the lotus crown keep their exact shape.
   - 💬 the date frame's two gold rails and its ivory, carried on down behind the arch
   - 💬 the celebrations, under the golden arch: each event's picture in a carved wooden frame, its details on an arched ivory plaque below (built by script.js from the events in content.js)
-  - **<section> class="events"**
+  - **&lt;section> class="events"**
   - 💬 the heading sits up inside the golden arch, between its pillars
       - H2: Mangal Utsav
   - 💬 the carved sandstone pavilion with flowering vines, as wide as the screen: it starts in the lower part of the wall, below empty wall under the golden arch, and carries the page on; its ivory panel can hold this page's words
@@ -262,15 +262,15 @@ Traditional Rajasthan – tap the palace door, it opens, the invitation appears.
   - 💬 the pavilion is drawn in three parts so it can grow as tall as its details need: the picture (media/mandap.webp) down to row 2280, then its carved pillars repeated (a seamless 300-row stretch of the same picture), then the picture's last 127 rows
   - 💬 below the sacred fire, in the pavilion's ivory panel: the couple's photo album (filled in by script.js from content.js)
   - 💬 ===== the photo album: a little pile of prints. Swipe (or tap) and the top photo is tossed aside and slips back under the pile, bringing the next one up =====
-  - **<section> id="album" class="album details__block"**
+  - **&lt;section> id="album" class="album details__block"**
       - H3: Our Album
   - 💬 the pavilion's ending: its carved pillars end in kumbha and lotus pedestal bases
 - 💬 ============ The RSVP: a palace jharokha ============ Between the pavilion's tapering pillars and the evening ghat, on the same parchment sky (media/rsvp-sky.webp is the ghat picture's top row, softened, so both joins are seamless). A compact, nearly square ivory card in a Rajasthani frame (media/rsvp-frame.webp, made with Canva): gold paisley corners, flowering gold vines with lotus motifs along 
-- **<section> id="rsvp" class="rsvp"**
-  - **<header> class="rsvp__head"**
+- **&lt;section> id="rsvp" class="rsvp"**
+  - **&lt;header> class="rsvp__head"**
       - H2: Will you join us?
 - 💬 ============ The ending: an evening ghat on the lake ============ After the pavilion's tapering pillars, the ivory melts into one picture: a parchment sky over the lake, palaces and a chhatri on its banks, diyas and petals on the water, stone steps and flowers in the bottom corners.
-- **<section> id="finale" class="finale" aria-label="The ghat at evening"**
+- **&lt;section> id="finale" class="finale" aria-label="The ghat at evening"**
 - 💬 the picture, with its diyas flickering on the water and a flock of birds crossing the evening sky (positions are shares of the picture)
 - 💬 the closing words, over the picture's parchment sky
 - 💬 background music: the shehnai takes over as the door's own music fades at 0:08, plays through once and fades away (script.js, from music in content.js). The small round button – a dhol that fills with gold as the guest scrolls – pauses it or plays it again.

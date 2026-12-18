@@ -1,0 +1,1597 @@
+/* Gauri Shankar – velvet curtains open onto Shiv ji and Parvati ji, and the invitation */
+
+:root {
+  --maroon: #7a1427;
+  --maroon-deep: #560c1a;
+  --velvet: #3d0711;
+  --gold: #b07d33;
+  --gold-light: #e8c378;
+  --ivory: #fbf1dc;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --caps: 'Cinzel', 'Times New Roman', serif;
+  --display: 'Playfair Display', 'Times New Roman', serif;
+  --deva: 'Tiro Devanagari Hindi', 'Nirmala UI', 'Mangal', serif;
+  --script: 'Great Vibes', 'Segoe Script', cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The page can't scroll until the curtains have opened (script.js adds .is-scroll). */
+html:not(.is-scroll), html:not(.is-scroll) body { height: 100%; overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--velvet);
+  overflow-x: hidden;
+  color: var(--maroon);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p, h1 { margin: 0; }
+[hidden] { display: none !important; }
+
+/* The stage fills the screen. */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+  background: var(--velvet);
+  isolation: isolate;
+}
+
+/* =========================================================
+   The scene: one 9:16 box, exactly the film's shape.
+   Phones: it covers the screen (a sliver of curtain trimmed at the sides at most).
+   Wider screens (tablets, computers): it stands in the middle at full height, so the
+   gods are never cut off, over a blurred, darkened copy of the same picture.
+   Inside it, cqw / cqh are shares of the picture itself.
+   ========================================================= */
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 56.25cqh);
+  aspect-ratio: 9 / 16;
+  translate: -50% -50%;
+  container-type: size;
+  z-index: 1;
+  overflow: hidden;
+}
+@media (min-aspect-ratio: 5/8) {
+  .scene { width: 56.25cqh; box-shadow: 0 0 6vh rgba(0, 0, 0, .55); }
+}
+
+.backdrop {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  background:
+    linear-gradient(rgba(40, 5, 12, .55), rgba(40, 5, 12, .55)),
+    url("media/curtain-poster.webp") center / cover no-repeat;
+  filter: blur(18px) saturate(1.1);
+  transition: background .1s;
+}
+.is-open .backdrop {
+  background:
+    linear-gradient(rgba(40, 5, 12, .5), rgba(40, 5, 12, .5)),
+    url("media/curtain-end.webp") center / cover no-repeat;
+}
+
+/* the film: bottom layer, on screen from the first view to the end (it stays on its last frame) */
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--velvet) url("media/curtain-poster.webp") center / cover no-repeat;
+}
+
+/* backup picture of the last frame, only shown if the film couldn't play (or on Skip) */
+.still {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .9s ease, visibility 0s;
+}
+.is-fallback .still { visibility: visible; opacity: 1; }
+
+/* =========================================================
+   The living picture: the last frame keeps breathing
+   ========================================================= */
+.alive {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.is-open .alive { opacity: 1; }
+
+/* warm light swelling and flickering in each lantern */
+.lamp, .halo {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(2 * var(--r));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.lamp {
+  background: radial-gradient(circle, rgba(255, 220, 140, .62) 0%, rgba(255, 190, 90, .26) 30%, rgba(255, 180, 80, 0) 68%);
+  animation: flicker var(--d) ease-in-out infinite alternate;
+}
+/* the gods' golden halos glow softly, slowly */
+.halo {
+  background: radial-gradient(circle, rgba(255, 214, 120, 0) 36%, rgba(255, 210, 120, .32) 52%, rgba(255, 205, 110, 0) 70%);
+  animation: aura var(--d) ease-in-out infinite;
+}
+
+/* rose petals keep falling as they did in the film */
+.petals, .dust { position: absolute; inset: 0; overflow: hidden; }
+.petal {
+  position: absolute;
+  top: -4cqh;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * .74);
+  border-radius: 70% 0 70% 0 / 70% 0 70% 0;
+  background: radial-gradient(ellipse at 30% 30%, #f3a3b4 0%, #d9536f 55%, #a8213f 100%);
+  opacity: 0;
+  animation: fall var(--d) linear var(--delay) infinite;
+}
+
+/* gold dust rising gently from the gods' feet */
+.mote {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--b);
+  width: var(--s);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d6 0%, #f2cf7a 40%, rgba(242, 207, 122, 0) 72%);
+  opacity: 0;
+  animation: rise-dust var(--d) ease-in-out var(--delay) infinite;
+}
+
+/* =========================================================
+   The first page: words over the parchment, between the lanterns and the gods
+   ========================================================= */
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.words {
+  position: absolute;
+  left: 13cqw;
+  right: 13cqw;
+  top: 19.5cqh;
+  bottom: 33cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--maroon);
+  text-shadow: 0 0 .5em rgba(250, 238, 214, .95), 0 0 1.2em rgba(250, 238, 214, .7);
+}
+
+.om {
+  font-family: var(--deva);
+  font-size: 8.6cqw;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 .35em rgba(255, 226, 150, .9), 0 0 .9em rgba(255, 214, 120, .45);
+}
+
+.invocation {
+  margin-top: 1.4cqw;
+  font-family: var(--deva);
+  font-size: 4.3cqw;
+  line-height: 1.3;
+  color: var(--maroon-deep);
+}
+
+.blessing {
+  margin-top: 1.6cqw;
+  max-width: 64cqw;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 2.55cqw;
+  line-height: 1.6;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-wrap: balance;
+}
+
+.guest {
+  margin-top: 2.4cqw;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 5cqw;
+  line-height: 1.1;
+  color: var(--maroon-deep);
+}
+
+.names {
+  margin-top: 3.4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: normal;
+}
+
+/* the names: maroon, catching a passing gold gleam once */
+.name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 12.4cqw;
+  line-height: .95;
+  letter-spacing: .07em;
+  padding-left: .07em;
+  text-transform: uppercase;
+  /* 300% wide: at 100% the gleam sits off the left edge, at 0% off the right edge */
+  background: linear-gradient(100deg, var(--maroon) 0 42%, #d9a64e 50%, var(--maroon) 58% 100%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 .12em rgba(250, 238, 214, .9));
+  padding-bottom: .2em;
+  margin-bottom: -.2em;
+}
+
+/* "S/O Shri … & Smt. …" under each name */
+.parents {
+  max-width: 72cqw;
+  margin-top: 1.3cqw;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 3.45cqw;
+  line-height: 1.28;
+  color: var(--maroon-deep);
+  text-wrap: balance;
+  text-shadow: 0 0 .3em rgba(250, 238, 214, 1), 0 0 .8em rgba(250, 238, 214, .95);
+}
+
+.and {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  margin: 2.6cqw 0 2.2cqw;
+  text-shadow: none;
+}
+.and svg { width: 3.8cqw; height: auto; fill: var(--gold); }
+.and i {
+  display: block;
+  width: 15cqw;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(176, 125, 51, 0), var(--gold));
+}
+.and i:last-child { transform: scaleX(-1); }
+
+/* very tall phones show the whole picture's height in a narrow width: nothing to change.
+   Short, wide phones (e.g. 360 × 640) trim the picture's top and bottom a little, so the
+   words keep a little tighter */
+@media (min-aspect-ratio: 9/16) and (max-aspect-ratio: 5/8) {
+  .words { top: 21cqh; bottom: 33.5cqh; }
+  .names { margin-top: 2.6cqw; }
+  .name { font-size: 11.6cqw; }
+  .and { margin: 2cqw 0 1.8cqw; }
+}
+
+/* the words are already there behind the curtains: while the film plays, script.js uncovers them
+   exactly as far as the curtains have parted, frame by frame (a clip on .card), so they are revealed
+   by the curtains themselves. No words move or animate on their own: the first page is complete the
+   moment the curtains are open. */
+.words { opacity: 0; }
+.is-parting .words, .is-open .words { opacity: 1; }
+
+/* =========================================================
+   First view – the closed curtains
+   ========================================================= */
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: pointer;
+  outline: none;
+  --u: min(1cqw, .5625cqh);
+  transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+}
+/* a soft dark band so the hint reads on the velvet */
+.curtain::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30cqh;
+  background: linear-gradient(to top, rgba(26, 3, 8, .82), rgba(26, 3, 8, 0));
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+/* warm light where the two curtains meet */
+.curtain__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(14 * var(--u));
+  height: 70cqh;
+  translate: -50% -50%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+/* the pulse lives on ::before, so the glow itself can fade out when the film starts */
+.curtain__glow::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 216, 150, .5) 0%, rgba(255, 190, 110, .14) 40%, rgba(255, 190, 110, 0) 70%); animation: glow 2.8s ease-in-out infinite; }
+.curtain__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(8cqh, env(safe-area-inset-bottom));
+  z-index: 1;
+  display: grid;
+  gap: calc(1.8 * var(--u));
+  justify-items: center;
+  text-align: center;
+  color: var(--ivory);
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 0 18px rgba(0, 0, 0, .5);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.curtain__hint-small {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: calc(6.6 * var(--u));
+  letter-spacing: .04em;
+  line-height: 1.1;
+  color: #f4d790;
+}
+.curtain__hint-main {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: calc(3.2 * var(--u));
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  padding: calc(2.2 * var(--u)) calc(5 * var(--u));
+  border-top: 1px solid rgba(244, 215, 144, .55);
+  border-bottom: 1px solid rgba(244, 215, 144, .55);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+.curtain:focus-visible .curtain__hint-main { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+.curtain__spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  margin: calc(-4.5 * var(--u)) 0 0 calc(-4.5 * var(--u));
+  border-radius: 50%;
+  border: 2px solid rgba(244, 215, 144, .25);
+  border-top-color: #f4d790;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.curtain.is-playing { cursor: default; pointer-events: none; }
+.curtain.is-playing .curtain__glow::before, .curtain.is-playing .curtain__hint-main { animation-play-state: paused; }   /* gone with the curtain */
+.curtain.is-playing .curtain__glow,
+.curtain.is-playing::after { opacity: 0; }
+.curtain.is-playing .curtain__hint { opacity: 0; transform: translateY(calc(3 * var(--u))); }
+.curtain.is-waiting .curtain__spinner { opacity: 1; animation: spin .9s linear infinite; }
+.is-open .curtain { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.skip {
+  position: absolute;
+  z-index: 6;
+  --u: min(1cqw, .5625cqh);
+  top: max(calc(4 * var(--u)), env(safe-area-inset-top));
+  right: calc(4 * var(--u));
+  padding: calc(1.6 * var(--u)) calc(4 * var(--u));
+  font: 600 calc(2.8 * var(--u))/1 var(--caps);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: rgba(26, 3, 8, .35);
+  border: 1px solid rgba(244, 215, 144, .45);
+  border-radius: 99px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: fadeIn .6s ease 1.5s both;
+}
+
+/* =========================================================
+   Motion
+   ========================================================= */
+@keyframes glow    { 0%, 100% { opacity: .5; scale: .92 1; } 50% { opacity: 1; scale: 1.08 1; } }
+@keyframes breathe { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bloom   { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes rise    { from { opacity: 0; transform: translateY(4cqw); } to { opacity: 1; transform: none; } }
+@keyframes shine   { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes flicker {
+  0%   { opacity: .55; scale: .94; }
+  30%  { opacity: .9;  scale: 1.02; }
+  45%  { opacity: .7;  scale: .98; }
+  70%  { opacity: 1;   scale: 1.05; }
+  100% { opacity: .62; scale: .96; }
+}
+@keyframes aura { 0%, 100% { opacity: .35; scale: .97; } 50% { opacity: 1; scale: 1.04; } }
+@keyframes fall {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  8%   { opacity: .9; }
+  86%  { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 108cqh, 0) rotate(var(--r)); }
+}
+@keyframes rise-dust {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(.6); }
+  25%  { opacity: .95; }
+  70%  { opacity: .6; }
+  100% { opacity: 0; transform: translate3d(var(--drift), -26cqh, 0) scale(1.1); }
+}
+
+/* guests who prefer less motion: the lanterns glow steadily; no petals, no dust */
+@media (prefers-reduced-motion: reduce) {
+  .lamp, .halo, .curtain__glow::before, .curtain__hint-main { animation: none; }
+  .petals, .dust { display: none; }
+  .words { transition: opacity .6s ease; }
+}
+
+/* =========================================================
+   The scroll cue on the first page
+   ========================================================= */
+.scroll-cue {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(2.2svh, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: .6svh;
+  font: 600 1.25svh/1 var(--caps);
+  letter-spacing: .3em;
+  padding-left: .3em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  text-decoration: none;
+  text-shadow: 0 1px 3px rgba(40, 5, 12, .7);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s ease, visibility 0s linear .8s;
+}
+.scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 4.4svh;
+  background: linear-gradient(rgba(251, 241, 220, 0), var(--ivory));
+  transform-origin: 50% 0;
+  animation: cue 2.2s ease-in-out infinite;
+}
+.is-open .scroll-cue { opacity: 1; visibility: visible; transition: opacity 1s ease 3.4s, visibility 0s; }
+/* once the guest scrolls, the first page's flickering lights, petals and dust rest (blend-mode layers
+   over the film, animating while the page moves, made the first scroll lag); they resume at the top */
+.is-scrolled .alive * { animation-play-state: paused; }
+.is-scrolled .scroll-cue { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+@keyframes cue { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1) translateY(30%); opacity: 0; } }
+
+/* =========================================================
+   The walk below: one continuous parchment, the balcony to the lotus pond
+   --col is the content column (the whole width on a phone), --k 1% of it.
+   ========================================================= */
+:root {
+  --parch: #f8e7cd;
+  --parch-deep: #f1d7b4;
+  --rose: #d9536f;
+}
+.journey {
+  --col: min(100vw, 560px);
+  --k: calc(var(--col) / 100);
+  position: relative;
+  z-index: 2;
+  display: none;
+  color: var(--maroon);
+}
+/* laid out while the film plays (.is-ready), ready before anyone scrolls; flow-root keeps the balcony's own
+   negative margin from merging with the walk's (see .stage-pin) */
+.is-ready .journey, .is-scroll .journey { display: flow-root; }
+/* the balcony's flowers and the hands reach past the screen's sides: never scroll sideways */
+.journey { overflow-x: clip; }
+.is-scroll body { background: var(--parch); }
+
+/* the painted scenery, held still behind the whole walk (z 0); the first page (z 1) covers
+   it until the guest scrolls; the walk (z 2) is see-through wherever it has no picture */
+.stage { z-index: 1; }
+
+/* Now plain normal scrolling: the first page and the balcony below it scroll up together with the
+   page, nothing is pinned and nothing slides over anything (the overlay scroll felt laggy). */
+.stage-pin { position: relative; z-index: 1; }
+/* Sized to the LARGE viewport (screen height with the browser's address bar hidden), not inset: 0.
+   On the first scroll the phone hides its address bar and the screen grows: a painting sized to the
+   old height left a plain strip at the bottom, and re-fitting the big picture on every frame while
+   the bar slid away made that first scroll lag. At 100lvh it is already big enough and never resizes. */
+.scenery {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  transform: translateZ(0);
+  display: none;
+  background: url("media/scenery.webp") 50% 100% / cover no-repeat, var(--parch);
+}
+.is-scroll .scenery { display: block; }
+/* wide screens: once the curtains open, the painting shows round the first page too (instead
+   of the dark blurred backdrop), and the balcony's stone base fades out at its sides, so the
+   same scenery runs on unbroken from the gods down the whole page */
+@media (min-aspect-ratio: 5/8) {
+  .is-scroll .stage { background: transparent; }
+  .is-scroll .backdrop { opacity: 0; transition: opacity 1.2s ease; }
+  .balcony__base {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 calc(50% - 30svh), #000 calc(50% + 30svh), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 calc(50% - 30svh), #000 calc(50% + 30svh), transparent);
+  }
+}
+/* phones and tall screens: the tall painting (media/scenery-tall.webp) fills the whole screen –
+   peaks and the temple at the top, pines down the side, the lotus pond at the foot */
+@media (max-aspect-ratio: 4/5) {
+  .scenery { background: url("media/scenery-tall.webp") 50% 50% / cover no-repeat, var(--parch); }
+}
+/* tall phones (most of them, 9:19 to 9:21): the phone painting (media/scenery-phone.webp,
+   9:16), with the temple, the pines and the pond all well inside its edges */
+@media (max-aspect-ratio: 3/5) {
+  /* fills the whole screen; on the tallest phones the slight side trim falls more on the
+     pines' side, so the temple stays whole */
+  .scenery { background: url("media/scenery-phone.webp") 82% 50% / cover no-repeat, var(--parch); }
+}
+
+
+
+/* elements that rise in as they scroll into view (script.js adds .is-in) */
+.js .rv {
+  opacity: 0;
+  transform: translateY(3svh);
+  transition: opacity 1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * .09s);
+}
+.js .rv.is-in { opacity: 1; transform: none; }
+
+/* a gold line – lotus – gold line divider */
+.rule { display: flex; align-items: center; justify-content: center; gap: calc(2.6 * var(--k)); }
+.rule i { display: block; width: calc(16 * var(--k)); height: 1px; background: linear-gradient(90deg, rgba(176, 125, 51, 0), var(--gold)); }
+.rule i:last-child { transform: scaleX(-1); }
+.rule svg { width: calc(6.5 * var(--k)); height: auto; fill: var(--gold); color: var(--gold); }
+
+/* ---------- the balcony ----------
+   A carved sandstone jharokha, its flowers spilling over both ends. It stands just
+   below the first page (only the flowers peek up over its edge) and rises in front of
+   Shiv ji and Parvati ji as the guest scrolls, while the picture behind drifts back. */
+.balcony {
+  --bw: max(108vw, 0px);
+  --bh: calc(var(--bw) * 547 / 1600);
+  position: relative;
+  z-index: 4;
+  margin-top: calc(var(--bh) * -.3);
+  pointer-events: none;
+}
+@media (min-aspect-ratio: 5/8) {
+  .balcony { --bw: min(108vw, calc(56.25svh * 1.32)); }
+}
+.balcony__rail {
+  position: relative;
+  left: 50%;
+  width: var(--bw);
+  translate: -50% 0;
+}
+.balcony__img { display: block; width: 100%; height: auto; filter: drop-shadow(0 -.6svh 1.4svh rgba(60, 20, 10, .18)); }
+/* the balcony's flowers peek up at the foot of the first page: kept out of sight while the film plays
+   (the walk is laid out under it), then they fade in softly as the curtains settle, never popping in.
+   The picture loads with the page (not lazily), so it is ready by then. */
+.balcony { transition: opacity 1.4s ease .3s; }
+html:not(.is-scroll) .balcony { opacity: 0; transition: none; }
+/* the stone base under the rail, melting into the parchment */
+.balcony__base {
+  height: 20svh;
+  margin-top: -1px;
+  /* opaque for its first part: the first page slides down behind the balcony and must not
+     show through; then it melts into the painted scenery below */
+  background: linear-gradient(#dcc195, #ead6b2 30%, var(--parch) 60%, rgba(248, 231, 205, 0) 100%);
+}
+
+/* ---------- 3. the couple: their portrait in a frame ---------- */
+.milan {
+  position: relative;
+  z-index: 5;
+  margin-top: -16svh;
+  padding: 0 0 8svh;
+  display: grid;
+  justify-items: center;
+}
+.hang {
+  position: absolute;
+  z-index: 2;
+  top: -5svh;
+  width: min(12vw, 60px);
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 0;
+  animation: lantern-sway 4.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.hang--l { left: max(3vw, calc(50% - 330px)); }
+.hang--r { right: max(3vw, calc(50% - 330px)); animation-duration: 4.8s; animation-direction: alternate-reverse; }
+.hang__chain { width: 1.5px; height: 7svh; background: repeating-linear-gradient(#d9a441 0 4px, #7c4f16 4px 6px); }
+.hang__lamp { position: relative; width: 100%; }
+.hang__lamp img { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 12px rgba(120, 70, 20, .3)); }
+.hang__glow {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 240%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 150, .75) 0%, rgba(255, 200, 110, .28) 28%, rgba(255, 200, 110, 0) 62%);
+  animation: flicker 2.6s ease-in-out infinite alternate;
+}
+@keyframes lantern-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+/* the words keep clear of the lanterns */
+.milan { padding-top: 2svh; }
+.milan__words { display: grid; justify-items: center; gap: 1.2svh; padding: 0 8vw; text-align: center; }
+.milan__hi { font-family: var(--deva); font-size: calc(7 * var(--k)); line-height: 1.2; color: var(--gold); }
+.milan__line { max-width: min(70vw, 22em); font: italic 500 calc(5 * var(--k))/1.35 var(--serif); color: var(--maroon-deep); text-wrap: balance; }
+
+.portrait {
+  --fw: calc(80 * var(--k));
+  position: relative;
+  width: var(--fw);
+  margin: 4svh 0 0;
+}
+/* the paper mount: a fine gold double edge, a soft shadow */
+.portrait__mount {
+  position: relative;
+  padding: calc(var(--fw) * .1);
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgba(255, 252, 244, .95), rgba(250, 238, 216, .95)),
+    #f8ecd6;
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 125, 51, .75),
+    inset 0 0 0 5px #fbf1de,
+    inset 0 0 0 6px rgba(176, 125, 51, .45),
+    0 2svh 4svh rgba(120, 70, 30, .18);
+}
+.portrait__window { position: relative; aspect-ratio: 1; overflow: hidden; box-shadow: 0 0 0 1px rgba(176, 125, 51, .35); }
+.portrait__photo { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+/* a lotus sprig resting on the frame's lower corner */
+.portrait__sprig {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--fw) * -.08);
+  bottom: calc(var(--fw) * -.06);
+  width: calc(var(--fw) * .26);
+  height: auto;
+  rotate: -18deg;
+  filter: drop-shadow(0 .8svh 1svh rgba(160, 50, 80, .22));
+}
+.portrait__note {
+  margin-top: 3.4svh;
+  font: 600 calc(3.1 * var(--k))/1.8 var(--caps);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--maroon-deep);
+  text-wrap: balance;
+}
+@media (min-width: 900px) { .portrait { --fw: 420px; } }
+
+/* ---------- the hands, scattered down the page like flowers ----------
+   Each sits at a section's edge, half off the screen, at its own size and tilt. script.js
+   drifts it in from its side as it scrolls into view; inside, it floats gently for ever.
+   On a phone they stay small and mostly off the edge, so they never cover the words. */
+.hand-accent {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  width: var(--w);
+  rotate: var(--rot);
+}
+.hand-accent__float { position: relative; animation: drift-float var(--fd, 7s) ease-in-out infinite alternate; }
+.hand-accent__hand { display: block; width: 100%; height: auto; filter: drop-shadow(0 1.4svh 2svh rgba(70, 30, 40, .2)); }
+@keyframes drift-float { from { translate: 0 -1.2svh; rotate: -1.5deg; } to { translate: 0 1.2svh; rotate: 1.5deg; } }
+.vow, .utsav, .rsvp { overflow-x: clip; }
+@media (min-width: 900px) {
+  /* wide screens: the hands come in closer, beside the column instead of off the screen */
+}
+
+/* ---------- 4. the lotus: the date ---------- */
+.vow {
+  position: relative;
+  z-index: 2;
+  padding: 4svh 0 8svh;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+/* ---------- the card: a carved blush frame with a lotus at its crown and foot ----------
+   media/lotus-frame.webp, 941 x 1672, drawn as a border image in nine pieces: the crown (its
+   first 358 rows) and foot (its last 277) keep their exact shape, only the straight sides grow,
+   so the card can be as tall as its words. --pw is the card's width; --pk 1% of it. The words
+   begin up inside the crown's arch (the first line's negative margin). */
+.patra {
+  --pw: min(88vw, 440px);
+  --pk: calc(var(--pw) / 100);
+  position: relative;
+  width: var(--pw);
+  margin: 0 auto;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--pw) * 358 / 941) calc(var(--pw) * 95 / 941) calc(var(--pw) * 277 / 941);
+  border-image: url("media/lotus-frame.webp") 358 95 277 fill / calc(var(--pw) * 358 / 941) calc(var(--pw) * 95 / 941) calc(var(--pw) * 277 / 941) stretch;
+  padding: 0 calc(4 * var(--pk));
+  filter: drop-shadow(0 1.8svh 2.6svh rgba(150, 70, 60, .16));
+  text-align: center;
+}
+.patra > :first-child { margin-top: calc(-4 * var(--pk)); }
+.patra > :last-child { margin-bottom: calc(10 * var(--pk)); }
+.patra-wrap { position: relative; padding-top: 6svh; }
+
+.vow__words { display: grid; justify-items: center; gap: calc(2.8 * var(--pk)); }
+.vow__title { font-family: var(--deva); font-size: calc(9.5 * var(--pk)); line-height: 1.2; color: var(--maroon); }
+.vow__label { font: 600 calc(3 * var(--pk))/1 var(--caps); letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: var(--gold); }
+
+/* the wedding's week, the day itself ringed by a gold lotus that draws itself in */
+.vow__month { margin-top: calc(2 * var(--pk)); font: italic 600 calc(6.4 * var(--pk))/1 var(--serif); color: var(--maroon-deep); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); width: 100%; margin-top: calc(1 * var(--pk)); }
+.week__day { position: relative; display: grid; justify-items: center; gap: calc(1.6 * var(--pk)); padding: calc(2.4 * var(--pk)) 0; }
+.week__day i { font: normal 600 calc(2.5 * var(--pk))/1 var(--caps); letter-spacing: .08em; text-transform: uppercase; color: rgba(138, 90, 30, .75); }
+.week__day b { font: 500 calc(6 * var(--pk))/1 var(--serif); color: rgba(86, 12, 26, .55); }
+.week__day.is-day i { color: var(--gold); }
+.week__day.is-day b { font-weight: 700; font-size: calc(9.6 * var(--pk)); color: var(--maroon); }
+.week__ring { position: absolute; left: 50%; top: 68%; width: calc(15.5 * var(--pk)); aspect-ratio: 1; translate: -50% -50%; overflow: visible; }
+.week__ring path { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s ease .5s; }
+.week.is-in .week__ring path { stroke-dashoffset: 0; }
+.vow__full { font: 600 calc(3.2 * var(--pk))/1.4 var(--caps); letter-spacing: .14em; text-transform: uppercase; color: var(--maroon-deep); }
+.vow__tithi { font: italic 500 calc(4.4 * var(--pk))/1.35 var(--serif); color: var(--maroon-deep); text-wrap: balance; }
+.vow__muhurat { font: 600 calc(3 * var(--pk))/1.5 var(--caps); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+
+/* the countdown dial */
+.dial__label { margin-top: calc(3 * var(--pk)); font: italic 500 calc(4.6 * var(--pk))/1 var(--serif); color: var(--maroon-deep); }
+.dial { position: relative; width: calc(44 * var(--pk)); aspect-ratio: 1; margin-top: calc(1 * var(--pk)); }
+.dial__ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.dial__track { fill: rgba(255, 250, 240, .7); stroke: rgba(200, 145, 58, .35); stroke-width: .5; }
+.dial__tick { stroke: rgba(200, 145, 58, .2); stroke-width: 1.1; stroke-linecap: round; transition: stroke .4s ease; }
+.dial__tick.is-on { stroke: #c8913a; }
+.dial__core { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: calc(.6 * var(--pk)); }
+/* the serif's default old-style numerals made "71" read as "7I": full-height (lining) numerals for every number in the date card */
+.vow { font-variant-numeric: lining-nums; }
+.dial__core b { font: 600 calc(13 * var(--pk))/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; color: var(--maroon); }
+.dial__core i { font: normal 600 calc(2.6 * var(--pk))/1 var(--caps); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.dial__rest { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .55em; font: 500 calc(3.8 * var(--pk))/1.3 var(--serif); color: var(--maroon-deep); }
+.dial__rest b { font-weight: 700; color: var(--maroon); font-variant-numeric: tabular-nums; }
+.dial__rest i { font-style: normal; color: var(--gold); }
+.countdown__done { font: italic 600 calc(5 * var(--pk))/1.3 var(--serif); color: var(--maroon); }
+
+/* "Add to my calendar" */
+.add-cal {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: calc(2 * var(--pk));
+  padding: calc(2.2 * var(--pk)) calc(4.6 * var(--pk));
+  font: 600 calc(2.8 * var(--pk))/1 var(--caps);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  background: rgba(255, 250, 238, .7);
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease;
+}
+.add-cal svg { width: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.add-cal:hover { background: var(--maroon); color: #fff6e6; }
+.add-cal:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+
+/* the venue, on the same card */
+.patra .rule { margin-top: calc(6 * var(--pk)); }
+.patra .rule i { width: calc(14 * var(--pk)); }
+.patra .rule svg { width: calc(6 * var(--pk)); }
+.venue__label { font: 600 calc(3 * var(--pk))/1 var(--caps); letter-spacing: .28em; padding-left: .28em; text-transform: uppercase; color: var(--gold); }
+.venue__name { font: 600 calc(8.4 * var(--pk))/1.1 var(--display); color: var(--maroon); text-wrap: balance; }
+.venue__note { font: italic 500 calc(4.8 * var(--pk))/1.3 var(--serif); color: var(--maroon-deep); }
+.venue__map {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: calc(1.6 * var(--pk));
+  padding: calc(2.4 * var(--pk)) calc(5 * var(--pk));
+  font: 600 calc(2.8 * var(--pk))/1 var(--caps);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #fff6e6;
+  text-decoration: none;
+  background: linear-gradient(#8e1c2e, var(--maroon-deep));
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 2px var(--maroon-deep), inset 0 0 0 3px rgba(232, 195, 120, .8), 0 1svh 2svh rgba(90, 15, 27, .2);
+}
+.venue__map svg { width: 1.3em; fill: var(--gold-light); }
+
+/* ---------- 5. the celebrations, along a golden thread ---------- */
+.utsav { position: relative; z-index: 2; padding: 8svh 0 10svh; }
+.utsav__head { display: grid; justify-items: center; gap: 1svh; text-align: center; position: relative; z-index: 1; }
+.utsav__intro { font: italic 500 calc(5 * var(--k))/1 var(--serif); color: var(--maroon-deep); }
+.utsav__title { margin: 0; font: 600 calc(11 * var(--k))/1.05 var(--display); color: var(--maroon); }
+.utsav__list { position: relative; display: grid; justify-items: center; gap: 0; margin-top: 1.6svh; }
+
+/* ---------- each celebration: a painted page ----------
+   Static: no paint-in, drop or sway (those ran while scrolling and made it stutter). */
+.chapter {
+  --bw: min(82vw, 360px);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  /* the zig-zag: --dx moves the page left or right, --tilt is the angle it hangs at, --vt
+     the angle of the vine above it, leaning from the last page's centre down to this one's */
+  --zig: 5vw;
+  --dx: 0px;
+  --tilt: 0deg;
+  --vt: 0deg;
+}
+.chapter:nth-child(odd)  { --dx: calc(-1 * var(--zig)); --tilt: -1.2deg; --vt: 8deg; }
+.chapter:nth-child(even) { --dx: var(--zig);           --tilt: 1.2deg;  --vt: -8deg; }
+.chapter:first-child { --vt: 4deg; }
+@media (min-width: 900px) {
+  .chapter { --zig: 70px; }
+  .chapter:nth-child(odd)  { --vt: 26deg; }
+  .chapter:nth-child(even) { --vt: -26deg; }
+  .chapter:first-child { --vt: 14deg; }
+}
+
+/* between the chapters: the golden lotus vine with jhumka bells, leaning from the page above
+   to the page below. It tucks a little under both pages, so there is no gap. */
+.chapter__mark {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: min(24vw, 96px);
+  margin: -14px 0;
+  transform-origin: 50% 50%;
+  rotate: var(--vt);
+}
+.chapter:first-child .chapter__mark { margin-top: 0; }
+/* the first vine hangs straight down from the heading's lotus, its top lotus touching it */
+.chapter:first-child { --vt: 0deg; --dx: 0px; --tilt: 0deg; }
+.chapter:first-child .chapter__mark { transform-origin: 50% 0; }
+/* the second vine leans only half as far, from the centred first page */
+.chapter:nth-child(2) { --vt: -4deg; }
+@media (min-width: 900px) { .chapter:nth-child(2) { --vt: -14deg; } }
+.chapter__vine {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(140, 90, 30, .22));
+}
+
+/* each page hangs from its vine, stepped left or right, at a slight tilt */
+.book { z-index: 1; translate: var(--dx) 0; transform-origin: 50% 0; rotate: var(--tilt); }
+
+
+.book { position: relative; width: var(--bw); }
+/* the page: warm paper, a fine gold edge, the painting above the words */
+.book__page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  background: radial-gradient(90% 60% at 50% 30%, #fffaf0, #f7ead3);
+  box-shadow: inset 0 0 0 1px rgba(176, 125, 51, .5), inset 0 0 0 6px #fbf3e3, inset 0 0 0 7px rgba(176, 125, 51, .3), 0 1.6svh 3svh rgba(110, 60, 20, .2);
+}
+/* the painting, its edges softly melting into the paper (static) */
+.book__scene {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 14px 14px 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at 50% 52%, #000 74%, transparent 96%);
+  mask-image: radial-gradient(circle at 50% 52%, #000 74%, transparent 96%);
+}
+.book__words {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 18px 22px;
+  text-align: center;
+}
+.book__name { margin: 0; font: 400 calc(var(--bw) * .13)/1 var(--script); color: var(--maroon); }
+.book__rule { display: flex; align-items: center; gap: 8px; width: 48%; }
+.book__rule::before, .book__rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.book__rule::after { transform: scaleX(-1); }
+.book__rule i { width: 6px; aspect-ratio: 1; rotate: 45deg; background: var(--gold); }
+.book__when { font: 600 calc(var(--bw) * .036)/1.4 var(--caps); letter-spacing: .12em; text-transform: uppercase; color: var(--maroon-deep); }
+.book__where { font: italic 500 calc(var(--bw) * .048)/1.3 var(--serif); color: var(--maroon-deep); text-wrap: balance; }
+.book__note { font: 500 calc(var(--bw) * .04)/1.3 var(--serif); color: #8a5a1e; }
+@media (min-width: 900px) { .chapter { --bw: 380px; } }
+
+/* ---------- 6b. the RSVP: an ivory card shaped like a temple arch ---------- */
+.rsvp { position: relative; z-index: 2; padding: 6svh 0 10svh; }
+/* the card (media/rsvp-frame.webp, 941 x 1672): a gold lotus arch, pearl strings and bells
+   hanging down its shoulders, lotuses at its crown and foot, a cream panel inside. Drawn as a
+   border image in nine pieces – the crown (its first 870 rows), the foot (its last 432) and
+   the 205-wide sides keep their shape, only the plain straight stretch grows – so the card is
+   as tall as the form. The picture has a clear margin round the gold, so on a phone the card
+   is drawn a little wider than the screen: only that margin goes off the edges, and the cream
+   panel inside is wide enough for the form. --rw is the card's width. */
+.rsvp__card {
+  --rw: min(126vw, 620px);
+  position: relative;
+  z-index: 2;
+  width: var(--rw);
+  margin: 0 0 0 50%;
+  translate: -50% 0;
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--rw) * 870 / 941) calc(var(--rw) * 205 / 941) calc(var(--rw) * 432 / 941);
+  border-image: url("media/rsvp-frame.webp") 870 205 432 fill / calc(var(--rw) * 870 / 941) calc(var(--rw) * 205 / 941) calc(var(--rw) * 432 / 941) stretch;
+  padding: 0 calc(var(--rw) * .01);
+  filter: drop-shadow(0 2svh 3svh rgba(120, 70, 40, .16));
+}
+/* the words begin below the inner bells and end well above the foot, with room on both sides,
+   so the form sits in the middle of a taller card */
+.rsvp__card > .rsvp__body { margin: calc(var(--rw) * -.36) 0 calc(var(--rw) * .05); padding: calc(var(--rw) * .07) 0 calc(var(--rw) * .04); }
+.rsvp__body { margin: calc(var(--rw) * -.07) 0 calc(var(--rw) * -.24); }
+.rsvp__body { position: relative; text-align: center; color: var(--maroon); container-type: inline-size; }
+
+/* ---------- 7. the lotus pond at dusk ---------- */
+.finale { position: relative; z-index: 2; }
+.finale__words {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 1.3svh;
+  padding: 6svh 9vw 0;
+  text-align: center;
+}
+.finale__closing { font: 600 calc(8.4 * var(--k))/1.15 var(--display); color: var(--maroon); text-wrap: balance; }
+.finale__from { font: italic 500 calc(5 * var(--k))/1.3 var(--serif); color: var(--maroon-deep); }
+.finale__tag { font: 600 calc(3.4 * var(--k))/1 var(--caps); letter-spacing: .2em; color: var(--gold); }
+.finale__brand { margin-top: 1.6svh; font: 500 calc(3.4 * var(--k))/1.4 var(--serif); color: var(--maroon-deep); }
+.finale__brand a { color: var(--maroon); font-weight: 600; }
+
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hang, .hang__glow, .hand-accent__float, .scroll-cue i { animation: none; }
+  .js .rv, .js .event .event__card { transition: opacity .6s ease; transform: none; }
+}
+
+/* =========================================================
+   The RSVP form (shared with Padharo Sa): sized in cqw of the card's body
+   ========================================================= */
+.rsvp__head { display: grid; justify-items: center; }
+.rsvp__hi { font-family: 'Tiro Devanagari Hindi', var(--serif); font-size: 4.6cqw; line-height: 1.25; color: var(--gold); }
+.rsvp__title { margin: .2cqw 0 0; font-family: var(--display); font-weight: 600; font-size: 7cqw; line-height: 1.1; color: var(--maroon); }
+.rsvp__by {
+  margin-top: 1.6cqw;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 2.7cqw;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8a5a1e;
+}
+
+/* one pane at a time – the form, "sending", the thank-you – each fading up as it appears */
+.rsvp__panes { position: relative; }
+.rsvp__pane { animation: rpaneIn .7s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rpaneIn { from { opacity: 0; transform: translateY(3cqw); } to { opacity: 1; transform: none; } }
+.rsvp__pane.is-leaving { animation: rpaneOut .28s ease both; }
+@keyframes rpaneOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-2cqw); } }
+
+.rform { display: grid; gap: 3.6cqw; padding-top: 4cqw; }
+.rfield { display: grid; gap: 1.6cqw; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rlabel {
+  display: block;
+  padding: 0;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 2.9cqw;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8a5a1e;
+}
+/* labels the screen reader reads, the placeholder says on screen */
+.rvh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* inputs: at least 16px, so phones don't zoom in when they are tapped */
+.rinput {
+  width: 100%;
+  padding: 1.8cqw 1cqw;
+  font: 600 max(16px, 4.9cqw)/1.3 var(--serif);
+  color: var(--maroon-deep);
+  text-align: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(181, 132, 63, .7);
+  border-radius: 0;
+  outline: none;
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+.rinput::placeholder { color: rgba(110, 61, 20, .45); font-style: italic; font-weight: 500; }
+.rinput:focus { border-color: var(--maroon); box-shadow: 0 1px 0 var(--maroon); }
+.rinput--note { font-size: max(16px, 4.4cqw); }
+.rinput.is-invalid { border-color: #b3261e; animation: rshake .45s ease; }
+@keyframes rshake { 20%, 60% { transform: translateX(-1.4cqw); } 40%, 80% { transform: translateX(1.4cqw); } }
+
+/* attending: two pills side by side; the chosen one fills with maroon */
+.rchoice { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; }
+.rchoice__opt { position: relative; cursor: pointer; }
+.rchoice__opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.rchoice__opt span {
+  display: block;
+  padding: 2.4cqw 1cqw;
+  font: 600 4cqw/1.15 var(--serif);
+  color: #7a4e22;
+  border: 1px solid rgba(181, 132, 63, .7);
+  border-radius: 99px;
+  background-color: rgba(255, 252, 244, .5);
+  transition: color .4s ease, background-color .4s ease, border-color .4s ease, box-shadow .4s ease;
+}
+.rchoice__opt input:checked + span {
+  color: #fff6e6;
+  background-color: var(--maroon);
+  border-color: var(--maroon);
+  box-shadow: inset 0 0 0 2px var(--maroon), inset 0 0 0 3px rgba(226, 187, 108, .85);
+}
+.rchoice__opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* the yes-only fields (guests, celebrations) fold open and shut */
+.ryes { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .55s cubic-bezier(.2, .7, .2, 1), opacity .45s ease, margin .55s cubic-bezier(.2, .7, .2, 1); }
+.ryes.is-closed { grid-template-rows: 0fr; opacity: 0; margin-bottom: -3.6cqw; }
+.ryes__in { display: grid; gap: 3cqw; min-height: 0; overflow: hidden; }
+
+/* guests: the label on the left, − n + on the right, on one line */
+.rrow { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 0 1cqw; }
+.rstep { display: flex; align-items: center; gap: 3.4cqw; }
+.rstep__btn {
+  display: grid;
+  place-items: center;
+  width: 8cqw;
+  aspect-ratio: 1;
+  padding: 0;
+  color: var(--maroon);
+  background: rgba(255, 252, 244, .7);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, opacity .3s ease, transform .2s ease;
+}
+.rstep__btn svg { width: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.rstep__btn:hover:not(:disabled) { background: var(--maroon); color: #fff6e6; }
+.rstep__btn:active:not(:disabled) { transform: scale(.92); }
+.rstep__btn:disabled { opacity: .35; cursor: default; }
+.rstep__btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.rstep__val { display: inline-block; min-width: 5cqw; font: 600 6cqw/1 var(--display); color: var(--maroon); }
+.rstep__val.is-bump { animation: rbump .35s ease; }
+@keyframes rbump { 50% { transform: scale(1.18); } }
+
+/* celebrations: small chips with a gold diamond that fills when chosen */
+.rchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6cqw; }
+.rchip { position: relative; cursor: pointer; }
+.rchip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.rchip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3cqw;
+  padding: 1.5cqw 2.4cqw 1.5cqw 2cqw;
+  font: 600 3.5cqw/1 var(--serif);
+  color: #8a6a4a;
+  border: 1px solid rgba(181, 132, 63, .55);
+  border-radius: 99px;
+  background-color: rgba(255, 252, 244, .5);
+  transition: color .35s ease, border-color .35s ease, background-color .35s ease;
+}
+.rchip span::before {
+  content: "";
+  width: 1.5cqw;
+  aspect-ratio: 1;
+  rotate: 45deg;
+  border: 1px solid var(--gold);
+  transition: background-color .35s ease, scale .35s ease;
+}
+.rchip input:checked + span { color: var(--maroon); border-color: var(--gold); background-color: #fff7e4; }
+.rchip input:checked + span::before { background-color: var(--gold); scale: 1.15; }
+.rchip input:focus-visible + span { outline: 2px solid var(--maroon); outline-offset: 2px; }
+
+.rerror { font: italic 600 3.9cqw/1.3 var(--serif); color: #b3261e; }
+.rerror:empty { display: none; }
+
+/* the send button: maroon, a fine gold line inside, a slow sheen across it now and then */
+.rsend {
+  position: relative;
+  justify-self: center;
+  min-width: 56cqw;
+  margin-top: 1cqw;
+  padding: 3cqw 7cqw;
+  font: 600 3.3cqw/1 var(--caps);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #fff6e6;
+  background: linear-gradient(#8e1c2e, var(--maroon-deep));
+  border: 0;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 2px var(--maroon-deep), inset 0 0 0 3px rgba(226, 187, 108, .8), 0 1cqw 2.4cqw rgba(90, 15, 27, .25);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .3s ease;
+}
+.rsend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 230, 180, .35) 50%, transparent 65%) 150% 0 / 250% 100% no-repeat;
+  animation: rsheen 5s ease-in-out 1.5s infinite;
+}
+@keyframes rsheen { 0%, 55% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.rsend:hover { transform: translateY(-1px); }
+.rsend:active { transform: scale(.97); }
+.rsend:disabled { cursor: default; opacity: .8; }
+.rsend:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* sending: three gold petals turning slowly */
+.rsending { display: grid; justify-items: center; gap: 4cqw; padding: 14cqw 0 12cqw; }
+.rsending__lotus { position: relative; width: 12cqw; aspect-ratio: 1; animation: rspin 2.4s linear infinite; }
+.rsending__lotus i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3.8cqw;
+  height: 6cqw;
+  margin-left: -1.9cqw;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: var(--gold);
+  transform-origin: 50% 6cqw;
+  opacity: .85;
+}
+.rsending__lotus i:nth-child(2) { rotate: 120deg; opacity: .6; }
+.rsending__lotus i:nth-child(3) { rotate: 240deg; opacity: .4; }
+@keyframes rspin { to { rotate: 360deg; } }
+
+/* the thank-you: a gold ring and a maroon tick drawn in, then the words */
+.rdone { display: grid; justify-items: center; gap: 2.2cqw; padding: 5cqw 0 3cqw; outline: none; }
+.rdone__mark { width: 13cqw; margin-bottom: 1cqw; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rdone__mark circle, .rdone__mark path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rdone__mark path { stroke: var(--maroon); stroke-width: 2.2; }
+.rdone.is-live .rdone__mark circle { animation: rdraw .9s ease .1s both; }
+.rdone.is-live .rdone__mark path { animation: rdraw .5s ease .85s both; }
+@keyframes rdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.rdone__thanks { margin: 0; font-family: var(--display); font-weight: 600; font-size: 6.6cqw; line-height: 1.15; color: var(--maroon); }
+.rdone__note { font-family: var(--serif); font-weight: 600; font-size: 4.3cqw; line-height: 1.4; color: #6e3d14; }
+.rbtn {
+  margin-top: 1.6cqw;
+  padding: 2.4cqw 5.6cqw;
+  font: 600 3cqw/1 var(--caps);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease;
+}
+.rbtn:hover { background: var(--maroon); color: #fff6e6; }
+.rlink {
+  padding: 1cqw;
+  font: italic 600 3.6cqw/1.3 var(--serif);
+  color: #8a5a1e;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.rbtn:focus-visible, .rlink:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+.rtoast { font: italic 600 3.6cqw/1.3 var(--serif); color: #3f7d4c; }
+.rcheck:empty { display: none; }
+
+/* =========================================================
+   The RSVP form, in the card's own style: gold hairlines, little diamonds, a lotus on the
+   name field, maroon pills with a gold inner edge
+   ========================================================= */
+.rsvp__hi { font-size: 5.2cqw; color: #9a6a3a; }
+.rsvp__title { margin-top: 1cqw; font: 600 10cqw/1.05 var(--display); color: var(--maroon); }
+.rsvp__by { margin-top: 2.4cqw; font-size: 2.8cqw; letter-spacing: .2em; color: #7a4a2a; }
+.rsvp__rule { display: flex; align-items: center; justify-content: center; gap: 2cqw; margin-top: 3cqw; }
+.rsvp__rule i { width: 18cqw; height: 1px; background: linear-gradient(90deg, rgba(176, 125, 51, 0), var(--gold)); }
+.rsvp__rule i:last-child { transform: scaleX(-1); }
+.rsvp__rule b { width: 2.2cqw; aspect-ratio: 1; rotate: 45deg; border: 1px solid var(--gold); background: #fbf1df; }
+
+.rform { gap: 4.4cqw; padding-top: 5cqw; }
+/* the name: a soft box with notched corners and a lotus at its start */
+.rfield { position: relative; }
+.rinput__icon { position: absolute; left: 4cqw; top: 50%; width: 6cqw; translate: 0 -50%; fill: none; color: var(--gold); pointer-events: none; }
+.rinput__icon use { fill: rgba(176, 125, 51, .85); }
+.rinput:not(.rinput--note) {
+  padding: 3.4cqw 4cqw 3.4cqw 14cqw;
+  text-align: left;
+  font-size: max(16px, 4.8cqw);
+  background: rgba(255, 251, 243, .75);
+  border: 1px solid rgba(176, 125, 51, .65);
+  border-radius: 3cqw;
+  box-shadow: inset 0 0 0 3px rgba(255, 251, 243, .9), inset 0 0 0 4px rgba(176, 125, 51, .22);
+  clip-path: polygon(2.2cqw 0, calc(100% - 2.2cqw) 0, 100% 2.2cqw, 100% calc(100% - 2.2cqw), calc(100% - 2.2cqw) 100%, 2.2cqw 100%, 0 calc(100% - 2.2cqw), 0 2.2cqw);
+}
+.rinput:not(.rinput--note):focus { border-color: var(--maroon); box-shadow: inset 0 0 0 3px rgba(255, 251, 243, .9), inset 0 0 0 4px rgba(122, 20, 39, .25); }
+.rinput:not(.rinput--note)::placeholder { font-style: italic; color: rgba(110, 61, 20, .5); }
+
+/* attending: two pills with pointed ends; the chosen one maroon with a gold inner edge */
+.rchoice { gap: 3.4cqw; }
+.rchoice__opt span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  padding: 3cqw 2cqw;
+  font: 600 4.3cqw/1.1 var(--serif);
+  color: #7a4e22;
+  background: rgba(251, 241, 223, .8);
+  border: 1px solid rgba(176, 125, 51, .7);
+  border-radius: 99px;
+  clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+}
+.rchoice__opt span::before { content: ""; width: 2.2cqw; aspect-ratio: 1; rotate: 45deg; background: var(--gold); flex: none; }
+.rchoice__opt input:checked + span {
+  color: #fff6e6;
+  background: linear-gradient(#8e1c2e, #6a0f1f);
+  border-color: #6a0f1f;
+  box-shadow: inset 0 0 0 2px #6a0f1f, inset 0 0 0 3px rgba(232, 195, 120, .85);
+}
+.rchoice__opt input:checked + span::before { background: #f3d28a; }
+
+/* guests: a diamond, the label, a gold line running on to the − n + */
+.rrow { gap: 2.6cqw; padding: 0; }
+.rrow .rlabel { display: flex; align-items: center; gap: 2cqw; flex: 1; font-size: 2.9cqw; color: #7a4a2a; }
+.rrow .rlabel::before { content: ""; width: 1.8cqw; aspect-ratio: 1; rotate: 45deg; background: var(--gold); flex: none; }
+.rrow .rlabel::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(176, 125, 51, .7), rgba(176, 125, 51, .2)); }
+.rstep { gap: 3cqw; }
+.rstep__btn { width: 8.4cqw; background: rgba(251, 241, 223, .9); border-color: rgba(176, 125, 51, .8); box-shadow: inset 0 0 0 2px #fbf1df, inset 0 0 0 3px rgba(176, 125, 51, .3); }
+.rstep__val { font: 600 5.6cqw/1 var(--serif); color: var(--maroon-deep); }
+
+/* the celebrations: soft pills with a small diamond */
+.rchips { gap: 2cqw; }
+.rchip span { padding: 2cqw 3.4cqw; font: 600 3.6cqw/1 var(--serif); color: #7a4e22; border-color: rgba(176, 125, 51, .6); border-radius: 99px; background-color: rgba(251, 241, 223, .8); }
+.rchip span::before { width: 1.6cqw; background-color: transparent; }
+.rchip input:checked + span { color: var(--maroon); background-color: #fff7e8; border-color: var(--gold); box-shadow: inset 0 0 0 2px #fff7e8, inset 0 0 0 3px rgba(176, 125, 51, .35); }
+
+/* the blessing: a quiet italic line between two diamond-ended rules */
+.rinput--note {
+  font: italic 500 max(16px, 4.4cqw)/1.3 var(--serif);
+  border-bottom: 0;
+  padding: 2.6cqw 0;
+  background:
+    linear-gradient(90deg, rgba(176, 125, 51, 0), rgba(176, 125, 51, .6) 20%, rgba(176, 125, 51, .6) 80%, rgba(176, 125, 51, 0)) 0 100% / 100% 1px no-repeat;
+}
+.rinput--note:focus { box-shadow: none; background-size: 100% 2px; }
+
+/* send: maroon, pointed ends, a gold inner edge and a small lotus either side */
+.rsend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  min-width: 70cqw;
+  margin-top: 2cqw;
+  padding: 3.6cqw 6cqw;
+  font: 600 3.6cqw/1 var(--caps);
+  letter-spacing: .2em;
+  background: linear-gradient(#8e1c2e, #5e0c1b);
+  border-radius: 3cqw;
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+  box-shadow: inset 0 0 0 2px #5e0c1b, inset 0 0 0 3px rgba(232, 195, 120, .85);
+}
+.rsend svg { width: 4.4cqw; fill: #f3d28a; color: #f3d28a; flex: none; }
+
+/* =========================================================
+   The RSVP, filling its card: every part runs the full width of the cream panel, a little
+   larger, with even breathing room between them
+   ========================================================= */
+.rsvp__title { font-size: 11.5cqw; }
+.rsvp__by { font-size: 3.1cqw; margin-top: 3cqw; }
+.rsvp__rule { margin-top: 4cqw; }
+.rsvp__rule i { width: 26cqw; }
+.rform { gap: 6cqw; padding-top: 7cqw; }
+
+.rinput:not(.rinput--note) { padding: 4.6cqw 4cqw 4.6cqw 15cqw; font-size: max(16px, 5.4cqw); }
+.rinput__icon { width: 7cqw; left: 4.4cqw; }
+
+/* attending: two full-width choices stacked */
+.rchoice { grid-template-columns: 1fr; gap: 3.4cqw; }
+.rchoice__opt span { padding: 4cqw 2cqw; font-size: 5cqw; gap: 3cqw; clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%); }
+.rchoice__opt span::before { width: 2.6cqw; }
+
+.ryes__in { gap: 6cqw; }
+/* guests: the label above, a wide − n + below it */
+.rrow { flex-direction: column; align-items: stretch; gap: 3cqw; }
+.rrow .rlabel, .rgroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4cqw;
+  font: 600 3.3cqw/1 var(--caps);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #7a4a2a;
+  padding: 0;
+  margin: 0 0 3cqw;
+}
+.rrow .rlabel { margin: 0; }
+.rrow .rlabel::before, .rgroup::before, .rrow .rlabel::after, .rgroup::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(176, 125, 51, 0), rgba(176, 125, 51, .7));
+  width: auto;
+  aspect-ratio: auto;
+  rotate: none;
+}
+.rrow .rlabel::after, .rgroup::after { transform: scaleX(-1); }
+.rgroup { width: 100%; }
+.rstep {
+  justify-content: space-between;
+  padding: 2cqw 3cqw;
+  border: 1px solid rgba(176, 125, 51, .55);
+  border-radius: 99px;
+  background: rgba(255, 251, 243, .7);
+}
+.rstep__btn { width: 11cqw; }
+.rstep__val { font-size: 8cqw; }
+
+/* the celebrations: a 2 × 2 grid of equal pills */
+.rchips { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+.rchip span { display: flex; justify-content: center; width: 100%; padding: 3.4cqw 2cqw; font-size: 4.4cqw; gap: 2cqw; }
+.rchip span::before { width: 2.2cqw; }
+
+.rinput--note { font-size: max(16px, 5cqw); padding: 4cqw 0; }
+.rsend { width: 100%; min-width: 0; padding: 5cqw 6cqw; font-size: 4cqw; margin-top: 3cqw; }
+.rsend svg { width: 5cqw; }
+
+/* =========================================================
+   5b. The album: a tall gold frame (media/album-frame.webp, 860 x 1425), the photos inside
+   ========================================================= */
+.album { position: relative; z-index: 2; padding: 6svh 0 4svh; display: grid; justify-items: center; }
+.album__frame {
+  --aw: min(94vw, 460px);
+  position: relative;
+  width: var(--aw);
+  aspect-ratio: 860 / 1425;
+  background: url("media/album-frame.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2svh 3svh rgba(120, 70, 40, .18));
+  container-type: inline-size;
+}
+/* the cream panel inside the gold: everything sits within it */
+.album__in {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 17%;
+  bottom: 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4cqw;
+  text-align: center;
+}
+.album__eyebrow { font: italic 500 4.6cqw/1.2 var(--serif); color: var(--maroon-deep); }
+.album__title { margin: 0 0 1.6cqw; font: 400 11cqw/1 var(--script); color: var(--maroon); }
+.album__window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 2.4cqw 2.4cqw / 22% 22% 2.4cqw 2.4cqw;
+  overflow: hidden;
+  background: #f7ead7;
+  box-shadow: 0 0 0 1.5px rgba(200, 145, 58, .85), 0 0 0 5px #fbf3e6, 0 0 0 6px rgba(200, 145, 58, .45), 0 2cqw 4cqw rgba(110, 60, 20, .22);
+  cursor: pointer;
+  outline: none;
+  touch-action: pan-y;
+}
+.album__window:focus-visible { box-shadow: 0 0 0 2px var(--maroon), 0 0 0 5px #fbf3e6, 0 0 0 6px rgba(200, 145, 58, .45); }
+.album__stage { position: absolute; inset: 0; }
+.album__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.album__photo.is-on { animation: album-breathe 9s ease-in-out infinite alternate; }
+@keyframes album-breathe { from { transform: scale(1.02); } to { transform: scale(1.08); } }
+/* the turn: the new photo opens through a lotus, the old one sinks back */
+.album__photo.is-coming {
+  z-index: 2;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000'%3E%3Cpath d='M50 6 C62 22 62 46 50 64 C38 46 38 22 50 6Z'/%3E%3Cpath d='M50 64 C36 62 22 52 18 34 C34 36 46 48 50 64Z'/%3E%3Cpath d='M50 64 C64 62 78 52 82 34 C66 36 54 48 50 64Z'/%3E%3Cpath d='M50 68 C32 72 12 66 2 52 C20 48 38 54 50 68Z'/%3E%3Cpath d='M50 68 C68 72 88 66 98 52 C80 48 62 54 50 68Z'/%3E%3Cellipse cx='50' cy='50' rx='26' ry='24'/%3E%3C/g%3E%3C/svg%3E") 50% 52% / 0% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000'%3E%3Cpath d='M50 6 C62 22 62 46 50 64 C38 46 38 22 50 6Z'/%3E%3Cpath d='M50 64 C36 62 22 52 18 34 C34 36 46 48 50 64Z'/%3E%3Cpath d='M50 64 C64 62 78 52 82 34 C66 36 54 48 50 64Z'/%3E%3Cpath d='M50 68 C32 72 12 66 2 52 C20 48 38 54 50 68Z'/%3E%3Cpath d='M50 68 C68 72 88 66 98 52 C80 48 62 54 50 68Z'/%3E%3Cellipse cx='50' cy='50' rx='26' ry='24'/%3E%3C/g%3E%3C/svg%3E") 50% 52% / 0% no-repeat;
+  animation: lotus-open 1.5s cubic-bezier(.55, 0, .2, 1) forwards;
+}
+@keyframes lotus-open {
+  0%   { -webkit-mask-size: 0%;   mask-size: 0%;   transform: scale(1.14) rotate(-4deg); filter: brightness(1.25) saturate(.7); }
+  55%  { -webkit-mask-size: 170%; mask-size: 170%; filter: brightness(1.1) saturate(.9); }
+  100% { -webkit-mask-size: 900%; mask-size: 900%; transform: scale(1.02) rotate(0deg); filter: none; }
+}
+.album__photo.is-going { z-index: 1; animation: album-sink 1.5s ease forwards; }
+@keyframes album-sink { to { transform: scale(.94); filter: blur(3px) brightness(.92) sepia(.25); opacity: .55; } }
+/* a soft golden glow that blooms at the centre as the lotus opens */
+.album__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 52%, rgba(255, 236, 190, .9), rgba(255, 220, 150, .35) 30%, rgba(255, 220, 150, 0) 60%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.album.is-turning .album__shine { animation: album-shine 1.5s ease-out; }
+@keyframes album-shine { 0% { opacity: 0; transform: scale(.4); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
+.album__cap { min-height: 1.3em; font: italic 500 4.6cqw/1.3 var(--serif); color: var(--maroon-deep); }
+.album__nav { display: flex; align-items: center; justify-content: center; gap: 4cqw; }
+.album__btn {
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  aspect-ratio: 1;
+  padding: 0;
+  color: var(--maroon);
+  background: rgba(255, 251, 243, .85);
+  border: 1px solid rgba(200, 145, 58, .8);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease;
+}
+.album__btn svg { width: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.album__btn:hover { background: var(--maroon); color: #fff6e6; }
+.album__btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.album__dots { display: flex; gap: 2.4cqw; }
+.album__dot { width: 2.2cqw; aspect-ratio: 1; rotate: 45deg; border: 1px solid #c8913a; transition: background-color .4s ease, scale .4s ease; }
+.album__dot.is-on { background: #c8913a; scale: 1.25; }
+@media (prefers-reduced-motion: reduce) {
+  .album__photo.is-on, .album__photo.is-coming, .album__photo.is-going, .album.is-turning .album__shine { animation: none; }
+  .album__photo.is-coming { -webkit-mask: none; mask: none; }
+}
+
+/* =========================================================
+   7. The ending: Shiv ji's and Parvati ji's hands meeting under the closing words
+   ========================================================= */
+.finale { overflow: hidden; padding-bottom: 6svh; }
+.finale__hands {
+  --fh: min(100vw, 520px);
+  position: relative;
+  width: var(--fh);
+  height: calc(var(--fh) * .9);
+  margin: 3svh auto 0;
+}
+.finale__hand { position: absolute; height: auto; filter: drop-shadow(0 1.6svh 2.4svh rgba(90, 40, 30, .22)); will-change: transform; }
+/* his hand: from the left edge, palm open, a little higher */
+.finale__hand--shiv  { left: -14%; top: 36%; width: 68%; }
+/* her hand: from the right edge, lower, the lotus held out towards his palm */
+.finale__hand--gauri { right: -3%; top: 24%; width: 60%; }
+.finale__glow {
+  position: absolute;
+  left: 42%;
+  top: 34%;
+  width: 70%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, .95) 0%, rgba(255, 214, 140, .45) 28%, rgba(255, 214, 140, 0) 64%);
+  opacity: 0;
+  pointer-events: none;
+}
+/* before they arrive: each hand waits off its own side */
+.js .finale:not(.is-met) .finale__hand--shiv  { transform: translateX(-60%) rotate(-6deg); opacity: 0; }
+.js .finale:not(.is-met) .finale__hand--gauri { transform: translateX(60%) rotate(6deg); opacity: 0; }
+.finale.is-met .finale__hand--shiv  { animation: end-in-l 2.2s cubic-bezier(.2, .7, .2, 1) both, end-float 12s ease-in-out 2.2s infinite; }
+.finale.is-met .finale__hand--gauri { animation: end-in-r 2.2s cubic-bezier(.2, .7, .2, 1) .25s both, end-float 13.6s ease-in-out 2.45s infinite reverse; }
+.finale.is-met .finale__glow { animation: end-glow 1.6s ease-out 1.5s both, aura 5s ease-in-out 3.1s infinite; }
+@keyframes end-in-l { from { transform: translateX(-60%) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes end-in-r { from { transform: translateX(60%) rotate(6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes end-float { 0%, 100% { translate: 0 0; } 25% { translate: 0 -.8svh; } 75% { translate: 0 .8svh; } }
+@keyframes end-glow { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .finale:not(.is-met) .finale__hand--shiv, .js .finale:not(.is-met) .finale__hand--gauri { transform: none; opacity: 1; }
+  .finale.is-met .finale__hand--shiv, .finale.is-met .finale__hand--gauri, .finale.is-met .finale__glow { animation: none; }
+  .finale__glow { opacity: 1; }
+}
+
+/* =========================================================
+   The music button: a gold trishul with a damru, in a round ivory medallion
+   ========================================================= */
+.music-btn {
+  position: fixed;
+  z-index: 20;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 54px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffaf0, #f6e6c8 70%);
+  box-shadow: 0 0 0 1.5px #c8913a, 0 0 0 4px rgba(251, 241, 223, .9), 0 0 0 5px rgba(200, 145, 58, .5), 0 6px 16px rgba(110, 60, 20, .3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: fadeIn .8s ease both;
+}
+.music-btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 4px; }
+.trishul { display: block; height: 44px; width: auto; transform-origin: 50% 85%; transition: opacity .4s ease; filter: drop-shadow(0 1px 2px rgba(90, 40, 10, .35)); }
+/* playing: the trishul sways as if the damru were being played, sound-rings ripple out;
+   paused: it rests, a little faded */
+.music-btn.is-on .trishul { animation: trishul-sway .9s ease-in-out infinite alternate; }
+.music-btn:not(.is-on) .trishul { opacity: .55; }
+@keyframes trishul-sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+.music-btn__waves { position: absolute; inset: 0; pointer-events: none; }
+.music-btn__waves i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(200, 145, 58, .7); opacity: 0; }
+.music-btn.is-on .music-btn__waves i { animation: music-ring 2.4s ease-out infinite; }
+.music-btn.is-on .music-btn__waves i:nth-child(2) { animation-delay: .8s; }
+.music-btn.is-on .music-btn__waves i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes music-ring { from { opacity: .8; scale: 1; } to { opacity: 0; scale: 1.7; } }
+@media (prefers-reduced-motion: reduce) {
+  .music-btn.is-on .trishul, .music-btn.is-on .music-btn__waves i { animation: none; }
+}
+
+/* =========================================================
+   The golden touch glow
+   ========================================================= */
+.tglow { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; contain: strict; }
+.tglow > span { position: absolute; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+.tglow__core {
+  width: 46px; height: 46px;
+  background: radial-gradient(circle, rgba(255, 246, 214, .95) 0%, rgba(255, 214, 120, .55) 35%, rgba(255, 200, 100, 0) 70%);
+  mix-blend-mode: screen;
+  animation: tg-core .7s ease-out forwards;
+}
+.tglow__ring {
+  width: 20px; height: 20px;
+  border: 2px solid rgba(232, 184, 90, .9);
+  box-shadow: 0 0 10px rgba(255, 210, 120, .8), inset 0 0 6px rgba(255, 220, 140, .6);
+  animation: tg-ring .9s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+.tglow__spark {
+  width: 5px; height: 5px;
+  background: radial-gradient(circle, #fffbe8 0%, #f6cf72 55%, rgba(246, 207, 114, 0) 100%);
+  box-shadow: 0 0 6px rgba(255, 215, 120, .9);
+  animation: tg-spark 1s ease-out forwards;
+}
+@keyframes tg-core  { from { opacity: 1; scale: .4; } to { opacity: 0; scale: 1.4; } }
+@keyframes tg-ring  { from { opacity: 1; scale: .5; } to { opacity: 0; scale: 3.6; } }
+@keyframes tg-spark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+
+/* ---------- smoothness on phones ----------
+   The send button's endless shimmer repaints on every frame, so it pauses while off-screen (script.js
+   keeps .is-near on it). Mid-range phones (html.mid, assets/lib/dv.js) skip the frosted blur behind
+   "Skip": it was redrawn over the playing film on every frame. */
+.rsend:not(.is-near)::after { animation-play-state: paused; }
+.mid .skip { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(26, 3, 8, .6); }

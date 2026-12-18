@@ -1,0 +1,236 @@
+@font-face { font-family: Vibes; src: url(media/great-vibes.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Jost; src: url(media/jost.woff2) format("woff2"); font-weight: 300 600; font-display: swap }
+@font-face { font-family: Cormorant; src: url(../../../assets/fonts/cormorant-garamond-latin.woff2) format("woff2"); font-weight: 500 600; font-display: swap }
+@font-face { font-family: Cormorant; src: url(../../../assets/fonts/cormorant-garamond-italic-latin.woff2) format("woff2"); font-weight: 400 500; font-style: italic; font-display: swap }
+:root {
+  --paper: #031335;
+  --ink: #fff0d7;
+  --gold: #ffda91;
+  --ease: cubic-bezier(.22,.78,.25,1);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font-family: Cormorant, Georgia, serif;
+  font-weight: 500;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+body, h1, h2, h3, p, fieldset { margin: 0 }
+[hidden] { display: none !important }
+button, input, select, textarea { font: inherit; color: inherit }
+button, fieldset { padding: 0; background: none; border: 0 }
+button, select, label:has(input[type=radio]), .choices label { cursor: pointer }
+a { color: inherit; text-decoration: none }
+:focus-visible, .choices input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 4px }
+img, video { display: block; user-select: none; -webkit-user-drag: none }
+.locked, html.js:has(.film:not(.free)) { overflow: hidden }
+html.lenis, html.lenis body { height: auto }
+html.lenis.lenis-smooth { scroll-behavior: auto }
+main { width: 100%; margin: auto; overflow: clip }
+section { position: relative }
+.label, #details, #open span, #skip, .demo, .credit {
+  font: 500 3cqw/1.5 Jost, sans-serif; letter-spacing: .17em; text-transform: uppercase;
+}
+h2, h3, .name, #signature { font: 400 12cqw/1.24 Vibes, cursive; color: var(--gold); padding-top: .12em }
+h2, h3 { text-wrap: balance }
+
+/* A centred 9:16 film, following the phone crop of the housewarming page. */
+.film { height: 100svh; overflow: hidden; container-type: inline-size }
+.stage {
+  position: absolute; width: max(100vw,56.25svh); aspect-ratio: 9/16;
+  left: 50%; top: 50%; translate: -50% -50%; container-type: inline-size;
+}
+@media (min-aspect-ratio: 5/8) {
+  .stage { width: 56.25svh }
+}
+@media (min-aspect-ratio: 3/4) {
+  body { background: #04112e; isolation: isolate }
+  body:has(.ready)::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: url(media/scroll.webp) right top / auto 100% no-repeat,
+                url(media/scroll.webp) left top / auto 100% no-repeat;
+    opacity: .68; mask-image: linear-gradient(to right,black,transparent 26% 74%,black);
+  }
+}
+.stage > img, video, #open { position: absolute; inset: 0; width: 100%; height: 100% }
+.stage > img, video { object-fit: cover }
+.js .stage { opacity: 0; visibility: hidden; transition: opacity .45s ease }
+.js .ready .stage { opacity: 1; visibility: visible }
+video, #last, .rolling #first, .fallback #first, .fallback video { opacity: 0 }
+.rolling:not(.fallback) video, .fallback #last { opacity: 1 }
+#open { display: none }
+.js .ready:not(.playing):not(.free) #open { display: block }
+#open i {
+  position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
+  width: var(--ring); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #fff6d5;
+  box-shadow: 0 0 16px #ffd899, inset 0 0 12px #ffe4a9;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe { 50% { transform: scale(1.06); opacity: .45 } }
+#open span, #skip, #details {
+  position: absolute; background: #061632ee; border: 1px solid #b98754; border-radius: 100px;
+  padding: 1.8cqw 4.5cqw; white-space: nowrap;
+}
+#open span { left: 50%; top: 90%; translate: -50% -50% }
+#open:focus-visible i { outline: 3px solid white; outline-offset: 4px }
+#skip { right: 16px; top: max(16px, env(safe-area-inset-top)); font-size: 12px; padding: 9px 16px }
+#details {
+  display: none; left: 50%; bottom: max(12px,env(safe-area-inset-bottom)); translate: -50% 0;
+  padding: 6px 16px; font-size: 11px;
+}
+#details::after { content: ""; display: block; width: 6px; height: 6px; margin: 0 auto 3px; transform: rotate(45deg); border: solid; border-width: 0 1px 1px 0 }
+.open #details { display: block; opacity: 1; transition: opacity .3s }
+.open.away #details { opacity: 0; pointer-events: none }
+#words { position: absolute; left: 15%; right: 15%; top: var(--text-y); translate: 0 -50% }
+/* Artwork at 1080 × 1920 has an open sky between y=285 and y=840. */
+#names { display: grid; justify-items: center; margin: 1.5cqw 0 2cqw; font-weight: 500 }
+#names span { display: block; font: 400 13.2cqw/.99 Vibes, cursive; padding: .11em .22em 0; white-space: nowrap; color: var(--gold) }
+#names .amp { font: 500 6.6cqw/.95 Cormorant, serif; color: #ffc77d; padding: 0 }
+.when { font-size: 4.6cqw; font-weight: 600; letter-spacing: .04em }
+#words > p, #names span, .reveal { opacity: 0; transform: translateY(12px) }
+.written #words > p, .written #names span, .reveal.seen {
+  opacity: 1; transform: none; transition: opacity 1s var(--ease), transform 1.1s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+#names span:nth-child(1) { --delay: .16s }
+#names span:nth-child(2) { --delay: .32s }
+#names span:nth-child(3) { --delay: .48s }
+#words .when { --delay: .68s }
+
+/* One sheet of embossed paper stays underneath every scene, including the spaces
+   between them. Its height cancels out of the normal flow. */
+.js .film:not(.ready) ~ #pages { display: none }
+#pages { container-type: inline-size; width: min(100%,max(500px,56.25svh)); margin: auto; background: var(--paper); isolation: isolate }
+.stationery {
+  position: sticky; top: 0; height: 100lvh; margin-bottom: -100lvh;
+  z-index: -1; overflow: hidden; pointer-events: none;
+}
+#parchment { width: 100%; height: auto; min-height: 100%; object-fit: cover }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lite) #parchment { will-change: transform }
+}
+#pages section { font-size: 4.85cqw; line-height: 1.32; text-wrap: pretty }
+.art { width: 100%; height: auto; pointer-events: none }
+#details { z-index: 1 }
+/* Only the full-screen opening meets the paper at a straight edge. */
+.film.open::after, .film.scrolled::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 7svh; pointer-events: none;
+  background: linear-gradient(transparent, var(--paper));
+}
+#parchment { mask-image: linear-gradient(transparent, black 6%) }
+.arch { padding: 0 12cqw 5cqw; overflow-wrap: anywhere }
+.lotus { width: 47cqw; height: auto; margin: 0 auto -4cqw; mask-image: radial-gradient(ellipse 63% 48%, black 65%, transparent 100%) }
+.arch-text h2 { margin: 2cqw auto }
+#guest { color: var(--gold); margin-bottom: 3cqw; font-weight: 600 }
+.blessing, .place, .note, .ceremony .line, #celebrations header p { font-style: italic }
+#families { margin-top: 5cqw }
+.name { font-size: 10cqw }
+.parents { font-weight: 600; font-size: 5.3cqw }
+.place { font-size: 4.6cqw }
+.join { display: flex; justify-content: center; align-items: center; gap: 3cqw; margin: 3cqw auto; font: italic 500 5cqw Cormorant; color: var(--gold) }
+.join::before, .join::after { content: ""; width: 10cqw; border-top: 1px solid #bd9452 }
+
+/* The moon's centre is just left of the artwork's centre, above the palace. */
+#date { padding: 12cqw 0 11cqw }
+#date h2 { font-size: 10.8cqw; margin: 0 8cqw 2cqw }
+.date-moon { position: relative; width: 84cqw; margin: auto }
+.date-moon::before {
+  content: ""; position: absolute; width: 68%; aspect-ratio: 1; left: 15%; top: 10%;
+  border-radius: 50%; background: #ffedc8;
+}
+.date-moon .art { position: relative }
+.moon-words { position: absolute; width: 62%; left: 49%; top: 43%; translate: -50% -50%; color: #102347 }
+#weekday { display: flex; align-items: center; justify-content: center; gap: 2.6cqw; color: #813c2b; letter-spacing: .21em }
+#weekday::before, #weekday::after { content: ""; width: 6cqw; border-top: 1px solid #bd9452 }
+#date-line { font-size: 6cqw; font-weight: 600; font-variant-numeric: lining-nums; text-wrap: balance; overflow-wrap: anywhere }
+.moon-day { display: block; font-size: 19cqw; font-weight: 500; line-height: 1; margin: .5cqw 0 1.6cqw }
+
+#celebrations header { padding: 4cqw 7cqw 8cqw }
+#ceremonies { position: relative; padding: 1.5cqw 0 }
+.ceremony {
+  position: relative; isolation: isolate; margin-inline: auto; width: 80%;
+  padding: 2cqw 6cqw 7cqw; color: #43241e;
+  background: linear-gradient(130deg,#f3d3a1,#fff7e3 46%,#f9e4bf);
+  border-radius: 40cqw 40cqw 2cqw 2cqw; border: 1px solid #ffdf99;
+  outline: 1px solid #c69849; outline-offset: 1cqw;
+  overflow-wrap: anywhere; text-wrap: balance;
+}
+.ceremony + .ceremony { margin-top: 15cqw }
+.ceremony + .ceremony::before {
+  content: ""; position: absolute; left: 50%; top: calc(-17.5cqw - 1px); translate: -50% 0;
+  width: 10cqw; height: 20cqw; background: url(media/lotus-link.webp) center / contain no-repeat;
+  z-index: 1; pointer-events: none;
+}
+.painting {
+  width: 76cqw; margin: 0 calc(50% - 38cqw); aspect-ratio: 1; overflow: hidden;
+  border-radius: 50% / 50% 50% 12% 12%; border: 1px solid #bb8d4c;
+}
+.painting .art { height: 100%; object-fit: cover }
+.ceremony h3 { color: #882f35; font-size: 11.3cqw; line-height: 1.12; padding: .35em 0 .08em }
+.ceremony .line { font-size: max(16px,4.8cqw); line-height: 1.25; margin: 1cqw auto 0 }
+.ceremony time { display: block; font-size: 5.25cqw; font-weight: 600; font-variant-numeric: lining-nums }
+.ceremony time::before {
+  content: ""; display: block; width: 32cqw; height: 1px; margin: 3cqw auto;
+  background: linear-gradient(90deg,transparent,#a87539,transparent);
+}
+.ceremony .label { display: block; color: #783b29; font-size: max(12px,3.1cqw); letter-spacing: .22em; margin-bottom: 1cqw }
+.ceremony .room { color: #782f31; font-size: 5cqw; font-weight: 600; margin-top: 1cqw }
+#album { padding: 12cqw 0 0 }
+#photos {
+  /* Leave room for the gold outline, without exposing part of another print. */
+  display: flex; gap: 6cqw; width: 82cqw; margin-inline: auto; padding: 5cqw 3cqw; overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+/* The portraits are close-ups. Keep the crown shallow to clear their heads. */
+#photos img { flex: none; width: 76cqw; aspect-ratio: 4/5; object-fit: cover; border-radius: 50% / 12% 12% 10% 10%; scroll-snap-align: center; outline: 1px solid #b38346; outline-offset: 5px }
+.browse { display: flex; gap: 3cqw; justify-content: center; align-items: center; font: 400 3.5cqw Jost; letter-spacing: .12em }
+.browse button { width: 46px; height: 46px; font: 500 36px/1 Cormorant; color: var(--gold) }
+button:disabled { opacity: .36; cursor: default }
+#venue .reveal { padding: 0 10cqw 4cqw; position: relative }
+#location:not([hidden]) + .reveal { margin-top: -11cqw }
+#venue h2 { margin: 2cqw auto 0 }
+.note { margin: 2cqw auto 4cqw; max-width: 65cqw }
+.action {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
+  padding: 2.5cqw 6cqw; background: var(--gold); border-radius: 50px;
+  color: #061735; font: 500 3.35cqw Jost, sans-serif; letter-spacing: .09em; text-transform: uppercase;
+}
+.action:hover, .action:focus-visible { background: #ffefbf }
+#rsvp { z-index: 1; padding: 10cqw 10cqw 9cqw; min-height: 155cqw; display: flex; flex-direction: column; justify-content: center }
+#reply-title { font-size: 10.7cqw; margin: 2cqw 0 5cqw }
+form, .demo, #copy, #status { font: 400 max(14px,3.9cqw)/1.4 Jost, sans-serif }
+form { display: grid; gap: 4cqw }
+.field { text-align: left }
+input, textarea, select { border: 1px solid #ba9368; border-radius: 7px; background: #0a1e42; font-size: max(16px,4cqw); padding: 2cqw; min-height: 42px }
+.field input, textarea { display: block; width: 100%; margin-top: 1cqw }
+textarea { resize: vertical }
+.choices { min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2cqw }
+.choices legend { padding-bottom: 2cqw }
+.choices label { position: relative }
+.choices input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; min-height: 0; cursor: pointer }
+.choices span { display: block; padding: 2.4cqw 3cqw; border: 1px solid #ab8254; border-radius: 100px; font-size: 3.6cqw }
+.choices input:checked + span { background: #ffda91; border-color: #ffda91; color: #071636 }
+#picks input:checked + span::before { content: "✓ "; font-family: system-ui }
+.party { display: flex; align-items: center; justify-content: space-between; margin: 0 auto 4cqw }
+select { min-width: 17cqw }
+#send { justify-self: center }
+#check:empty, #error:empty { display: none }
+#error { color: #ffb6ae }
+#answered h3 { font-size: 9cqw; overflow-wrap: anywhere }
+#edit, #copy, .demo { margin: 4cqw auto 0 }
+#copy { display: block; text-decoration: underline }
+#status { overflow-wrap: anywhere }
+.demo { font-size: max(12px,3.1cqw); letter-spacing: .02em; text-transform: none; color: #f3d5ab }
+#thank-you { overflow: clip }
+#thank-you .art { width: 105%; margin: 0 -2.5% -1.5cqw }
+.farewell { padding: 4cqw 13cqw 6cqw }
+.farewell h2 { margin-bottom: 2cqw }
+.farewell .label { margin-top: 5cqw }
+#signature { font-size: 8.5cqw }
+.credit { position: absolute; bottom: 2%; left: 50%; translate: -50% 0; color: #4c2d20; padding: 1cqw 3cqw; background: #ffefd5c9; border-radius: 30px; text-transform: lowercase; letter-spacing: .075em; font-size: 3.4cqw }
+#music { position: fixed; bottom: 16px; right: 16px; border-radius: 50%; width: 44px; height: 44px; background: #fff1da; color: #061735; border: 1px solid #d9ae70; font-size: 20px; z-index: 2 }
+#music[aria-pressed=true] { background: #051634; color: var(--gold) }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { transition: none !important; animation: none !important }
+}
+

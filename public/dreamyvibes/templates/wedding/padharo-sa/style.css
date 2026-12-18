@@ -1,0 +1,2146 @@
+/* Traditional Rajasthan – palace door opens onto the invitation */
+
+:root {
+  --maroon: #7b1626;
+  --maroon-deep: #5a0f1b;
+  --gold: #b5843f;
+  --gold-light: #e2bb6c;
+  --ivory: #fbf0d9;
+  --night: #241009;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --caps: 'Cinzel', 'Times New Roman', serif;
+  --display: 'Playfair Display', 'Times New Roman', serif;
+  --sans: 'Jost', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The page can't scroll until the doors have opened (script.js adds .is-scroll). */
+html:not(.is-scroll), html:not(.is-scroll) body { height: 100%; overflow: hidden; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #4a1a12 0%, transparent 70%),
+    radial-gradient(90% 70% at 50% 100%, #3a120d 0%, transparent 70%),
+    var(--night);
+  color: var(--maroon);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p, h1 { margin: 0; }
+[hidden] { display: none !important; }
+
+/* The stage fills the whole screen; the video and the final picture cover all of it.
+   --u is 1% of a 9:16 portrait box that fits the screen: things sized with it stay in
+   proportion on phones, tablets and desktops alike. */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;          /* stays put when a phone's address bar slides away on scroll */
+  overflow: hidden;
+  container-type: size;
+  background: var(--night);
+  isolation: isolate;
+  --u: min(1cqw, .5625cqh);
+}
+
+/* centred 9:16 frame for the arch, bells and words (on a phone it is the whole screen).
+   Inside a frame, cqw / cqh are measured from the frame. */
+.frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100cqw, 56.25cqh);
+  translate: -50% 0;
+  container-type: size;
+  pointer-events: none;
+}
+.frame--back  { z-index: 2; }
+.frame--front { z-index: 4; }
+
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* =========================================================
+   1. First view – the closed door
+   ========================================================= */
+.door {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 1.3s ease, visibility 0s linear 1.3s;
+}
+
+/* the video: bottom layer, on screen from the first view to the end (paused at 0:08) */
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #3b200f url("media/door-poster.webp") center / cover no-repeat;
+}
+
+/* soft dark band so the hint reads on the carved wood */
+.door::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26cqh;
+  background: linear-gradient(to top, rgba(20, 8, 4, .78), rgba(20, 8, 4, 0));
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+
+/* warm glow pulsing over the door handles (exactly half-way down the video, which
+   stays centred however the screen crops it; sized from the video's displayed width) */
+.door__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(.3 * max(100cqw, 56.25cqh));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+/* the pulse lives on ::before, so the glow itself can fade out when the film starts */
+.door__glow::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 140, .55) 0%, rgba(255, 190, 100, .18) 38%, rgba(255, 190, 100, 0) 68%); animation: glow 2.6s ease-in-out infinite; }
+
+.door__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(7cqh, env(safe-area-inset-bottom));
+  z-index: 1;
+  display: grid;
+  gap: calc(1.6 * var(--u));
+  justify-items: center;
+  text-align: center;
+  color: var(--ivory);
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 0 18px rgba(0, 0, 0, .5);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.door__hint-small {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: calc(6.4 * var(--u));
+  letter-spacing: .04em;
+  line-height: 1.1;
+  color: #f6d999;
+}
+
+.door__hint-main {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: calc(3.4 * var(--u));
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  padding: calc(2.2 * var(--u)) calc(5 * var(--u));
+  border-top: 1px solid rgba(246, 217, 153, .55);
+  border-bottom: 1px solid rgba(246, 217, 153, .55);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.door:focus-visible .door__hint-main { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+
+.door__spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  margin: calc(-4.5 * var(--u)) 0 0 calc(-4.5 * var(--u));
+  border-radius: 50%;
+  border: 2px solid rgba(246, 217, 153, .25);
+  border-top-color: #f6d999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.door.is-playing { cursor: default; pointer-events: none; }
+.door.is-playing .door__glow::before, .door.is-playing .door__hint-main { animation-play-state: paused; }   /* gone with the doors */
+.door.is-playing .door__glow,
+.door.is-playing::after { opacity: 0; }
+.door.is-playing .door__hint { opacity: 0; transform: translateY(calc(3 * var(--u))); }
+.door.is-waiting .door__spinner { opacity: 1; animation: spin .9s linear infinite; }
+
+.skip {
+  position: absolute;
+  z-index: 6;
+  top: max(calc(4 * var(--u)), env(safe-area-inset-top));
+  right: calc(4 * var(--u));
+  padding: calc(1.6 * var(--u)) calc(4 * var(--u));
+  font: 600 calc(2.8 * var(--u))/1 var(--caps);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: rgba(20, 8, 4, .35);
+  border: 1px solid rgba(246, 217, 153, .45);
+  border-radius: 99px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: fadeIn .6s ease 1.5s both;
+}
+
+/* doors open → reveal the card. When the video played to its end, the card's background
+   is that same last frame, so the switch is instant and invisible (no fade). */
+.is-open .door { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* =========================================================
+   2. The invitation card
+   ========================================================= */
+/* see-through layer over the video: its details appear while the video still plays */
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* backup picture of the 0:08 frame, only shown if the video couldn't play (or on Skip) */
+.card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* framed exactly like the video */
+  object-position: 50% 50%;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .9s ease, visibility 0s;
+}
+.is-fallback .card__bg { visibility: visible; opacity: 1; }
+
+/* ---- arch ---- */
+.arch {
+  position: absolute;
+  left: 6cqw;
+  top: 5.5cqh;
+  width: 88cqw;
+  height: auto;
+  aspect-ratio: 360 / 1000;
+  overflow: visible;
+  pointer-events: none;
+}
+.arch__line { stroke: var(--gold); stroke-width: 2.7; }
+.arch__ticks { stroke: var(--gold); stroke-width: 1.8; }
+/* on wide screens the chhatri is far off to the side, so draw the whole right leg */
+@media (min-aspect-ratio: 4/5) { .arch__line { mask: none; } }
+
+/* ---- bells ---- */
+.bell {
+  position: absolute;
+  z-index: 3;
+  width: 9.5cqw;
+  aspect-ratio: 40 / 200;
+  transform-origin: 50% 0;
+  pointer-events: none;
+  filter: drop-shadow(0 .6cqw .5cqw rgba(70, 40, 10, .3));
+}
+.bell--long  { left: 2.5cqw; top: -4cqw; }
+.bell--short { left: 12cqw;  top: -19cqw; width: 8cqw; }
+
+/* ---- flowers ---- */
+.flowers {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  pointer-events: none;
+}
+.flowers--top    { right: 0; top: 0; width: calc(46 * var(--u)); transform-origin: 100% 0; }
+.flowers--bottom { left: 0; bottom: 0; width: calc(35 * var(--u)); transform-origin: 0 100%; }
+
+/* ---- falling petals ---- */
+.petals { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.petal {
+  position: absolute;
+  top: -4cqh;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * .72);
+  border-radius: 70% 0 70% 0 / 70% 0 70% 0;
+  background: radial-gradient(ellipse at 30% 30%, #e0475d 0%, #a3142b 60%, #7b0d1f 100%);
+  opacity: 0;
+}
+
+/* ---- words ---- */
+.words {
+  position: absolute;
+  z-index: 4;
+  left: 11cqw;
+  right: 11cqw;
+  /* Ganesh ji, the invocation and the names sit together up in the arch, in the plain sky
+     above the palace */
+  top: calc(5.5cqh + 22cqw);
+  bottom: 17cqh;           /* leaves room for the scroll cue */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5cqh;
+  text-align: center;
+  color: var(--maroon);
+  text-shadow: 0 0 .5em rgba(248, 238, 218, .95), 0 0 1.2em rgba(248, 238, 218, .7);
+}
+
+.group { display: flex; flex-direction: column; align-items: center; }
+.group--top { gap: 1.8cqw; }
+
+.ganesha { width: 11cqw; height: auto; color: var(--gold); }
+.ganesha g { stroke: currentColor; stroke-width: 2; }
+.ganesha circle { fill: currentColor; }
+.ganesha g circle { stroke: none; }
+
+.invocation {
+  font-family: 'Tiro Devanagari Hindi', var(--serif);
+  font-size: 4.3cqw;
+  line-height: 1.2;
+  color: var(--maroon-deep);
+}
+
+.guest {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 5.2cqw;
+  line-height: 1.1;
+  color: var(--maroon-deep);
+}
+
+.intro {
+  max-width: 58cqw;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 2.75cqw;
+  line-height: 1.6;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: normal;
+}
+
+.name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15.5cqw;
+  line-height: .95;
+  letter-spacing: .07em;
+  padding-left: .07em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+/* "S/O Shri … & Smt. …" under each name */
+.parents {
+  max-width: 76cqw;
+  margin-top: 1.6cqw;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 3.6cqw;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  color: var(--maroon-deep);
+  text-wrap: balance;
+  /* a stronger ivory halo than the big words: these thin lines can reach the palace behind */
+  text-shadow: 0 0 .3em rgba(248, 238, 218, 1), 0 0 .8em rgba(248, 238, 218, .95), 0 0 1.6em rgba(248, 238, 218, .8);
+}
+.parents[hidden] { display: none; }
+/* short phones (e.g. 360 × 640, iPhone SE): pull the names closer together so the parents'
+   lines stay up in the plain sky above the palace */
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 4/5) {
+  .words { gap: 2.5cqh; }
+  .name { font-size: 13cqw; }
+  .parents { max-width: 44cqw; margin-top: .8cqw; font-size: 3.4cqw; line-height: 1.25; }
+}
+
+.and {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 4.4cqw;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  line-height: 2;
+  color: var(--gold);
+  text-shadow: none;
+}
+.and i, .heart i {
+  display: block;
+  width: 13cqw;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(181, 132, 63, 0), var(--gold));
+}
+.and i:last-child, .heart i:last-child { transform: scaleX(-1); }
+
+.tagline {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 3.3cqw;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.tagline-script {
+  margin-top: .3em;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 5cqw;
+  line-height: 1.25;
+}
+
+.heart { display: flex; align-items: center; gap: 2cqw; margin-top: 1.4cqw; }
+.heart svg { width: 3.6cqw; height: auto; fill: var(--gold); }
+
+.date { gap: 1.2cqw; }
+.date__label {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 3.6cqw;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.date__row { display: flex; align-items: center; justify-content: center; gap: 4cqw; }
+.date__side {
+  min-width: 17cqw;
+  padding: 1.3cqw .6cqw;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 2.6cqw;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+.date__day {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 12cqw;
+  line-height: 1;
+}
+.date__year {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 3.6cqw;
+  letter-spacing: .22em;
+}
+
+.venue {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 3.6cqw;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.venue-note {
+  margin-top: 1cqw;
+  font-family: var(--caps);
+  font-weight: 500;
+  font-size: 2.8cqw;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* ---- "Scroll" cue ---- */
+.scroll-cue {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(3.5cqh, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 1.6cqw;
+  padding: 2cqw 6cqw;
+  font: 600 2.6cqw/1 var(--caps);
+  letter-spacing: .3em;
+  padding-left: calc(6cqw + .3em);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--maroon);
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 7cqw;
+  background: linear-gradient(var(--gold), rgba(181, 132, 63, 0));
+  transform-origin: top;
+  animation: drip 2.2s ease-in-out infinite;
+}
+.is-open .scroll-cue { animation: fadeIn 1s ease 3.4s forwards; }
+.is-scrolled .scroll-cue { animation: none; opacity: 0; pointer-events: none; }
+@keyframes drip { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* =========================================================
+   3. Scroll down – the lake and the wedding date
+   ========================================================= */
+.lake {
+  /* This view is one screen tall: the gold frame, with the bronze gateway across its base.
+     The page ends at the gateway's base, so the lake picture stops there too.
+     The lake picture is --aw wide and anchored to the bottom (its diyas and flowers sit
+     beside the gateway); the view starts on open water, below the misty far shore. */
+  --hs: 100svh;
+  --start: .15;
+  --aw: max(100vw, 66svh, calc(var(--hs) / ((1 - var(--start)) * 1.7917)));
+  --ah: calc(var(--aw) * 1.7917);  /* the picture's shape: 2752 / 1536 */
+  --u: min(1vw, .5625svh);         /* same unit as the first view */
+  /* the couple's chhatri (--cw wide, 840 × 1232) stands on the water above the gold frame,
+     its dome starting right where the first view ends (1.5% of a screen down); the page is
+     taller by --cx to hold it */
+  --cw: calc(var(--gs) * .82);
+  --ch: calc(var(--cw) * 1232 / 840);
+  --cx: calc(var(--ch) - var(--hs) * .1);
+  position: relative;
+  display: none;                   /* added to the page when the doors open */
+  height: calc(var(--hs) + var(--cx));
+  overflow: hidden;
+  container-type: size;
+  background: rgb(222, 196, 158);  /* lake water, for the sides on wide screens */
+  isolation: isolate;
+}
+.is-scroll .lake { display: block; }
+
+/* the palace wall page below shares the lake's sizes, so the arch across the join lines up */
+.hall {
+  --hs: 100svh;
+  --start: .15;
+  --aw: max(100vw, 66svh, calc(var(--hs) / ((1 - var(--start)) * 1.7917)));
+}
+
+/* ---- the golden palace arch across the join of the two pages ----
+   A 1658 × 932 picture with real transparency (the open arch and the chhatri windows show
+   what is behind), cut into five pieces at x = 350, 700, 960 and 1310:
+     pillar-l 350 · beam-l 350 · crown 260 · beam-r 350 · pillar-r 348   (all 932 tall)
+   Every piece has a fixed width from the height; the beams are drawn at 85% of their width
+   (297.5 px), a squeeze nobody notices, so the whole arch is 1553 px wide. It is centred, and
+   at its size (--gh) that is a little wider than its span: the flowering vines and a sliver
+   of each chhatri's outer stone run off the screen's sides.
+   It belongs to the palace wall page: the frame above sits on its beam, and its pillars
+   hang down onto this page, tapering to points. The wrapper is exactly the arch's height
+   and clips only what runs past the screen's sides. */
+.gate-wrap {
+  position: absolute;
+  z-index: 3;                      /* over the wall, and over the frame's base above */
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--gt));
+  height: var(--gh);
+  overflow: hidden;
+  pointer-events: none;
+}
+.gate {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  translate: -50% 0;
+  height: var(--gh);
+  filter: drop-shadow(0 .6svh 1svh rgba(60, 35, 5, .35));
+  pointer-events: none;
+}
+/* The date frame stands on the arch: its ivory carries on down from the frame's base (this
+   page's top) to the carving's top edge (.gate--fill: the same five-piece layout as the
+   arch, with ivory only where the beam pieces need it – x = 402 to 1258 of the arch
+   picture, inside the rails – and no drop shadow), and its two gold rails carry on down
+   behind the arch (drawn from the frame picture's own side rails, at the frame's width
+   and scale), so no gap shows above the beam. */
+.gate--fill { filter: none; }
+.gate--fill .gate__p { background-image: none; }
+.gate--fill .gate__beam-l { background-image: url("media/garch-fill-l.webp"); }
+.gate--fill .gate__beam-r { background-image: url("media/garch-fill-r.webp"); }
+.gate__rails {
+  position: absolute;
+  left: 50%;
+  top: var(--gt);
+  width: var(--pw);
+  height: calc(var(--gh) * 80 / 932);
+  translate: -50% 0;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 calc(90 * var(--s));
+  border-image: url("media/frame.webp") 640 90 136 / 0 calc(90 * var(--s)) / 0 repeat;
+}
+.gate__p {
+  flex: none;
+  height: 100%;
+  margin-right: -1px;              /* overlap a hair so no seam shows between pieces */
+  background: no-repeat 0 0 / 100% 100%;
+}
+.gate__pillar-l { width: calc(var(--gh) * 350 / 932); background-image: url("media/garch-l.webp"); }
+.gate__crown    { width: calc(var(--gh) * 260 / 932); background-image: url("media/garch-crown.webp"); }
+.gate__pillar-r { width: calc(var(--gh) * 348 / 932); background-image: url("media/garch-r.webp"); margin-right: 0; }
+.gate__beam     { width: calc(var(--gh) * 297.5 / 932); }
+.gate__beam-l   { background-image: url("media/garch-beam-l.webp"); }
+.gate__beam-r   { background-image: url("media/garch-beam-r.webp"); }
+@media (min-aspect-ratio: 4/5) {   /* wide screens: a tall column */
+  .lake, .hall { --aw: max(66svh, calc(var(--hs) / ((1 - var(--start)) * 1.7917))); }
+}
+
+.lake__art {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: calc(var(--hs) + var(--cx) - var(--ah));  /* bottom-anchored: the picture's ending is this view's ending */
+  width: var(--aw);
+  height: var(--ah);
+  translate: -50% 0;
+}
+.lake__art img { display: block; width: 100%; height: 100%; }
+/* the water above the picture: rows 14%–70% of the picture, mirrored, standing on row 14%
+   (just below the misty far shore), so the join is the same row on both sides. It covers
+   the far shore and runs up past the top of the page. */
+.lake__up {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: calc(var(--hs) + var(--cx) - var(--ah) + var(--ah) * .14 - var(--ah) * .56);
+  width: var(--aw);
+  height: calc(var(--ah) * .56);
+  translate: -50% 0;
+}
+.lake__up img { display: block; width: 100%; height: 100%; }
+@media (min-aspect-ratio: 4/5) {
+  .lake__art, .lake__up {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  }
+}
+
+/* ---- the water's reflection of the view above ----
+   The 0:08 frame is laid out exactly like the video (same box, same crop), then mirrored,
+   so the first row here is the very row the view above ends on: the water simply continues.
+   The chhatri and the roses reflect below the waterline, with gentle ripples, and the
+   reflection fades into the open lake. */
+.reflect {
+  position: absolute;
+  z-index: 1;
+  left: 0; right: 0; top: 0;
+  height: 48vh;
+  height: 48svh;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 24%, rgba(0, 0, 0, .5) 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 24%, rgba(0, 0, 0, .5) 58%, transparent 100%);
+}
+.reflect__scene {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  object-fit: cover;               /* identical to the video's framing */
+  object-position: 50% 50%;
+  /* media/reflect-scene.webp is the 0:08 frame already mirrored and gently rippled (rows
+     shifted sideways, easing in from none at the join), so no live filter has to run */
+}
+/* reflections are a touch deeper in tone – but only gradually, so the join has no step */
+.reflect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(70, 45, 15, 0) 0%, rgba(70, 45, 15, .12) 40%, rgba(70, 45, 15, .08) 100%);
+}
+.reflect__roses {
+  position: absolute;
+  left: 0; top: 0;
+  width: calc(35 * var(--u));      /* same size and corner as the roses above */
+  opacity: .92;
+}
+/* media/reflect-roses.webp is already mirrored and rippled; it sways with the roses above,
+   mirrored: about its top-left corner, the other way round */
+.reflect__roses img { display: block; width: 100%; height: auto; transform-origin: 0 0; }
+.is-scroll .reflect__roses img { animation: swayReflect 8s ease-in-out 2.1s infinite; }
+@keyframes swayReflect { 0%, 100% { transform: none; } 50% { transform: rotate(-1deg); } }
+
+/* flickering diya flames */
+.diya {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 10%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  /* a plain soft glow: a blend mode here made the phone redraw the water under it every frame */
+  background: radial-gradient(circle, rgba(255, 236, 190, .55) 0%, rgba(255, 190, 110, .22) 32%, rgba(255, 180, 90, 0) 68%);
+  animation: flicker var(--d) ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0%   { opacity: .55; transform: scale(.88); }
+  35%  { opacity: .95; transform: scale(1.04); }
+  60%  { opacity: .7;  transform: scale(.94); }
+  100% { opacity: 1;   transform: scale(1.08); }
+}
+
+/* ---- the gold frame standing in the middle of the river ----
+   --pw  width: about three quarters of the visible picture, river showing on both sides
+   --pt  where it starts: 14% down; it runs to the bottom edge, behind the gateway
+   --s   scale of the frame picture (927 × 1536) at that width
+   --gs  the palace arch's span: its two pillars stand on the screen's sides (on wide screens,
+         on the sides of the lake picture's column)
+   --gh  its height: 70% of its span (the arch is then about 1.17 × the span wide)
+   --gb  the width the arch's height is worked out from
+   Frame and arch both stand on this view's bottom edge, where the page and the lake end. */
+.lake, .hall {
+  --gs: min(100vw, var(--aw));
+  --gb: calc(min(100vw, var(--aw), calc(26svh * 1.994)) * 1.06);
+  --gh: calc(var(--gs) * .70);
+  /* always 70% of the arch's span, so the ivory painted in above the arch's beam (from x = 402
+     to 1258 of the arch picture) always lies just inside the frame's rails */
+  --pw: calc(var(--gs) * .70);
+  --s: calc(var(--pw) / 927);
+  --pt: 14cqh;                     /* the lake page sets its own, below the couple */
+  /* The gold frame runs its full height to this view's bottom edge, and the palace arch
+     starts there, so the frame sits on the arch like a stand. The beam's underside is
+     highest (157 px of 932 down) in the notch under the lotus crown and lower everywhere
+     else between the frame's rails; the frame's base lies at 150 px, just above it, so none
+     of the frame's ivory shows below the beam – only the wall. The arch's top is --gt above
+     the wall page's top. */
+  --gt: calc(var(--gh) * 150 / 932);
+}
+/* on the lake page the gold frame starts below the couple's chhatri: 14% of a screen under
+   the extra stretch of water that holds it */
+.lake { --pt: calc(var(--cx) + var(--hs) * .14); }
+
+/* ---- the couple in their chhatri, standing on the water ----
+   Centred, --cw wide; its plinth sits on the water just above the gold frame's crown, and
+   its reflection (media/couple-reflect.webp: mirrored, rippled and fading, baked into the
+   picture) hangs below the waterline, behind the frame. */
+.couple {
+  position: absolute;
+  z-index: 1;                      /* over the water and its reflection of the first view */
+  left: 50%;
+  top: calc(var(--cx) + var(--hs) * .115 - var(--ch));
+  width: var(--cw);
+  margin: 0;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.couple__art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 .4svh .8svh rgba(80, 45, 10, .25));
+}
+.couple__reflect {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 2px);           /* tucked a hair under the plinth: no gap at the waterline */
+  width: 100%;
+  height: auto;
+  opacity: .95;
+}
+/* a soft glimmer of light on the water along the plinth's foot */
+.couple::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: calc(100% - 1.2%);
+  height: 3%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 238, 200, .55), rgba(255, 238, 200, 0));
+  animation: glimmer 4.5s ease-in-out infinite alternate;
+}
+@keyframes glimmer { from { opacity: .45; transform: scaleX(.92); } to { opacity: 1; transform: none; } }
+.panel {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: var(--pt);
+  bottom: 0;                       /* full height: its base sits on the palace arch's beam */
+  width: var(--pw);
+  translate: -50% 0;
+}
+/* The frame picture as a 9-slice: the top 640 px (arch and shoulder ornaments) keep their
+   exact shape; only the plain beaded side rails below repeat to the height needed. Edge
+   widths are the slice sizes × --s, so nothing is squeezed sideways. The bottom 136 px
+   (gold corner curls) are left out – drawn 0 tall – so the rails and the ivory simply run
+   down to the palace arch's beam, which the frame sits on. */
+.panel__frame {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;     /* text inside is sized from the frame */
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(640 * var(--s)) calc(90 * var(--s)) 0;
+  border-image: url("media/frame.webp") 640 90 136 fill / calc(640 * var(--s)) calc(90 * var(--s)) 0 / 0 stretch round;
+}
+
+/* the ivory area for the words, measured in frame-picture pixels (× --s) from the frame's
+   outer edge: just inside the rails (ivory starts 83 px in), from below the arch's crown
+   down to just above the bottom ornaments. Offsets are from the inside of the border. */
+.panel__words {
+  position: absolute;
+  left: calc(5 * var(--s));
+  right: calc(5 * var(--s));
+  /* starts up inside the frame's arch (its crown's ivory begins 138 px down; the scallops
+     narrow it above ~440 px, where only the small flame ornament sits) */
+  top: calc((215 - 640) * var(--s));
+  /* ends above the palace arch's lotus crown, which rises (150 - 2) px of 932 above the
+     frame's base, so the words are centred in the ivory that shows */
+  bottom: calc(var(--gh) * 148 / 932 + 14 * var(--s));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;   /* the details spread over the whole ivory, arch to base */
+  gap: 2.4cqw;
+  text-align: center;
+  color: var(--maroon);
+}
+/* cqw here = 1% of the width inside the rails */
+.panel__words .date__label { font-size: 5.4cqw; letter-spacing: .26em; padding-left: .26em; color: #8a5a1e; }
+/* शुभ विवाह, above the date */
+.date__title {
+  font-family: 'Tiro Devanagari Hindi', var(--serif);
+  font-size: 10.5cqw;
+  line-height: 1.15;
+  color: var(--maroon);
+}
+/* the Hindu calendar date, under the year */
+.tithi {
+  max-width: 90%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 4.9cqw;
+  line-height: 1.25;
+  color: #6e3d14;
+}
+.panel__words .date__row   { gap: 2.6cqw; margin: 2.4cqw 0; }
+.panel__words .date__side  { font-size: 4.4cqw; letter-spacing: .06em; min-width: 23cqw; padding: 2.8cqw .4cqw; }
+/* the date's number: Playfair Display, whose figures stand evenly on the line */
+/* sized so its figures stand as tall as the day and month boxes beside it, on one line */
+.panel__words .date__day   { font-family: 'Playfair Display', var(--serif); font-size: 18cqw; line-height: 1; font-variant-numeric: lining-nums; }
+.panel__words .date__year  { font-size: 7cqw; letter-spacing: .3em; padding-left: .3em; }
+.panel__words .heart       { margin: 3.4cqw 0 2.4cqw; gap: 3.2cqw; }
+.panel__words .heart i     { width: 17cqw; }
+.panel__words .heart svg   { width: 5.6cqw; }
+.panel__words .venue       { font-size: 6.4cqw; }
+.panel__words .venue-note  { font-size: 4.4cqw; margin-top: 0; }
+/* the date between traditional double gold rules, each ending in a small diamond */
+.panel__words .date__side {
+  position: relative;
+  border-top: 3px double var(--gold);
+  border-bottom: 3px double var(--gold);
+}
+.panel__words .date__side::before,
+.panel__words .date__side::after {
+  content: "";
+  position: absolute;
+  width: 1.6cqw;
+  aspect-ratio: 1;
+  background: var(--gold);
+  rotate: 45deg;
+}
+.panel__words .date__side::before { top: -1.1cqw; }
+.panel__words .date__side::after  { bottom: -1.1cqw; }
+.panel__words .date__side:first-child::before,
+.panel__words .date__side:first-child::after { left: -.8cqw; }
+.panel__words .date__side:last-child::before,
+.panel__words .date__side:last-child::after  { right: -.8cqw; }
+
+/* the muhurat */
+.muhurat {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 4cqw;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--maroon-deep);
+}
+.muhurat [data-field="time"] { font-family: var(--serif); font-size: 1.35em; letter-spacing: .04em; text-transform: none; }
+
+/* the live countdown: four small arch-topped tiles, like jharokha windows */
+.countdown { display: flex; justify-content: center; gap: 2.4cqw; }
+.countdown__tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 19cqw;
+  height: 27cqw;                   /* tall, like a jharokha window */
+  padding: 4cqw 0 2cqw;
+  border: 1px solid var(--gold);
+  border-radius: 50% 50% 1.2cqw 1.2cqw / 26% 26% 1.2cqw 1.2cqw;
+  background: linear-gradient(rgba(181, 132, 63, .1), rgba(181, 132, 63, 0) 70%);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 238, .8), inset 0 0 0 3px rgba(181, 132, 63, .35);
+}
+.countdown__tile b {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 11.5cqw;
+  line-height: 1;
+  color: var(--maroon);
+  font-variant-numeric: tabular-nums;
+}
+.countdown__tile i {
+  margin-top: 2cqw;
+  font-family: var(--caps);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 2.6cqw;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.countdown__done { font-family: var(--display); font-weight: 600; font-size: 6.4cqw; color: var(--maroon); }
+
+/* the venue */
+.venue__label {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 3.8cqw;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.panel__words .venue { line-height: 1.25; }
+.venue__map {
+  margin-top: 1cqw;
+  padding: 1.6cqw 4.4cqw;
+  font: 600 3.4cqw/1 var(--caps);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--maroon);
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  background: rgba(181, 132, 63, .08);
+}
+.venue__map:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.venue__map { display: inline-flex; align-items: center; gap: 1.4cqw; }
+.venue__map svg { width: 4cqw; height: auto; fill: var(--maroon); fill-rule: evenodd; }
+
+/* long weekday + month names (e.g. WEDNESDAY · SEPTEMBER) still fit inside the rails */
+.panel__words .date__row--long .date__side { font-size: 4cqw; letter-spacing: .03em; min-width: 0; padding: 3.4cqw .4cqw; }
+.panel__words .date__row--long .date__day  { font-size: 17cqw; }
+.panel__words .date__row--long { gap: 2cqw; }
+
+.lake__flame { display: flex; align-items: center; gap: 3.2cqw; }
+.lake__flame i { display: block; width: 18cqw; height: 1px; background: linear-gradient(90deg, rgba(181, 132, 63, 0), var(--gold)); }
+.lake__flame i:last-child { transform: scaleX(-1); }
+.lake__flame svg { width: 5.6cqw; height: auto; fill: var(--gold); }
+
+/* the date rises in, inside the frame, once the frame has arrived */
+.js .lrise { opacity: 0; }
+.lake.is-in .lrise { animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) calc(.6s + var(--i, 0) * .13s) both; }
+.lake.is-in .date__day { animation: shine 2.6s ease-in-out 1.6s 1 both; }
+.panel__words .date__day {
+  background: linear-gradient(100deg, var(--maroon) 0 42%, #d7a650 50%, var(--maroon) 58% 100%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 .1em rgba(248, 238, 218, .9));
+}
+
+/* =========================================================
+   4. Next page – inside the palace, the carved ivory wall
+   ========================================================= */
+.hall {
+  --u: min(1vw, .5625svh);         /* same unit as the views above */
+  position: relative;
+  display: none;                   /* added to the page when the doors open */
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible;               /* the palace arch rises out of this page over the one above */
+  container-type: inline-size;
+  background: #f6e3c6;             /* the wall's ivory, for the sides on wide screens */
+  isolation: isolate;
+}
+.is-scroll .hall { display: block; }
+/* The carved wall runs from the top of this page all the way down to the mandap (--wall-h,
+   set by script.js: to just past the mandap's canopy, which is transparent around its dome,
+   so the mandap stands against the wall). It is drawn at the same scale the wall picture
+   always had (--ws: one picture row, the picture covering a 130svh box), in three parts:
+   the picture's top (rows 0–1283), its carved panels (rows 787–1283, whose first and last
+   rows match) repeated – a touch stretched so a whole number fits – and the picture's own
+   lower part (rows 1283–1935), whose last 22% melts into the page's ivory (baked in).
+   On wide screens it is a centred column whose edges melt into the ivory, the same way the
+   lake picture does. */
+.hall { --ws: max(calc(100vw / 1080), calc(130svh / 1935)); }
+.hall__art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: var(--wall-h, 130svh);
+  overflow: hidden;
+}
+.hall__wall {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(1080 * var(--ws));
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+}
+.hall__wall-top, .hall__wall-foot { flex: none; display: block; width: 100%; height: auto; }
+.hall__wall-grow {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: -1px 0;                  /* overlap a hair so no seam shows */
+  background: url("media/wall-tile.webp") 0 0 / 100% calc(496 * var(--ws));
+  background-repeat: no-repeat round;
+}
+@media (min-aspect-ratio: 4/5) {
+  .hall { --ws: max(calc(66svh / 1080), calc(130svh / 1935)); }
+  .hall__art {
+    left: 50%;
+    right: auto;
+    width: 66svh;
+    translate: -50% 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  }
+}
+/* the lake's sandy water melts into the ivory wall, so the join between the pages is soft
+   (most of it is behind the golden arch on phones; on wide screens it runs past its sides) */
+.hall::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 10svh;
+  background: linear-gradient(rgb(222, 196, 158), rgba(222, 196, 158, 0));
+  pointer-events: none;
+}
+/* Under the golden arch, on the carved wall, the celebrations (.events); the sandstone
+   pavilion follows, as wide as the screen (on wide screens, as wide as the arch's span), so
+   the page grows to hold it. Below the picture its pillars curve inward and taper to points
+   (.shrine-more), ending the page. */
+.hall__content {
+  position: relative;
+  z-index: 2;                      /* over the wall, under the golden arch (z-index 3) */
+  /* starts just below the golden arch (it reaches --gh − --gt down this page) */
+  /* the first celebration starts just below the heading, up inside the golden arch's opening */
+  padding-top: calc(var(--gh) * .64);
+  overflow: hidden;                /* the pavilion's outer vines run past the screen's sides */
+}
+
+/* ---- the celebrations: one carved frame at a time, down the wall ---- */
+.events {
+  width: calc(var(--gs) * .6);    /* fits between the golden arch's hanging pillars */
+  margin: 0 auto 7svh;
+  text-align: center;
+  color: var(--maroon);
+}
+/* the heading, up inside the golden arch: below its scalloped top (26% of its height down),
+   between its two hanging pillars (62% of the span wide), clear of the cards below */
+.events__head {
+  position: absolute;
+  z-index: 4;                      /* in front of the golden arch's open middle */
+  top: calc(var(--gh) * .31);
+  left: 50%;
+  width: calc(var(--gs) * .62);
+  translate: -50% 0;
+}
+.events__intro {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: calc(var(--gs) * .03);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.events__title {
+  margin: .2em 0 0;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: calc(var(--gs) * .056);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.events__rule { display: flex; justify-content: center; align-items: center; gap: calc(var(--gs) * .03); margin: calc(var(--gs) * .02) 0 0; }
+.events__rule i { display: block; width: calc(var(--gs) * .14); height: 1px; background: linear-gradient(90deg, rgba(181, 132, 63, 0), var(--gold)); }
+.events__rule i:last-child { transform: scaleX(-1); }
+.events__rule svg { width: calc(var(--gs) * .036); fill: var(--gold); }
+.events__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--gs) * .14);
+}
+
+.event { display: flex; flex-direction: column; align-items: center; }
+/* the carved wooden frame (700 × 937); the picture fills its window – 10.5% in from each
+   side, 7.4% from the top, 7.9% from the bottom */
+.event__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 700 / 937;
+  filter: drop-shadow(0 .8svh 1svh rgba(70, 40, 10, .3));
+}
+/* the picture's window inside the frame: 10.5% in from each side, 7.4% from the top, 7.9%
+   from the bottom. It clips the picture (which drifts slowly), the parda and the glint. */
+.event__window {
+  position: absolute;
+  left: 10.5%; right: 10.5%;
+  top: 7.4%; bottom: 7.9%;
+  overflow: hidden;
+  background: #3a1a10;
+}
+.event__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 40%;
+}
+.event__border { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the velvet parda: two maroon halves with soft folds, a gold zari edge where they meet and a
+   gold fringe along the hem. They draw apart to the sides, gathering into small bunches. */
+.event__parda {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0) 78%, rgba(30, 0, 6, .3)),
+    repeating-linear-gradient(90deg, rgba(40, 0, 8, .38) 0, rgba(255, 190, 190, .12) 7%, rgba(40, 0, 8, .38) 14%),
+    linear-gradient(#a12538, #650d1c);
+}
+.event__parda::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5%;
+  background: repeating-linear-gradient(90deg, #e2bb6c 0 1.5px, rgba(226, 187, 108, 0) 1.5px 4px);
+}
+.event__parda--l { left: 0;  transform-origin: 0 50%;    box-shadow: inset -2px 0 0 #e2bb6c, inset -4px 0 0 rgba(0, 0, 0, .25); }
+.event__parda--r { right: 0; transform-origin: 100% 50%; box-shadow: inset 2px 0 0 #e2bb6c, inset 4px 0 0 rgba(0, 0, 0, .25); }
+/* the golden glint: a soft diagonal band of light that sweeps across the picture */
+.event__window::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 236, 190, 0) 35%, rgba(255, 240, 205, .75) 50%, rgba(255, 236, 190, 0) 65%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+/* the plaque below: ivory, arched on top, edged in gold, tucked a little under the frame */
+/* the plaque below: an ivory jharokha panel – a pointed arch on top, a gold frame with a
+   fine inner gold line, a gold lotus-bud finial on the arch's peak – tucked under the frame */
+.event__info {
+  --r: calc(var(--gs) * .018);
+  position: relative;
+  width: 90%;
+  margin-top: calc(var(--gs) * -.01);
+  padding: calc(var(--gs) * .05) calc(var(--gs) * .018) calc(var(--gs) * .03);
+  border: 1.5px solid var(--gold);
+  border-radius: 50% 50% var(--r) var(--r) / calc(var(--gs) * .07) calc(var(--gs) * .07) var(--r) var(--r);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 252, 240, .95), rgba(255, 252, 240, 0) 70%),
+    linear-gradient(#fcf3df, #f3e1bf);
+  box-shadow:
+    inset 0 0 0 3px #fbf1dc,
+    inset 0 0 0 4px rgba(181, 132, 63, .55),
+    0 .6svh 1.2svh rgba(70, 40, 10, .18);
+}
+/* the finial: a small gold bud on the arch's peak */
+.event__info::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--gs) * -.022);
+  width: calc(var(--gs) * .03);
+  aspect-ratio: 1 / 1.3;
+  translate: -50% 0;
+  background: radial-gradient(circle at 40% 35%, #f7e0a0, #c8933f 55%, #8a5a1e);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  box-shadow: 0 0 0 1.5px #fbf1dc;
+}
+/* the name in Devanagari, above the name */
+.event__hindi {
+  font-family: 'Tiro Devanagari Hindi', var(--serif);
+  font-size: calc(var(--gs) * .046);
+  line-height: 1.2;
+  color: #9a6a2a;
+}
+.event__name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: calc(var(--gs) * .078);
+  letter-spacing: .02em;
+  line-height: 1.1;
+  color: var(--maroon);
+}
+/* a small gold divider: line – diamond – line */
+.event__rule {
+  display: block;
+  position: relative;
+  width: 60%;
+  height: 1px;
+  margin: calc(var(--gs) * .014) auto calc(var(--gs) * .016);
+  background: linear-gradient(90deg, rgba(181, 132, 63, 0), var(--gold) 30%, var(--gold) 70%, rgba(181, 132, 63, 0));
+}
+.event__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: calc(var(--gs) * .014);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px #fbf1dc;
+}
+.event__date {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: calc(var(--gs) * .032);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8a5a1e;
+  line-height: 1.3;
+}
+.event__time {
+  margin-top: .1em;
+  font-family: 'Playfair Display', var(--serif);
+  font-weight: 600;
+  font-size: calc(var(--gs) * .06);
+  color: var(--maroon);
+  line-height: 1.2;
+}
+.event__where {
+  margin-top: .3em;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: calc(var(--gs) * .04);
+  letter-spacing: .02em;
+  line-height: 1.2;
+  color: #6e3d14;
+}
+/* appearing: as the card scrolls in, the parda draws apart, the picture fades up and then
+   drifts slowly on (each column the other way), and the glint sweeps across it – once, and
+   again softly every few seconds */
+.js .event__photo { opacity: 0; transform: scale(1.14); }
+.js .event__info { opacity: 0; transform: translateY(1.5svh); }
+.event.is-shown .event__parda { animation: pardaOpen 1.7s cubic-bezier(.6, .05, .25, 1) calc(.2s + var(--c) * .2s) both; }
+.event.is-shown .event__photo {
+  animation:
+    photoIn 1.8s cubic-bezier(.2, .7, .2, 1) calc(.35s + var(--c) * .2s) both,
+    drift 16s ease-in-out calc(2.15s + var(--c) * .2s) infinite alternate;
+}
+.event.is-shown .event__info  { animation: infoIn .9s cubic-bezier(.2, .7, .2, 1) calc(.6s + var(--c) * .2s) both; }
+.event.is-shown .event__window::after { animation: glint 1.4s ease-in-out calc(1.4s + var(--c) * .2s) 1 both, glintAgain 7s ease-in-out calc(4s + var(--i) * .9s) infinite; }
+@keyframes pardaOpen {
+  0%   { transform: scaleX(1); }
+  55%  { transform: scaleX(.16) skewY(1.5deg); }
+  100% { transform: scaleX(.07); }
+}
+@keyframes photoIn { from { opacity: 0; transform: scale(1.14); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes drift {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.14) translate(calc((1 - 2 * var(--c)) * 2.6%), -2.2%); }
+}
+@keyframes infoIn  { from { opacity: 0; transform: translateY(1.5svh); } to { opacity: 1; transform: none; } }
+@keyframes glint      { 0% { opacity: 1; background-position: 100% 0; } 100% { opacity: 1; background-position: 0 0; } }
+@keyframes glintAgain { 0%, 72% { opacity: .55; background-position: 100% 0; } 92%, 100% { opacity: .55; background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .event__parda { display: none; }
+  .js .event__photo { transform: scale(1.04); }
+  .event.is-shown .event__photo, .event.is-shown .event__info { animation: fadeIn .6s ease both; }
+  .event.is-shown .event__window::after { animation: none; }
+}
+/* the sandstone pavilion, its flowering vines reaching the screen's sides. Its window (the
+   mandap) is made taller: each pillar's carved shaft is repeated twice more (rows 566–694 of
+   the original), with the window's sill at row 1006. Below, the carved side pillars and the
+   marble panel (rows 1380–1680) are repeated twice more, so the ending runs on longer; every
+   seam is blended. The picture is 793 × 2536, cut off above its bases and bottom ornament,
+   so the pillars and the ivory panel simply continue off the bottom of the screen. */
+/* The pillars' stone runs from x = 33 to 760 of the 793 px picture, so the pavilion is
+   793/728 of the span wide and centred: the pillars stand exactly on the screen's sides,
+   and the vines that hang outside them run off the screen. */
+.shrine {
+  --sv: calc(var(--gs) / 728);     /* one row of the 793 px wide picture, on screen */
+  position: relative;
+  z-index: 2;                      /* over the tapering ending below it */
+  display: grid;                   /* the drawing and the details share one cell */
+  width: calc(var(--gs) * 793 / 728);
+  --cut: 0;                        /* rows of pillar left out (script.js: 0, 300 or 600) */
+  min-height: calc((2408 - var(--cut)) * var(--sv));   /* script.js rounds it up to whole pillar stretches */
+  margin: 0 0 0 calc(50% - var(--gs) * 793 / 728 / 2);
+  /* no drop shadow: on a picture this tall, moved by the scroll animation, the shadow made
+     the phone redraw a huge surface every frame (stutter); edge to edge it barely showed */
+}
+/* the drawing, in three parts: the picture to row 2408; its 300-row pillar stretch
+   (media/shrine-tile.webp) repeated as often as needed – `round` keeps whole stretches even
+   before script.js has measured; the picture's last 127 rows, which the ending continues */
+.shrine__decor { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; }
+.shrine__top { flex: none; height: calc((2281 - var(--cut)) * var(--sv)); overflow: hidden; }
+.shrine__top img { display: block; width: 100%; height: auto; }
+.shrine__grow {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: -1px;                /* overlap a hair so no seam shows */
+  background: url("media/shrine-tile.webp") 0 0 / 100% calc(300 * var(--sv));
+  background-repeat: no-repeat round;
+}
+.shrine__foot {
+  flex: none;
+  height: calc(127 * var(--sv));
+  margin-top: -1px;
+  background: url("media/mandap.webp") 0 100% / 100% auto no-repeat;
+}
+
+/* ---- the details in the pavilion's ivory panel ----
+   The panel lies between x = 149 and 659 of the 793 px picture, below its carved ornament
+   (row ~1140); the details start there and run down it, spaced evenly; the pavilion grows to
+   hold them all. cqw here = 1% of the details' width. */
+.details {
+  grid-area: 1 / 1;
+  align-self: start;
+  position: relative;
+  z-index: 2;
+  margin: calc(1032 * var(--sv)) 19.5% 0;
+  padding-bottom: calc(20 * var(--sv));
+  /* the details may run 580 rows on over the tapering ending below (its ivory stays wide
+     between its pillars), so no empty stretch is left before the closing words */
+  margin-bottom: calc(-580 * var(--sv));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(120 * var(--sv));
+  text-align: center;
+  color: var(--maroon);
+  container-type: inline-size;
+}
+.details__blocks { display: contents; }
+.details__block { width: 100%; display: flex; flex-direction: column; align-items: center; }
+/* each block rises in as it scrolls into view */
+.js .rv { opacity: 0; transform: translateY(4cqw); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.js .rv.is-in { opacity: 1; transform: none; }
+.details__caps {
+  margin: .1em 0 0;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 5.6cqw;
+  letter-spacing: .14em;
+  padding-left: .14em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+/* line – diamond – line */
+.details__rule {
+  position: relative;
+  display: block;
+  width: 46cqw;
+  height: 1px;
+  margin: 2.6cqw 0 3.4cqw;
+  background: linear-gradient(90deg, rgba(181, 132, 63, 0), var(--gold) 30%, var(--gold) 70%, rgba(181, 132, 63, 0));
+}
+.details__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 2.4cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #fbefd8;
+}
+.details__side {
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 3cqw;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #9a6a2a;
+}
+
+/* ---- the couple's photo album: a little pile of prints ----
+   Each print: a photo in a white border with a deeper strip below for its caption, a strip of
+   gold tape at its top, lying at its own slight angle (--rot); the top one sits nearly
+   straight. The top print is tossed off to the left and slides back under the pile. */
+.album__stack {
+  position: relative;
+  width: 84cqw;
+  aspect-ratio: 84 / 114;
+  margin-top: 4cqw;
+  cursor: pointer;
+  touch-action: pan-y;             /* the page still scrolls; sideways swipes change the photo */
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.album__stack:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3cqw; }
+.album__print {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4.6cqw 4.6cqw 0;
+  background: #fffdf8;
+  box-shadow: 0 1.2cqw 3.2cqw rgba(70, 40, 10, .26), 0 0 0 1px rgba(110, 70, 20, .06);
+  transform: rotate(var(--rot));
+  transition: transform .75s cubic-bezier(.3, .7, .25, 1), opacity .5s ease;
+}
+.album__print.is-top { transform: rotate(calc(var(--rot) * .25)); }
+.album__print.is-out { transform: translate(-115%, -4%) rotate(-16deg); }
+/* the strip of gold tape */
+.album__print::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2.6cqw;
+  width: 24cqw;
+  height: 6cqw;
+  translate: -50% 0;
+  rotate: -2deg;
+  background: linear-gradient(rgba(240, 214, 150, .85), rgba(206, 160, 80, .85));
+  box-shadow: 0 .3cqw .6cqw rgba(70, 40, 10, .15);
+}
+.album__photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #efe4cc; }
+.album__cap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1cqw 2cqw;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 5.4cqw;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--maroon);
+}
+/* as the album scrolls into view, the prints drop onto the pile one by one */
+.js .album:not(.is-in) .album__print { opacity: 0; }
+.js .album.is-in .album__print { animation: dropIn .8s cubic-bezier(.3, .7, .25, 1) calc(var(--k) * .14s) both; }
+@keyframes dropIn { from { opacity: 0; translate: 0 -16cqw; } to { opacity: 1; translate: 0 0; } }
+.album__nav { display: flex; align-items: center; justify-content: center; gap: 4cqw; margin-top: 7cqw; }
+.album__btn {
+  display: grid;
+  place-items: center;
+  width: 10cqw;
+  aspect-ratio: 1;
+  padding: 0;
+  color: var(--maroon);
+  background: rgba(255, 250, 238, .85);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.album__btn svg { width: 55%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.album__btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.album__count { min-width: 32cqw; font-family: var(--sans); font-weight: 500; font-size: 3.2cqw; letter-spacing: .16em; text-transform: uppercase; text-align: center; color: #8a5a1e; }
+
+/* =========================================================
+   The RSVP – a palace jharokha on the parchment sky
+   ========================================================= */
+/* Its own stretch of parchment sky between the pavilion's tapering pillars and the evening
+   ghat. The sky (media/rsvp-sky.webp) is the ghat picture's top rows, averaged and softened,
+   at the ghat picture's own width and place. It tucks up over the pavilion's ending and fades
+   in there, and the ghat below tucks up over it and fades in the same way (.finale), so
+   there is no seam at either join. --rj is the depth of each soft join. */
+.rsvp {
+  --rj: calc(min(100vw, 56.3svh) * .22);
+  /* The card is lifted up into the pavilion's ending, so it sits just under the album, between
+     the two pillars that end in their lotus bases (media/shrine-end.webp). The parchment (this
+     section's ivory and its sky) only begins below those bases, fading in over --rj, so the
+     pillars stand in full view beside the card.
+     --gsx  the pavilion's span (the same as the palace page's --gs)
+     --E    the pavilion ending's height on screen (its picture is 793 × 640)
+     --gapc the gap between the pavilion's end of carving and the card's top */
+  --gsx: min(100vw, max(100vw, 66svh, calc(100svh / ((1 - .15) * 1.7917))));
+  --E: calc(var(--gsx) * 640 / 728);
+  --gapc: calc(min(100vw, 56.3svh) * .075);
+  --sf: calc(var(--E) - var(--gapc));           /* where the parchment is fully in, from this section's top */
+  position: relative;
+  z-index: 2;
+  display: none;                     /* added to the page when the doors open */
+  margin-top: calc(-1 * (var(--E) - var(--gapc)));
+  min-height: calc(var(--sf) + var(--rj) * .8);   /* always reaches past the pillars' bases */
+  padding: 0 0 calc(min(100vw, 56.3svh) * .1);
+  background: linear-gradient(rgba(246, 227, 198, 0) calc(var(--sf) - var(--rj)), #f6e3c6 var(--sf));
+  overflow: hidden;
+  isolation: isolate;
+}
+.is-scroll .rsvp { display: block; }
+.rsvp__sky {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(min(100%, 56.3svh) * 1.25);
+  translate: -50% 0;
+  background: url("media/rsvp-sky.webp") 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(transparent calc(var(--sf) - var(--rj)), #000 var(--sf));
+  mask-image: linear-gradient(transparent calc(var(--sf) - var(--rj)), #000 var(--sf));
+}
+@media (min-aspect-ratio: 4/5) {
+  .rsvp { --gsx: min(100vw, max(66svh, calc(100svh / ((1 - .15) * 1.7917)))); }
+  .rsvp__sky {
+    -webkit-mask-image: linear-gradient(transparent calc(var(--sf) - var(--rj)), #000 var(--sf)), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent calc(var(--sf) - var(--rj)), #000 var(--sf)), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect;
+  }
+}
+/* screens a little too wide for the parchment pictures (they are 1.25 × a 9:16 column wide):
+   their sides melt into the ivory, as on wide screens, instead of ending at an edge */
+@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 4/5) {
+  .rsvp__sky {
+    -webkit-mask-image: linear-gradient(transparent calc(var(--sf) - var(--rj)), #000 var(--sf)), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent calc(var(--sf) - var(--rj)), #000 var(--sf)), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-composite: intersect;
+  }
+  .finale__scene {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+}
+/* the ghat tucks up over the RSVP's sky and fades in */
+.rsvp:not([hidden]) ~ .finale {
+  z-index: 3;
+  margin-top: calc(min(100vw, 56.3svh) * -.2);
+  -webkit-mask-image: linear-gradient(transparent, #000 calc(min(100vw, 56.3svh) * .2));
+  mask-image: linear-gradient(transparent, #000 calc(min(100vw, 56.3svh) * .2));
+}
+
+/* the card: compact and nearly square, in a Rajasthani frame (media/rsvp-frame.webp, 1100 px,
+   made with Canva): gold paisleys in its corners, flowering gold vines with lotus motifs along
+   its sides, a scalloped jharokha-shaped ivory panel inside. It is drawn as a border image in
+   nine pieces: the corners (the picture's outer 225 px) keep their exact shape, the sides
+   repeat their flowering vine evenly along the card however tall it grows, and the ivory
+   panel fills the middle. --fb is the frame's width on screen – a little slimmer than the
+   picture's own proportion, so the form keeps its room. The words sit inside the scalloped
+   panel; cqw inside .rsvp__body = 1% of that panel's width. */
+.rsvp__card {
+  --fb: calc(min(100vw, 56.3svh) * .88 * .135);
+  position: relative;
+  width: calc(min(100vw, 56.3svh) * .88);        /* between the pavilion's two pillars */
+  margin: 0 auto;
+  filter: drop-shadow(0 1.2svh 1.8svh rgba(110, 61, 20, .16));
+}
+.rsvp__body {
+  position: relative;
+  padding: calc(var(--fb) * .3) calc(var(--fb) * .04) calc(var(--fb) * .12);   /* clear of the lotus hanging at the panel's top */
+  text-align: center;
+  color: var(--maroon);
+  border: var(--fb) solid transparent;
+  border-image: url("media/rsvp-frame.webp") 225 fill / var(--fb) / 0 round;
+  container-type: inline-size;
+}
+
+.rsvp__head { display: grid; justify-items: center; }
+.rsvp__hi { font-family: 'Tiro Devanagari Hindi', var(--serif); font-size: 4.6cqw; line-height: 1.25; color: var(--gold); }
+.rsvp__title { margin: .2cqw 0 0; font-family: var(--display); font-weight: 600; font-size: 7cqw; line-height: 1.1; color: var(--maroon); }
+.rsvp__by {
+  margin-top: 1.6cqw;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 2.7cqw;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8a5a1e;
+}
+
+/* one pane at a time – the form, "sending", the thank-you – each fading up as it appears */
+.rsvp__panes { position: relative; }
+.rsvp__pane { animation: rpaneIn .7s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rpaneIn { from { opacity: 0; transform: translateY(3cqw); } to { opacity: 1; transform: none; } }
+.rsvp__pane.is-leaving { animation: rpaneOut .28s ease both; }
+@keyframes rpaneOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-2cqw); } }
+
+.rform { display: grid; gap: 3.6cqw; padding-top: 4cqw; }
+.rfield { display: grid; gap: 1.6cqw; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rlabel {
+  display: block;
+  padding: 0;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: 2.9cqw;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8a5a1e;
+}
+/* labels the screen reader reads, the placeholder says on screen */
+.rvh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* inputs: at least 16px, so phones don't zoom in when they are tapped */
+.rinput {
+  width: 100%;
+  padding: 1.8cqw 1cqw;
+  font: 600 max(16px, 4.9cqw)/1.3 var(--serif);
+  color: var(--maroon-deep);
+  text-align: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(181, 132, 63, .7);
+  border-radius: 0;
+  outline: none;
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+.rinput::placeholder { color: rgba(110, 61, 20, .45); font-style: italic; font-weight: 500; }
+.rinput:focus { border-color: var(--maroon); box-shadow: 0 1px 0 var(--maroon); }
+.rinput--note { font-size: max(16px, 4.4cqw); }
+.rinput.is-invalid { border-color: #b3261e; animation: rshake .45s ease; }
+@keyframes rshake { 20%, 60% { transform: translateX(-1.4cqw); } 40%, 80% { transform: translateX(1.4cqw); } }
+
+/* attending: two pills side by side; the chosen one fills with maroon */
+.rchoice { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; }
+.rchoice__opt { position: relative; cursor: pointer; }
+.rchoice__opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.rchoice__opt span {
+  display: block;
+  padding: 2.4cqw 1cqw;
+  font: 600 4cqw/1.15 var(--serif);
+  color: #7a4e22;
+  border: 1px solid rgba(181, 132, 63, .7);
+  border-radius: 99px;
+  background-color: rgba(255, 252, 244, .5);
+  transition: color .4s ease, background-color .4s ease, border-color .4s ease, box-shadow .4s ease;
+}
+.rchoice__opt input:checked + span {
+  color: #fff6e6;
+  background-color: var(--maroon);
+  border-color: var(--maroon);
+  box-shadow: inset 0 0 0 2px var(--maroon), inset 0 0 0 3px rgba(226, 187, 108, .85);
+}
+.rchoice__opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* the yes-only fields (guests, celebrations) fold open and shut */
+.ryes { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .55s cubic-bezier(.2, .7, .2, 1), opacity .45s ease, margin .55s cubic-bezier(.2, .7, .2, 1); }
+.ryes.is-closed { grid-template-rows: 0fr; opacity: 0; margin-bottom: -3.6cqw; }
+.ryes__in { display: grid; gap: 3cqw; min-height: 0; overflow: hidden; }
+
+/* guests: the label on the left, − n + on the right, on one line */
+.rrow { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 0 1cqw; }
+.rstep { display: flex; align-items: center; gap: 3.4cqw; }
+.rstep__btn {
+  display: grid;
+  place-items: center;
+  width: 8cqw;
+  aspect-ratio: 1;
+  padding: 0;
+  color: var(--maroon);
+  background: rgba(255, 252, 244, .7);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, opacity .3s ease, transform .2s ease;
+}
+.rstep__btn svg { width: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.rstep__btn:hover:not(:disabled) { background: var(--maroon); color: #fff6e6; }
+.rstep__btn:active:not(:disabled) { transform: scale(.92); }
+.rstep__btn:disabled { opacity: .35; cursor: default; }
+.rstep__btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.rstep__val { display: inline-block; min-width: 5cqw; font: 600 6cqw/1 var(--display); color: var(--maroon); }
+.rstep__val.is-bump { animation: rbump .35s ease; }
+@keyframes rbump { 50% { transform: scale(1.18); } }
+
+/* celebrations: small chips with a gold diamond that fills when chosen */
+.rchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6cqw; }
+.rchip { position: relative; cursor: pointer; }
+.rchip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.rchip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3cqw;
+  padding: 1.5cqw 2.4cqw 1.5cqw 2cqw;
+  font: 600 3.5cqw/1 var(--serif);
+  color: #8a6a4a;
+  border: 1px solid rgba(181, 132, 63, .55);
+  border-radius: 99px;
+  background-color: rgba(255, 252, 244, .5);
+  transition: color .35s ease, border-color .35s ease, background-color .35s ease;
+}
+.rchip span::before {
+  content: "";
+  width: 1.5cqw;
+  aspect-ratio: 1;
+  rotate: 45deg;
+  border: 1px solid var(--gold);
+  transition: background-color .35s ease, scale .35s ease;
+}
+.rchip input:checked + span { color: var(--maroon); border-color: var(--gold); background-color: #fff7e4; }
+.rchip input:checked + span::before { background-color: var(--gold); scale: 1.15; }
+.rchip input:focus-visible + span { outline: 2px solid var(--maroon); outline-offset: 2px; }
+
+.rerror { font: italic 600 3.9cqw/1.3 var(--serif); color: #b3261e; }
+.rerror:empty { display: none; }
+
+/* the send button: maroon, a fine gold line inside, a slow sheen across it now and then */
+.rsend {
+  position: relative;
+  justify-self: center;
+  min-width: 56cqw;
+  margin-top: 1cqw;
+  padding: 3cqw 7cqw;
+  font: 600 3.3cqw/1 var(--caps);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #fff6e6;
+  background: linear-gradient(#8e1c2e, var(--maroon-deep));
+  border: 0;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 2px var(--maroon-deep), inset 0 0 0 3px rgba(226, 187, 108, .8), 0 1cqw 2.4cqw rgba(90, 15, 27, .25);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .3s ease;
+}
+.rsend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 230, 180, .35) 50%, transparent 65%) 150% 0 / 250% 100% no-repeat;
+  animation: rsheen 5s ease-in-out 1.5s infinite;
+}
+@keyframes rsheen { 0%, 55% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.rsend:hover { transform: translateY(-1px); }
+.rsend:active { transform: scale(.97); }
+.rsend:disabled { cursor: default; opacity: .8; }
+.rsend:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* sending: three gold petals turning slowly */
+.rsending { display: grid; justify-items: center; gap: 4cqw; padding: 14cqw 0 12cqw; }
+.rsending__lotus { position: relative; width: 12cqw; aspect-ratio: 1; animation: rspin 2.4s linear infinite; }
+.rsending__lotus i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3.8cqw;
+  height: 6cqw;
+  margin-left: -1.9cqw;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: var(--gold);
+  transform-origin: 50% 6cqw;
+  opacity: .85;
+}
+.rsending__lotus i:nth-child(2) { rotate: 120deg; opacity: .6; }
+.rsending__lotus i:nth-child(3) { rotate: 240deg; opacity: .4; }
+@keyframes rspin { to { rotate: 360deg; } }
+
+/* the thank-you: a gold ring and a maroon tick drawn in, then the words */
+.rdone { display: grid; justify-items: center; gap: 2.2cqw; padding: 5cqw 0 3cqw; outline: none; }
+.rdone__mark { width: 13cqw; margin-bottom: 1cqw; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rdone__mark circle, .rdone__mark path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rdone__mark path { stroke: var(--maroon); stroke-width: 2.2; }
+.rdone.is-live .rdone__mark circle { animation: rdraw .9s ease .1s both; }
+.rdone.is-live .rdone__mark path { animation: rdraw .5s ease .85s both; }
+@keyframes rdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.rdone__thanks { margin: 0; font-family: var(--display); font-weight: 600; font-size: 6.6cqw; line-height: 1.15; color: var(--maroon); }
+.rdone__note { font-family: var(--serif); font-weight: 600; font-size: 4.3cqw; line-height: 1.4; color: #6e3d14; }
+.rbtn {
+  margin-top: 1.6cqw;
+  padding: 2.4cqw 5.6cqw;
+  font: 600 3cqw/1 var(--caps);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease;
+}
+.rbtn:hover { background: var(--maroon); color: #fff6e6; }
+.rlink {
+  padding: 1cqw;
+  font: italic 600 3.6cqw/1.3 var(--serif);
+  color: #8a5a1e;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.rbtn:focus-visible, .rlink:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+.rtoast { font: italic 600 3.6cqw/1.3 var(--serif); color: #3f7d4c; }
+.rcheck:empty { display: none; }
+
+/* As the card scrolls into view it rises in, and its lines follow one after another. */
+.js .rsvp__card.rv { transform: translateY(4vw); }
+.js .rsvp__card.rv.is-in { transform: none; }
+.js .rsvp__card.rv .rs { opacity: 0; transform: translateY(2.4cqw); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(.3s + var(--i, 0) * .08s); }
+.js .rsvp__card.is-in .rs { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp__pane, .rsvp__pane.is-leaving, .rsend::after, .rsending__lotus, .rstep__val.is-bump { animation: none; }
+  .js .rsvp__card .rs { transform: none; }
+  .rdone.is-live .rdone__mark circle, .rdone.is-live .rdone__mark path { animation: none; }
+  .ryes { transition: none; }
+}
+
+/* ---- the closing words, over the last picture's parchment sky ---- */
+.finale__words {
+  position: absolute;
+  z-index: 1;
+  top: 30%;                        /* low in the sky, just above the palaces on the banks */
+  left: 50%;
+  width: calc(min(100vw, 56.3svh) * .8);
+  translate: -50% 0;
+  text-align: center;
+}
+.finale__rule { display: flex; justify-content: center; align-items: center; gap: calc(min(100vw, 56.3svh) * .03); margin: .5em 0 .2em; }
+.finale__rule i { display: block; width: calc(min(100vw, 56.3svh) * .16); height: 1px; background: linear-gradient(90deg, rgba(181, 132, 63, 0), var(--gold)); }
+.finale__rule i:last-child { transform: scaleX(-1); }
+.finale__rule svg { width: calc(min(100vw, 56.3svh) * .035); fill: var(--gold); }
+.finale__closing {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: calc(min(100vw, 56.3svh) * .062);
+  line-height: 1.15;
+  color: var(--maroon);
+}
+.finale__tag {
+  margin-top: 1em;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: calc(min(100vw, 56.3svh) * .036);
+  letter-spacing: .1em;
+  color: var(--maroon);
+}
+.finale__brand {
+  margin-top: 1.6em;
+  font-family: var(--sans);
+  font-size: calc(min(100vw, 56.3svh) * .026);
+  letter-spacing: .06em;
+  color: rgba(110, 61, 20, .65);
+}
+.finale__brand a { font-weight: 500; color: var(--maroon); text-decoration: none; }
+.finale__brand a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.finale__from {
+  margin-top: .8em;
+  font-family: var(--caps);
+  font-weight: 600;
+  font-size: calc(min(100vw, 56.3svh) * .03);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8a5a1e;
+}
+/* The havan kund and its fire (a looping 280 × 458 animated picture, cut out of the video)
+   stand on the sill of the pavilion's window – row 1006 of its 2536 px picture – centred,
+   24% of its width, small within the tall window. It sits behind the pavilion, so the
+   pillars and the hanging bell stay in front of it. */
+.havan {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: calc(879 * var(--sv));
+  translate: -50% -100%;
+  width: 24%;
+}
+.havan img { display: block; width: 100%; height: auto; }
+
+/* The pavilion's ending (media/shrine-end.webp, 793 × 640): its two carved pillars carry on
+   past the join (the picture's own repeating 300-row stretch), then hand over to carved
+   sandstone pillars made with Canva AI that end in a kumbha and lotus pedestal base (the right
+   one mirrored), while the ivory panel between them fades away. Its first row matches the
+   pavilion's last, so it reads as part of the design. Same width and position as the
+   pavilion; it comes after it and is positioned, so it paints over the pavilion's drop shadow
+   at the join. */
+/* =========================================================
+   5. The ending – an evening ghat on the lake
+   ========================================================= */
+/* One picture (media/ending-short.webp, 941 × 1252: the original ending picture with 420 rows of plain sky taken out): a parchment sky over the lake, palaces and a
+   chhatri on its banks, diyas on the water, steps and flowers in the bottom corners. It is
+   shown whole – the full width on phones, a centred column with soft edges on wide screens.
+   It joins the pavilion's ending directly: that ending's ivory panel blends, in its lower half,
+   into this picture's own sky (mirrored up from the join), so its last row is this one's first. */
+.finale {
+  position: relative;
+  display: none;                   /* added to the page when the doors open */
+  background: #f6e3c6;             /* the wall's ivory, for the sides on wide screens */
+  overflow: hidden;                /* the picture runs a little past the screen's sides */
+  isolation: isolate;
+}
+.is-scroll .finale { display: block; }
+/* 1.25× the screen width on phones (so it fills a full screen top to bottom), centred; on
+   wide screens 1.25× a 9:16 column. Its top row is matched by the pavilion's ending at this
+   size – if this size changes, media/shrine-end.webp must be regenerated to match. */
+.finale__scene {
+  position: relative;
+  width: calc(min(100%, 56.3svh) * 1.25);
+  margin-left: 50%;
+  translate: -50% 0;
+}
+.finale__art { display: block; width: 100%; max-width: none; height: auto; }
+/* the diyas on the water and on the steps, flickering */
+.fdiya {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 9%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 190, .65) 0%, rgba(255, 190, 110, .25) 30%, rgba(255, 180, 90, 0) 66%);
+  animation: flicker var(--d) ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.fdiya--small { width: 5.5%; }
+/* a small flock crossing the evening sky on a diagonal, above the closing words: it comes
+   in on the left a third of the way down and climbs as it crosses until it leaves at the
+   top on the right. The flock's box is the whole picture, so its travel (translate, in
+   shares of the box) is 125% across and 34% up. Each bird beats its wings and rises and dips a little on its own,
+   so the flock never moves as one stiff block. */
+.birds {
+  position: absolute;
+  inset: 0;
+  animation: flock 30s linear 1s infinite both;
+  pointer-events: none;
+}
+.bird {
+  position: absolute;
+  left: calc(-8% + var(--bx));
+  top: calc(31% + var(--by) * .14);   /* --by spreads the flock a little up and down */
+  width: 3.4%;
+  overflow: visible;
+  fill: none;
+  stroke: #6e4a2a;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: .7;
+  transform-origin: 50% 60%;
+  animation: flap .5s ease-in-out var(--bd) infinite alternate,
+             bob 2.8s ease-in-out var(--bd) infinite alternate;
+}
+@keyframes flock {
+  0%   { translate: 0 0;       opacity: 0; }
+  4%   { opacity: 1; }
+  50%  { translate: 64% -17%; }
+  96%  { opacity: 1; }
+  100% { translate: 125% -34%; opacity: 0; }
+}
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(.3); } }
+@keyframes bob  { from { translate: 0 0; } to { translate: 0 -60%; } }
+@media (min-aspect-ratio: 4/5) {
+  .finale__scene {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  }
+}
+
+.shrine-more {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--gs) * 793 / 728);
+  aspect-ratio: 793 / 640;        /* drawn at its own proportions: nothing squashed */
+  /* tucked 1px up under the pavilion, so rounding can never leave a hairline gap */
+  margin: -1px 0 0 calc(50% - var(--gs) * 793 / 728 / 2);
+  background: url("media/shrine-end.webp") 0 0 / 100% 100% no-repeat;
+  /* no drop shadow: its blur would spread up over the pavilion and draw a band at the join */
+}
+
+/* =========================================================
+   Reveal choreography (only once the doors have opened)
+   ========================================================= */
+.js .card .rise,
+.js .card .ganesha,
+.js .bell,
+.js .flowers,
+.js .arch__ticks { opacity: 0; }
+.js .arch__line use { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+
+/* this starts at 0:05 while the video still plays; nearly everything is in place by 0:08 */
+.is-open .arch__line use { animation: draw 2.6s cubic-bezier(.45, .05, .25, 1) .15s forwards; }
+.is-open .arch__ticks { animation: fadeIn .8s ease 1.6s forwards; }
+
+.is-open .ganesha { animation: bloom 1s cubic-bezier(.2, .8, .2, 1) .7s both; }
+.is-open .card .rise { animation: rise .95s cubic-bezier(.2, .7, .2, 1) calc(.95s + var(--i, 0) * .11s) both; }
+.is-open .name.rise {
+  animation:
+    rise 1s cubic-bezier(.2, .7, .2, 1) calc(.95s + var(--i, 0) * .11s) both,
+    shine 2.4s ease-in-out calc(2.4s + var(--i, 0) * .11s) 1 both;
+}
+
+.is-open .bell--long  { animation: drop 1.4s cubic-bezier(.3, 1.4, .5, 1) .4s both, swing 3.6s ease-in-out 1.8s infinite; }
+.is-open .bell--short { animation: drop 1.4s cubic-bezier(.3, 1.4, .5, 1) .6s both, swing 4.2s ease-in-out 2s infinite reverse; }
+
+.is-open .flowers--top    { animation: fromTopRight 1.8s cubic-bezier(.2, .7, .2, 1) .1s both, swayTop 7s ease-in-out 1.9s infinite; }
+.is-open .flowers--bottom { animation: fromBottomLeft 1.8s cubic-bezier(.2, .7, .2, 1) .3s both, swayBottom 8s ease-in-out 2.1s infinite; }
+
+.is-open .petal { animation: fall var(--d) linear var(--delay) infinite; }
+
+/* the names catch the light once: maroon with a passing gold gleam */
+.name {
+  /* 300% wide: at 100% the gleam sits off the left edge, at 0% off the right edge */
+  background: linear-gradient(100deg, var(--maroon) 0 42%, #d7a650 50%, var(--maroon) 58% 100%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 .12em rgba(248, 238, 218, .9));
+  /* the gleam is painted only inside the box, so give tails like the J's room below the
+     tight line-height (the negative margin keeps the layout where it was) */
+  padding-bottom: .2em;
+  margin-bottom: -.2em;
+}
+
+@keyframes glow    { 0%, 100% { opacity: .55; scale: .92; } 50% { opacity: 1; scale: 1.06; } }
+@keyframes breathe { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes draw    { to { stroke-dashoffset: 0; } }
+@keyframes bloom   { from { opacity: 0; transform: scale(.6) translateY(2cqw); } to { opacity: 1; transform: none; } }
+@keyframes rise    { from { opacity: 0; transform: translateY(4cqw); } to { opacity: 1; transform: none; } }
+@keyframes shine   { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes drop    { from { opacity: 0; transform: translateY(-30cqw); } to { opacity: 1; transform: none; } }
+@keyframes swing   { 0%, 100% { transform: none; } 25% { transform: rotate(2.4deg); } 75% { transform: rotate(-2.4deg); } }
+@keyframes fromTopRight   { from { opacity: 0; transform: translate(calc(10 * var(--u)), calc(-10 * var(--u))) scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes fromBottomLeft { from { opacity: 0; transform: translate(calc(-10 * var(--u)), calc(10 * var(--u))) scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes swayTop    { 0%, 100% { opacity: 1; transform: none; } 50% { opacity: 1; transform: rotate(-1.2deg); } }
+@keyframes swayBottom { 0%, 100% { opacity: 1; transform: none; } 50% { opacity: 1; transform: rotate(1deg); } }
+@keyframes fall {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  8%   { opacity: .85; }
+  85%  { opacity: .85; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 112cqh, 0) rotate(var(--r)); }
+}
+
+/* =========================================================
+   Scroll-linked scenes – one continuous film rather than separate pages
+   ---------------------------------------------------------
+   Only with html.st, which script.js adds once the doors open, if GSAP + ScrollTrigger
+   loaded and the guest hasn't asked for less motion (nor is on a genuinely low-end phone).
+   Without it everything above works exactly as before.
+
+   The palace view and the lake scroll together, untouched: the lake's first rows are the
+   palace's reflection, so neither picture is pinned, zoomed, dimmed or shifted, and the
+   water always meets the view above exactly. The film happens on top of them, and on the
+   palace wall page (script.js, scenes(), has the choreography):
+     · the words, the gold arch outline and the bougainvillea drift off the palace view,
+       each at its own speed and moment
+     · the gold date frame rises up over the water, the date appearing line by line
+     · the carved wall rises a little slower than the page, and the mandap glides up
+   GSAP moves each layer itself (transform and opacity only, cheap for the phone to draw),
+   following the guest's own scrolling with a soft lag, and eased so things settle gently;
+   scrolling back plays everything in reverse. On a computer, Lenis also smooths the mouse
+   wheel; on phones and tablets the finger's own scrolling is left exactly as it is.
+   ========================================================= */
+html.st { scroll-behavior: auto; }   /* ScrollTrigger measures the page; the cue scrolls smoothly itself */
+html.lenis, html.lenis body { height: auto; }
+.st .hall { z-index: 1; }            /* the golden arch reaches up over the lake */
+
+/* the moving layers get their own drawing surface, so moving them never repaints the page */
+.st .frame--back,
+.st .words > *,
+.st .panel,
+.st .shrine { will-change: transform; }
+/* the bougainvillea's own sway keeps running: the scroll moves it through `translate`,
+   which adds to its animation instead of replacing it */
+.st .flowers--top { translate: var(--fx, 0) var(--fy, 0); }
+/* the frame grows into place about its base, landing exactly on the golden arch's beam */
+.st .panel { transform-origin: 50% 100%; }
+/* the date's lines are revealed by the scroll instead of their one-time animation */
+.st .lake .lrise,
+.st .lake.is-in .lrise { animation: none; }
+/* the carved wall's slower rise: its top edge stays inside this box (.hall__art clips) */
+/* the mandap glides up from just below its place, scaling about its top */
+.st .shrine { transform-origin: 50% 0; }
+
+/* ---- the music button: a dhol on an ivory medallion with a gold ring, bottom right ----
+   Appears as the shehnai begins. The dhol fills with gold from the bottom up as the guest
+   scrolls down the page (script.js moves the clip in #dholFill), and glows once it is full.
+   Three small gold bars beat under it while the music plays; it dims when the music is off. */
+.music-btn {
+  position: fixed;
+  z-index: 50;
+  right: max(14px, calc(env(safe-area-inset-right) + 10px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px));
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  background: radial-gradient(circle at 40% 30%, #fffaf0, #f6e6c6 75%);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 0 3.5px #fbf1dc, inset 0 0 0 4.5px rgba(181, 132, 63, .55), 0 6px 16px rgba(80, 30, 10, .28);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: musicIn .8s cubic-bezier(.2, .7, .2, 1) both;
+  transition: transform .25s ease;
+}
+.music-btn[hidden] { display: none; }
+@keyframes musicIn { from { opacity: 0; transform: translateY(10px) scale(.85); } to { opacity: 1; transform: none; } }
+.music-btn:active { transform: scale(.92); }
+.music-btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+.dhol { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; translate: -50% -50%; overflow: visible; transition: opacity .4s ease; }   /* centred in the medallion */
+/* the drum as it starts: maroon wood and dull heads */
+.dhol__base { --dh-body: #7b1626; --dh-head: #ead9b6; --dh-line: #a67a3c; --dh-rope: #d9b97a; }
+/* …and as it fills: gold, its heads bright, its bands and ropes maroon */
+.dhol__fill { --dh-body: #e0ae55; --dh-head: #fff7e4; --dh-line: #7b1626; --dh-rope: #7b1626; filter: drop-shadow(0 0 2px rgba(255, 215, 120, .6)); }
+.music-btn.is-full .dhol__fill { animation: dholGlow 2.6s ease-in-out infinite; }
+@keyframes dholGlow { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 215, 120, .6)); } 50% { filter: drop-shadow(0 0 5px rgba(255, 205, 100, .95)); } }
+.music-btn.is-off .dhol { opacity: .55; }
+.music-btn__waves { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; display: flex; align-items: flex-end; gap: 2px; height: 5px; transition: opacity .3s ease; }
+.music-btn__waves i { display: block; width: 2px; height: 100%; border-radius: 1px; background: var(--gold); transform-origin: 50% 100%; animation: musicWave .9s ease-in-out infinite alternate; }
+.music-btn__waves i:nth-child(2) { animation-delay: .3s; }
+.music-btn__waves i:nth-child(3) { animation-delay: .6s; }
+.music-btn.is-off .music-btn__waves { opacity: .35; }
+.music-btn.is-off .music-btn__waves i { animation-play-state: paused; }
+@keyframes musicWave { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .music-btn__waves i, .music-btn.is-full .dhol__fill { animation: none; } .music-btn__waves i { transform: scaleY(.7); } }
+
+/* smoothness: a page's animations rest while it is off screen (script.js marks it .is-idle) */
+.is-idle, .is-idle *, .is-idle *::before, .is-idle *::after { animation-play-state: paused !important; }
+/* the layers the scroll moves are prepared ahead, so the first scroll doesn't stutter */
+.st .couple, .st .hall__wall { will-change: transform; }
+
+/* People who ask for less motion get the card straight away, with gentle fades only */
+@media (prefers-reduced-motion: reduce) {
+  .door__glow::before, .door__hint-main { animation: none; }
+  .is-open .bell--long, .is-open .bell--short,
+  .is-open .flowers--top, .is-open .flowers--bottom,
+  .is-open .ganesha, .is-open .card .rise, .is-open .name.rise,
+  .is-open .arch__ticks { animation: fadeIn .8s ease both; }
+  .is-open .arch__line use { animation: none; stroke-dashoffset: 0; }
+  .petals { display: none; }
+  html { scroll-behavior: auto; }
+  .lake__art, .lake.is-in .lake__art, .diya, .scroll-cue i, .couple::after { animation: none; }
+  .lake.is-in .lrise { animation: fadeIn .8s ease both; }
+  .birds, .fdiya, .js .album.is-in .album__print { animation: none !important; }
+  .bird { animation: none; }
+  .album__print { transition: opacity .3s ease; }
+  .album__print.is-out { transform: rotate(var(--rot)); opacity: 0; }
+  .js .rv { transform: none; }
+}
+
+/* ---------- smoothness on phones ----------
+   Endless shimmers repaint on every frame, so they pause while off-screen (script.js keeps .is-near on
+   the events and the send button). Mid-range phones (html.mid, assets/lib/dv.js) skip the frosted blur
+   behind "Skip": it was redrawn over the playing film on every frame. */
+.event:not(.is-near) .event__window::after, .rsend:not(.is-near)::after { animation-play-state: paused; }
+.mid .skip { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20, 8, 4, .62); }

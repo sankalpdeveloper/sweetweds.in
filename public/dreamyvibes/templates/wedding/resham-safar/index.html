@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- meta:start -->
+<title>Tara &amp; Vihaan · 12 December 2027</title>
+<meta name="description" content="Come up to Coonoor for the wedding of Tara and Vihaan in the Nilgiri hills.">
+<meta property="og:title" content="Tara &amp; Vihaan · 12 December 2027">
+<meta property="og:description" content="Come up to Coonoor for the wedding of Tara and Vihaan in the Nilgiri hills.">
+<meta property="og:image" content="/dreamyvibes/templates/wedding/resham-safar/media/film-last.webp">
+<!-- meta:end -->
+<meta name="theme-color" content="#133e32">
+<link rel="icon" href="/dreamyvibes/favicon.ico">
+<link rel="preload" as="image" href="media/cover.webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+  <section id="home" class="film" aria-label="Opening">
+    <div class="stage">
+      <img id="first" alt="" src="media/cover.webp" fetchpriority="high" decoding="async">
+      <video id="film" muted playsinline preload="none" tabindex="-1" aria-hidden="true">
+        <source src="media/mobile.mp4" media="(max-width: 800px)" type="video/mp4">
+        <source src="media/film.mp4" type="video/mp4">
+        <source src="media/film.webm" type="video/webm">
+      </video>
+      <img id="last" data-src="media/film-last.webp" alt="Newlyweds watch the little train cross the tea gardens." decoding="async">
+      <div id="words">
+        <p class="label" data-text="welcome"></p>
+        <h1 id="names"></h1>
+        <p class="when" data-text="dateLong"></p>
+      </div>
+      <button id="open" type="button" aria-label="Open the wedding invitation"><span>Start the journey</span></button>
+    </div>
+    <button id="skip" type="button" hidden>Skip</button>
+    <a href="#couple" id="details">Our invitation ↓</a>
+    <noscript>Please enable JavaScript to open the invitation.</noscript>
+  </section>
+
+  <div id="pages" inert>
+    <section id="couple">
+      <img class="garland" data-src="media/garland.webp" alt="" width="900" height="330">
+      <p id="guest" hidden></p>
+      <p class="label" data-text="invitation.blessing"></p>
+      <h2 data-text="invitation.heading"></h2>
+      <p class="prose" data-text="invitation.text"></p>
+      <img class="birds" data-src="media/birds.webp" alt="" width="740" height="264">
+      <div id="families"></div>
+    </section>
+
+    <section id="date">
+      <div class="ticket">
+        <div>
+          <h2 data-text="saveDate.title"></h2>
+          <div class="date-strip">
+            <div id="ticket-date" tabindex="-1">
+              <p id="weekday" class="label" hidden></p>
+              <p id="date-line"></p>
+            </div>
+            <button id="scratch" type="button" aria-controls="ticket-date" hidden>
+              <canvas width="480" height="120" aria-hidden="true"></canvas>
+              <span>
+                <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 15V5a2 2 0 0 1 4 0v7-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3c0 6-3 9-9 9-4 0-6-2-8-4l-5-6c-1.5-2 1-4 3-2l3 3z"/>
+                  <path d="M4 4h3M5 2 3 4l2 2M17 4h4m-2-2 2 2-2 2"/>
+                </svg>
+                Scratch to reveal
+              </span>
+            </button>
+          </div>
+          <p data-text="saveDate.destination"></p>
+        </div>
+        <aside>
+          <img data-src="media/engine.webp" alt="" width="265" height="135">
+          <span class="label" data-text="saveDate.region"></span>
+        </aside>
+      </div>
+    </section>
+
+    <section id="celebrations">
+      <h2 data-text="celebrations.heading"></h2>
+      <p class="hint" data-text="celebrations.text"></p>
+      <div id="route">
+        <div id="track">
+          <img data-src="media/engine.webp" alt="" id="engine" draggable="false" width="265" height="135">
+        </div>
+        <div id="stops" role="group" aria-label="Choose a celebration"></div>
+      </div>
+      <div id="scenes" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <section id="album">
+      <img class="sprig" data-src="media/flower.webp" alt="" width="530" height="176">
+      <h2 data-text="album"></h2>
+      <figure>
+        <button type="button" id="print" aria-label="Show next photo"><img id="portrait" alt=""></button>
+        <figcaption aria-live="polite" id="caption"></figcaption>
+      </figure>
+      <div id="prints" role="group" aria-label="Select a photograph"></div>
+    </section>
+
+    <section id="venue">
+      <img class="landscape" id="location" alt="" width="950" height="465">
+      <p class="label" data-text="venue.heading"></p>
+      <h2 data-text="venue.name"></h2>
+      <p data-text="venue.address"></p>
+      <p class="prose" data-text="venue.note"></p>
+      <a id="directions" class="action" target="_blank" rel="noopener">Get directions ↗</a>
+    </section>
+    <section id="rsvp" aria-labelledby="reply-title">
+      <div class="reply-head">
+        <p class="label" data-text="rsvp.eyebrow"></p>
+        <h2 id="reply-title" data-text="rsvp.title"></h2>
+      </div>
+      <form id="reply">
+        <label class="field">Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <fieldset class="choices">
+          <legend>Will you be there?</legend>
+          <label><input type="radio" name="attending" value="yes" checked><span data-text="rsvp.accept"></span></label>
+          <label><input type="radio" name="attending" value="no"><span data-text="rsvp.decline"></span></label>
+        </fieldset>
+        <div id="accepting">
+          <label class="party">Guests, including you<select name="guests"></select></label>
+          <fieldset class="choices" id="picks"><legend>Which celebrations will you join?</legend></fieldset>
+        </div>
+        <label class="field">A note for the couple (optional)<textarea name="message" rows="2" maxlength="600"></textarea></label>
+        <div id="check"></div>
+        <p id="error" role="alert"></p>
+        <button id="send" type="submit" class="action">Send my reply</button>
+      </form>
+      <div id="answered" tabindex="-1" hidden>
+        <div class="punch" aria-hidden="true">✿</div>
+        <h3 id="thanks"></h3><p id="answer"></p>
+        <button type="button" id="edit" class="action">Change my reply</button>
+        <button type="button" id="copy" hidden>Copy edit link</button>
+        <p id="status" role="status"></p>
+      </div>
+      <p class="demo" id="demo">Demo replies stay on this device.</p>
+    </section>
+    <section id="thank-you">
+      <div class="farewell">
+        <h2 data-text="closing.heading"></h2>
+        <p data-text="closing.text"></p>
+        <p class="label" data-text="closing.signOff"></p>
+        <p id="signature"></p>
+      </div>
+      <img class="landscape" data-src="media/farewell.webp" alt="A farewell embrace in the hills" width="950" height="485">
+      <a class="credit" href="../../../index.html">dreamyvibes.in</a>
+    </section>
+  </div>
+</main>
+<button type="button" id="music" hidden aria-label="Play music">♫</button>
+<script src="content.js" defer></script>
+<script src="../../../assets/lib/dv.js" defer></script>
+<script src="../../../assets/lib/vendor/lenis.min.js" defer></script>
+<script src="../../../assets/lib/rsvp-client.js" defer></script>
+<script src="script.js" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

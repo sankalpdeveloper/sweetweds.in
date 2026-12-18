@@ -1,0 +1,1010 @@
+<!doctype html>
+<!-- `is-locked` is on both the root and the body deliberately: see the note by
+     the rule in assets/css/style.css. assets/js/hero.js clears both. -->
+<html lang="gu-IN" class="is-locked">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>આયુષ અને નિકિતા — નમૂનારૂપ લગ્ન આમંત્રણ | ShubhWeds</title>
+    <meta name="author" content="ShubhWeds" />
+    <meta
+      name="description"
+      content="ShubhWeds તરફથી એક નમૂનારૂપ લગ્ન આમંત્રણ વેબસાઇટ — પૂર્ણ સ્ક્રીન શરૂઆતની ફિલ્મ, ઘસીને જોવાની શુભ તારીખ, કાઉન્ટડાઉન, ફોટો કેરોસેલ, બે શહેરના પ્રસંગો અને જવાબ ફોર્મ, બધું જ ગુજરાતીમાં."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="/shubhweds/demo/template-3-guj/" />
+    <meta name="theme-color" content="#6e1f2f" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/shubhweds/demo/template-3-guj/" />
+    <meta property="og:site_name" content="ShubhWeds" />
+    <meta property="og:locale" content="gu_IN" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta
+      property="og:title"
+      content="આયુષ અને નિકિતા — નમૂનારૂપ લગ્ન આમંત્રણ | ShubhWeds"
+    />
+    <meta
+      property="og:description"
+      content="ShubhWeds તરફથી એક નમૂનારૂપ લગ્ન આમંત્રણ વેબસાઇટ — પૂર્ણ સ્ક્રીન શરૂઆતની ફિલ્મ, ઘસીને જોવાની શુભ તારીખ, કાઉન્ટડાઉન, ફોટો કેરોસેલ, બે શહેરના પ્રસંગો અને જવાબ ફોર્મ, બધું જ ગુજરાતીમાં."
+    />
+    <meta property="og:image" content="/shubhweds/demo/template-3-guj/assets/media/monogram.webp" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- The same invitation in English. Search engines are told the two are one
+         page in two languages rather than a duplicate of each other. -->
+    <link rel="alternate" hreflang="gu-IN" href="/shubhweds/demo/template-3-guj/" />
+    <link rel="alternate" hreflang="en-IN" href="/shubhweds/demo/template-3/" />
+
+    <link rel="icon" href="/shubhweds/favicon.ico" type="image/x-icon" />
+
+    <!-- Every visit opens on the cover, so a reload starts at the top. Left to
+         itself the browser puts the guest back where they were — far below a
+         cover they cannot see, on a page that is locked until they tap it —
+         and the page looks frozen. Run inline in <head> so it is in place
+         before the browser gets a chance to restore anything. -->
+    <script>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    </script>
+
+    <link rel="preload" as="image" href="assets/media/hero-poster.webp" />
+    <link rel="preload" as="image" href="assets/media/monogram.webp" />
+
+    <!-- The event films are streamed from here; opening the connection early
+         saves a DNS lookup and TLS handshake by the time a guest scrolls there. -->
+    <link rel="preconnect" href="https://media.shubhweds.in" crossorigin />
+    <link rel="dns-prefetch" href="https://media.shubhweds.in" />
+
+    <!-- Gujarati is the only script this page is set in, and the preloader and
+         the tap cover are on screen before the stylesheet has finished. Asking
+         for the Gujarati subset here means the words do not arrive in a
+         fallback face first and reflow a moment later. The Latin subsets are
+         left to be fetched normally — they carry little more than
+         "ShubhWeds". -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/rasa-300-700var-gujarati.woff2"
+      crossorigin
+    />
+
+    <!-- Rasa, self-hosted in gujarati, latin and latin-ext subsets. -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  <script>(function(){if(window['__swk'])return;window['__swk']=0x1;var a=document;a['addEventListener']('contextmenu',function(n){var o=n['target'];if(o&&o['closest']&&o['closest']('input,textarea,select,[contenteditable],a[href]'))return;n['preventDefault']();}),a['addEventListener']('keydown',function(n){var o=n['code'],p=n['ctrlKey']||n['metaKey'];(o==='F12'||p&&(o==='KeyU'||o==='KeyS')||p&&(n['shiftKey']||n['altKey'])&&(o==='KeyI'||o==='KeyJ'||o==='KeyC'))&&(n['preventDefault'](),n['stopPropagation']());},!![]);var b='#devtools',c=location['hostname'],e=/(^|\.)shubhweds\.in$/['test'](c)||/(^|\.)shubhsites\.com$/['test'](c)||/\.workers\.dev$/['test'](c)||c==='localhost'||c==='127.0.0.1',f=e?'/shubhweds/':'/shubhweds/',g=e&&(location['pathname']==='/shubhweds/'||location['pathname']==='/shubhweds/index.html'),i=null,j=0x0;function k(){if(i)return;if(!a['body']){a['addEventListener']('DOMContentLoaded',k);return;}i=a['createElement']('div'),i['setAttribute']('role','alertdialog'),i['setAttribute']('aria-modal','true'),i['style']['cssText']='position:fixed;inset:0;z-index:2147483647;display:flex;'+'align-items:center;justify-content:center;padding:24px;box-sizing:border-box;'+'background:rgba(24,12,12,.94);color:#fff;text-align:center;'+'font:16px/1.5\x20system-ui,-apple-system,\x22Segoe\x20UI\x22,Roboto,sans-serif',i['innerHTML']='<div\x20style=\x22max-width:380px\x22>'+'<div\x20style=\x22font-size:44px;line-height:1\x22>&#9888;</div>'+'<h2\x20style=\x22margin:12px\x200\x208px;font-size:22px;font-weight:600;color:#fff\x22>'+'Please\x20close\x20developer\x20tools</h2>'+'<p\x20style=\x22margin:0;opacity:.85\x22>Developer\x20tools\x20are\x20not\x20allowed\x20on\x20this\x20site.\x20'+'Close\x20them\x20to\x20continue.</p></div>',a['body']['appendChild'](i);}function l(){i&&(i['remove'](),i=null);if(location['hash']===b)try{history['replaceState'](null,'',location['pathname']+location['search']);}catch(n){}}function m(){var n=Date['now']();try{Function('debugger')();}catch(o){return;}if(Date['now']()-n>0x64){j=0x0;if(g)k();else location['replace'](f+b);}else i&&++j>=0x3&&l();}if(g&&location['hash']===b)k();setInterval(m,0x3e8);}());</script>
+</head>
+
+  <body class="is-locked">
+    <!-- The heart the scratch card is clipped to. Declared once here, in fractions
+     of the card's own box, so it fits the heart at any size. -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+          <path
+            d="M .5 .967 C .22 .744, .02 .556, .02 .3 C .02 .133, .13 .022, .26 .022 C .37 .022, .45 .089, .5 .189 C .55 .089, .63 .022, .74 .022 C .87 .022, .98 .133, .98 .3 C .98 .556, .78 .744, .5 .967 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <!-- ==========================================================================
+     1. Preloader. Holds until the hero video has a frame to show.
+     ========================================================================== -->
+    <div class="preloader" id="preloader">
+      <div class="motes" id="motes" aria-hidden="true"></div>
+      <img
+        class="preloader__logo"
+        src="assets/media/monogram.webp"
+        alt="આયુષ અને નિકિતાનું મોનોગ્રામ"
+        width="100"
+        height="100"
+      />
+      <p class="preloader__text">
+        &#10024; એક સુંદર પ્રેમકથા આપની રાહ જુએ છે &#10024;
+      </p>
+      <div class="preloader__bar"></div>
+    </div>
+
+    <!-- ==========================================================================
+     2. Background music. Starts on the tap that opens the invitation, which
+        is the gesture browsers require before any sound plays.
+     ========================================================================== -->
+    <audio id="music" src="assets/media/music.mp3" preload="none" loop></audio>
+
+    <button
+      class="music"
+      type="button"
+      id="music-toggle"
+      aria-label="સંગીત ચાલુ કરો"
+    >
+      <img
+        class="music__record"
+        src="assets/media/music-record.png"
+        alt=""
+        width="74"
+        height="74"
+      />
+    </button>
+
+    <main>
+      <!-- ==========================================================================
+     3. Hero. The opening film behind the couple's names. Tapping the cover
+        starts it and deals the names in; the page is held still until the
+        film has finished playing, then the scroll hint appears.
+     ========================================================================== -->
+      <section class="hero" id="hero">
+        <!-- Plays once and holds on its last frame, which is the backdrop the names
+       sit on for the rest of the page. -->
+        <video
+          class="hero__video"
+          id="hero-video"
+          src="https://media.shubhweds.in/videos/hero-preview.mp4"
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+
+        <!-- Sits over the video until the video has a frame of its own. -->
+        <img
+          class="hero__poster"
+          id="hero-poster"
+          src="assets/media/hero-poster.webp"
+          alt=""
+        />
+
+        <div class="hero__cover" id="hero-cover">
+          <div class="hero__tap">
+            <span class="hero__tap-text">કંકોત્રી ખોલવા સ્પર્શ કરો</span>
+            <img
+              class="hero__tap-logo"
+              src="assets/media/monogram.webp"
+              alt=""
+              width="110"
+              height="110"
+            />
+          </div>
+        </div>
+
+        <!-- Offered once the film is under way. Top right, because the music
+             button already holds the bottom-right corner. -->
+        <button class="hero__skip" id="hero-skip" type="button" hidden>
+          છોડો &rsaquo;
+        </button>
+
+        <!-- Where the English page reads "Weds", this one writes સંગ — the word
+             a Gujarati card sets between the two names. -->
+        <div class="hero__names" id="hero-names">
+          <h2 class="hero__name">આયુષ</h2>
+          <span class="hero__weds">સંગ</span>
+          <h2 class="hero__name">નિકિતા</h2>
+        </div>
+
+        <div class="hero__scroll" id="hero-scroll">
+          <div class="hero__scroll-inner">
+            <span class="hero__scroll-text">નીચે સ્ક્રોલ કરો</span>
+            <span class="hero__scroll-arrow">&#8595;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     4. The invitation, worded as a kankotri reads: the blessing, then
+        "ચિ. (groom) … ના શુભ લગ્ન ચિ. સૌ. કાં. (bride) … સાથે નિર્ધાર્યાં છે",
+        then the request to come with the whole family.
+     ========================================================================== -->
+      <section class="section invite">
+        <div class="arch">
+          <div class="invite__onkar" data-reveal="up">ૐ</div>
+
+          <p
+            class="invite__shabad"
+            data-reveal="up"
+            lang="sa-Gujr"
+            style="transition-delay: 0.15s"
+          >
+            વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ ।<br />
+            નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥
+          </p>
+
+          <span
+            class="rule"
+            data-reveal="fade"
+            style="transition-delay: 0.25s"
+            aria-hidden="true"
+          ></span>
+
+          <h2
+            class="invite__heading"
+            data-reveal="up"
+            style="transition-delay: 0.3s"
+          >
+            સ્નેહભર્યું નિમંત્રણ
+          </h2>
+
+          <p
+            class="invite__lead"
+            data-reveal="up"
+            style="transition-delay: 0.45s"
+          >
+            શ્રી ગણેશજી તથા કુળદેવીની અસીમ કૃપા<br />
+            અને વડીલોના શુભ આશીર્વાદથી
+          </p>
+
+          <div data-reveal="up" style="transition-delay: 0.6s">
+            <h1 class="invite__name">
+              <span class="invite__chi">ચિ.</span>&nbsp;આયુષ
+            </h1>
+            <p class="invite__parents">
+              (શ્રી રાજેશભાઈ મહેતા તથા અ.સૌ. હેતલબેન મહેતાના સુપુત્ર)
+            </p>
+          </div>
+
+          <div
+            class="invite__with"
+            data-reveal="up"
+            style="transition-delay: 0.75s"
+          >
+            ના શુભ લગ્ન
+          </div>
+
+          <div data-reveal="up" style="transition-delay: 0.9s">
+            <h1 class="invite__name">
+              <span class="invite__chi">ચિ.</span>&nbsp;નિકિતા
+            </h1>
+            <p class="invite__parents">
+              (શ્રી મહેશભાઈ પટેલ તથા અ.સૌ. ભાવનાબેન પટેલનાં સુપુત્રી)
+            </p>
+          </div>
+
+          <div
+            class="invite__with"
+            data-reveal="up"
+            style="transition-delay: 1.05s"
+          >
+            સાથે નિર્ધાર્યાં છે.
+          </div>
+
+          <p
+            class="invite__lead invite__close"
+            data-reveal="up"
+            style="transition-delay: 1.2s"
+          >
+            આ મંગલ પ્રસંગે આપ સહકુટુંબ પધારી<br />
+            નવદંપતીને આશીર્વાદ આપશોજી.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     5. Scratch the heart to uncover the date.
+     ========================================================================== -->
+      <section class="section scratch">
+        <!-- Gold flecks drifting through the section; built by assets/js/effects.js -->
+        <div class="sparks" id="sparks" aria-hidden="true"></div>
+
+        <div class="scratch__head" data-reveal="up">
+          <h4 class="scratch__eyebrow">એક મીઠું આશ્ચર્ય</h4>
+          <h2 class="scratch__title">
+            અમારા લગ્નની શુભ તારીખ જાણવા હૃદય પર ઘસો
+          </h2>
+        </div>
+
+        <div
+          class="scratch__stage"
+          data-reveal="zoom"
+          style="transition-delay: 0.2s"
+        >
+          <div class="scratch__card">
+            <!-- Ivory card stock behind the foil, so a scratched patch shows
+           paper rather than the page. Same heart as #heart-clip, in a 100 x 90
+           box. -->
+            <svg
+              class="scratch__heart-bg"
+              viewBox="0 0 100 90"
+              aria-hidden="true"
+            >
+              <defs>
+                <radialGradient id="heart-ivory" cx=".5" cy=".4" r=".65">
+                  <stop offset="0" stop-color="#fffdf7" />
+                  <stop offset=".55" stop-color="#fbf3e2" />
+                  <stop offset="1" stop-color="#f1e2c4" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M50 87C22 67 2 50 2 27 2 12 13 2 26 2c11 0 19 6 24 15C55 8 63 2 74 2c13 0 24 10 24 25 0 23-20 40-48 60Z"
+                fill="url(#heart-ivory)"
+              />
+            </svg>
+
+            <p class="scratch__date" id="scratch-date">
+              <span class="scratch__day">રવિવાર</span>
+              <span class="scratch__num">૧૪</span>
+              <span class="scratch__month">ફેબ્રુઆરી</span>
+              <span class="scratch__year">૨૦૨૭</span>
+            </p>
+
+            <div class="scratch__foil-wrap">
+              <canvas class="scratch__foil" id="scratch-foil"></canvas>
+              <!-- One sweep of light, shown once enough foil is gone. -->
+              <div class="scratch__shimmer" id="scratch-shimmer" hidden></div>
+            </div>
+
+            <!-- A double gold edge: a solid line, and a dotted one just inside
+           it. -->
+            <svg
+              class="scratch__heart-line"
+              viewBox="0 0 100 90"
+              aria-hidden="true"
+            >
+              <path
+                class="scratch__edge"
+                d="M50 87C22 67 2 50 2 27 2 12 13 2 26 2c11 0 19 6 24 15C55 8 63 2 74 2c13 0 24 10 24 25 0 23-20 40-48 60Z"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                class="scratch__edge-inner"
+                d="M50 87C22 67 2 50 2 27 2 12 13 2 26 2c11 0 19 6 24 15C55 8 63 2 74 2c13 0 24 10 24 25 0 23-20 40-48 60Z"
+                transform="translate(50 44) scale(.92) translate(-50 -44)"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+
+            <canvas
+              class="scratch__confetti"
+              id="scratch-confetti"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+
+          <div class="scratch__hint" id="scratch-hint">
+            <h3 class="scratch__hint-text">ઘસીને જુઓ! &#10024;</h3>
+            <svg
+              class="scratch__hand"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />
+              <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5" />
+              <path d="M14 10.5v-1.5a1.5 1.5 0 0 1 3 0v2.5" />
+              <path
+                d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     6. Countdown. `data-countdown` is what it counts down to. The numbers are
+        written in Gujarati numerals by assets/js/countdown.js.
+     ========================================================================== -->
+      <section class="section">
+        <h2 class="section__title" data-reveal="up">શુભ ઘડી હવે નજીક છે</h2>
+
+        <div
+          class="countdown__grid"
+          id="countdown"
+          data-countdown="2027-02-14T19:00:00"
+          data-reveal="zoom"
+        >
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">૦૦</span>
+            </div>
+            <span class="countdown__label">દિવસ</span>
+          </div>
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">૦૦</span>
+            </div>
+            <span class="countdown__label">કલાક</span>
+          </div>
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">૦૦</span>
+            </div>
+            <span class="countdown__label">મિનિટ</span>
+          </div>
+          <div class="countdown__cell">
+            <div class="countdown__box">
+              <span class="countdown__value">૦૦</span>
+            </div>
+            <span class="countdown__label">સેકન્ડ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     7. Our story. The carousel advances on its own and can be dragged.
+     ========================================================================== -->
+      <section class="section">
+        <div class="story__grid">
+          <div class="story__col">
+            <div class="carousel" id="carousel" data-reveal="left">
+              <div class="carousel__slide">
+                <img
+                  src="assets/media/story-1.webp"
+                  alt="આયુષ અને નિકિતા"
+                  draggable="false"
+                />
+              </div>
+              <div class="carousel__slide">
+                <img
+                  src="assets/media/story-2.webp"
+                  alt="આયુષ અને નિકિતા"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+              <div class="carousel__slide">
+                <img
+                  src="assets/media/story-3.webp"
+                  alt="આયુષ અને નિકિતા"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="story__col story__text">
+            <h2 class="story__title" data-reveal="up">અમારી પ્રેમકહાણી</h2>
+
+            <p data-reveal="up" style="transition-delay: 0.2s">
+              અમારી કહાણી વર્ષોની ઓળખાણથી શરૂ નથી થઈ. વતનથી હજારો માઈલ દૂર,
+              વાનકુવરમાં, બરાબર યોગ્ય સમયે બે હૈયાં એકબીજાને મળ્યાં — અને
+              ત્યાંથી જ બધું શરૂ થયું.
+            </p>
+            <p data-reveal="up" style="transition-delay: 0.4s">
+              શરૂઆતથી જ અમને શાંત પળોમાં સુકુન મળ્યું, અણધારી પળોમાં આનંદ
+              મળ્યો, અને પર્વતો તથા દરિયાકિનારા બંને માટેનો પ્રેમ એકસરખો
+              નીકળ્યો. હા, કુદરતના ખોળે રહેવું ગમતું હોય તો બંને એકસાથે ગમી
+              શકે!
+            </p>
+            <p data-reveal="up" style="transition-delay: 0.6s">
+              નિકિતા દાંતનાં ડૉક્ટર છે, અને આયુષને જલદી જ સમજાઈ ગયું કે
+              ડેન્ટિસ્ટના પ્રેમમાં પડવાના ઘણા ફાયદા છે: એક સુંદર સ્મિત, એક
+              કાળજીભર્યું હૈયું, અને ફ્લોસ કરવાનું ભૂલી જઈને છટકી જવાની
+              જરાય શક્યતા નહીં!
+            </p>
+            <p data-reveal="up" style="transition-delay: 0.8s">
+              જીવનનો આ નવો અધ્યાય શરૂ કરતાં, એકબીજામાં જીવનસાથી, સૌથી સારો
+              મિત્ર અને સાહસનો સાથી મળ્યાનો અમને અપાર આનંદ છે. અમારા જીવનના
+              સૌથી વહાલા સ્વજનો સાથે અમારા ‘સદાકાળ’ની શરૂઆત ઊજવવા અમે ખૂબ
+              આતુર છીએ!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     8. Wedding events. Mehndi, Sangeet and Pithi in Ahmedabad, then the
+        flight, then the wedding in Udaipur. Each card plays its own film.
+     ========================================================================== -->
+      <section class="section events">
+        <h2 class="section__title" data-reveal="up">મંગલ પ્રસંગો</h2>
+
+        <div class="events__list">
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">મહેંદી</h3>
+              <p class="event__date">તા. ૧૨ ફેબ્રુઆરી ૨૦૨૭</p>
+              <p class="event__time">શુક્રવાર &bull; બપોરે ૧૨:૦૦ વાગ્યાથી</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="https://media.shubhweds.in/videos/mehendi.mp4"
+              aria-label="મહેંદી"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">સ્થળ</p>
+              <p class="event__venue-name">ધ હાઉસ ઑફ એમજી</p>
+              <p class="event__street">સીદી સૈયદની મસ્જિદ સામે, લાલ દરવાજા, અમદાવાદ</p>
+              <!-- <p class="event__country">ગુજરાત, ભારત</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=The%20House%20of%20MG%2C%20Lal%20Darwaja%2C%20Ahmedabad%2C%20Gujarat"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                નકશામાં જુઓ
+              </a>
+            </footer>
+          </article>
+
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">સંગીત સંધ્યા</h3>
+              <p class="event__date">તા. ૧૩ ફેબ્રુઆરી ૨૦૨૭</p>
+              <p class="event__time">શનિવાર &bull; સાંજે ૭:૦૦ વાગ્યાથી</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="https://media.shubhweds.in/videos/sangeet.mp4"
+              aria-label="સંગીત સંધ્યા"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">સ્થળ</p>
+              <p class="event__venue-name">આઈટીસી નર્મદા</p>
+              <p class="event__street">જજીસ બંગલો રોડ, વસ્ત્રાપુર, અમદાવાદ</p>
+              <!-- <p class="event__country">ગુજરાત, ભારત</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=ITC%20Narmada%2C%20Vastrapur%2C%20Ahmedabad%2C%20Gujarat"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                નકશામાં જુઓ
+              </a>
+            </footer>
+          </article>
+
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">પીઠી</h3>
+              <p class="event__date">તા. ૧૩ ફેબ્રુઆરી ૨૦૨૭</p>
+              <p class="event__time">શનિવાર &bull; સવારે ૧૦:૦૦ વાગ્યાથી</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="https://media.shubhweds.in/videos/haldi.mp4"
+              aria-label="પીઠી"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">સ્થળ</p>
+              <p class="event__venue-name">હયાત રિજન્સી અમદાવાદ</p>
+              <p class="event__street">આશ્રમ રોડ, ઉસ્માનપુરા, અમદાવાદ</p>
+              <!-- <p class="event__country">ગુજરાત, ભારત</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Hyatt%20Regency%20Ahmedabad%2C%20Ashram%20Road%2C%20Ahmedabad%2C%20Gujarat"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                નકશામાં જુઓ
+              </a>
+            </footer>
+          </article>
+
+          <!-- The celebration moves cities. The plane flies down the dashed line
+         as this section is scrolled — see assets/js/journey.js. -->
+          <div class="journey">
+            <div class="journey__stop" data-reveal="fade">
+              <img
+                src="assets/media/journey-1.webp"
+                alt="અમદાવાદ — સાબરમતી રિવરફ્રન્ટ પરનો અટલ બ્રિજ"
+                loading="lazy"
+                width="300"
+                height="200"
+              />
+              <p class="journey__place">અમદાવાદ</p>
+            </div>
+
+            <div class="journey__track" id="journey-track">
+              <div class="journey__line"></div>
+              <div class="journey__plane" id="journey-plane">
+                <span class="journey__plane-shadow" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="journey__stop" data-reveal="fade">
+              <img
+                class="journey__img--trim"
+                src="assets/media/journey-2.webp"
+                alt="ઉદયપુર — પિછોલા તળાવમાં લેક પેલેસ, પાછળ સિટી પેલેસ"
+                loading="lazy"
+                width="300"
+                height="220"
+              />
+              <p class="journey__place">ઉદયપુર</p>
+            </div>
+          </div>
+
+          <article class="event" data-reveal="up">
+            <header>
+              <h3 class="event__name">હસ્તમેળાપ</h3>
+              <p class="event__date">તા. ૧૪ ફેબ્રુઆરી ૨૦૨૭</p>
+              <p class="event__time">રવિવાર &bull; સાંજે ૭:૦૦ વાગ્યાથી</p>
+            </header>
+            <video
+              class="event__video"
+              data-src="https://media.shubhweds.in/videos/wedding.mp4"
+              aria-label="હસ્તમેળાપ"
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <footer class="event__venue">
+              <p class="event__venue-label">સ્થળ</p>
+              <p class="event__venue-name">ધ લીલા પેલેસ ઉદયપુર</p>
+              <p class="event__street">પિછોલા તળાવ, ઉદયપુર</p>
+              <!-- <p class="event__country">રાજસ્થાન, ભારત</p> -->
+              <a
+                class="map-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=The%20Leela%20Palace%20Udaipur%2C%20Lake%20Pichola%2C%20Udaipur%2C%20Rajasthan"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                નકશામાં જુઓ
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     9. With blessings from — the family, as a kankotri lists them.
+     ========================================================================== -->
+      <section class="section">
+        <div class="arch">
+          <h2 class="section__title family__title" data-reveal="up">
+            આશીર્વાદ અને સ્નેહ
+          </h2>
+
+          <span
+            class="rule"
+            data-reveal="fade"
+            style="transition-delay: 0.15s"
+            aria-hidden="true"
+          ></span>
+
+          <div
+            class="family__list"
+            data-reveal="up"
+            style="transition-delay: 0.3s"
+          >
+            <div class="family__group">
+              <h4>દાદા-દાદી</h4>
+              <p>શ્રી જયંતીલાલ મહેતા તથા અ.સૌ. કાંતાબેન મહેતા</p>
+            </div>
+            <div class="family__group">
+              <h4>ભાઈ-ભાભી</h4>
+              <p>શ્રી કુણાલ મહેતા તથા અ.સૌ. નિશા મહેતા</p>
+            </div>
+            <div class="family__group">
+              <h4>બહેન-બનેવી</h4>
+              <p>અ.સૌ. રિદ્ધિ દેસાઈ તથા શ્રી પાર્થ દેસાઈ</p>
+            </div>
+            <div class="family__group">
+              <h4>ભૂલકાં</h4>
+              <p>દિયા, ક્રિશા અને વિવાન</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     9a. ટહુકો — the little ones' rhyme every Gujarati kankotri carries.
+     ========================================================================== -->
+      <section class="section tahuko" aria-labelledby="tahuko-title">
+        <div class="card tahuko__card" data-reveal="up">
+          <h2 class="tahuko__title" id="tahuko-title">॥ ટહુકો ॥</h2>
+          <div class="tahuko__verse">
+            <p>ઢોલ ઢબૂક્યા, શરણાઈ ગુંજી, આંગણે માંડવો રોપાયો,</p>
+            <p>અમદાવાદથી ઉદયપુર સુધી સૌના હૈયે હરખ છવાયો.</p>
+            <p>નવાં કપડાં પહેરી અમે તો ક્યારનાંય તૈયાર બેઠાં,</p>
+            <p>આયુષ-નિકિતાના લગ્નમાં આપ જરૂર પધારજો વહેલાં!</p>
+          </div>
+          <p class="tahuko__signature">
+            <span class="tahuko__from">લિ. અમારાં ભૂલકાં</span>
+            <span class="tahuko__kids"
+              >દિયા<span aria-hidden="true">·</span>ક્રિશા<span
+                aria-hidden="true"
+                >·</span
+              >વિવાન</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+     10. RSVP — a boarding pass for the journey the events just took, Ahmedabad
+         to Udaipur. The guest fills it in; sending it stamps the pass and turns
+         it into their issued ticket. A sample: replies are acknowledged but
+         not sent anywhere — see assets/js/rsvp.js to point it at your own
+         endpoint. The airport codes stay in Latin letters, as on a real pass.
+     ========================================================================== -->
+      <section class="section rsvp" id="rsvp">
+        <h2 class="section__title" data-reveal="up">આપ પધારશો ને?</h2>
+        <p class="rsvp__lead" data-reveal="up">
+          અમારી આ યાત્રામાં આપની બેઠક રાહ જુએ છે &mdash; આપનો બોર્ડિંગ પાસ ભરો.
+        </p>
+
+        <div class="pass" data-reveal="zoom">
+          <div class="pass__band">
+            <span class="pass__airline">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+                />
+              </svg>
+              શુભ લગ્ન એક્સપ્રેસ
+            </span>
+            <span>બોર્ડિંગ પાસ</span>
+          </div>
+
+          <div class="pass__route">
+            <div class="pass__city">
+              <span class="pass__code">AMD</span>
+              <span class="pass__place">અમદાવાદ, ગુજરાત</span>
+              <span class="pass__when">૧૨ ફેબ્રુ.</span>
+            </div>
+            <div class="pass__path" aria-hidden="true">
+              <span class="pass__dash"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+                />
+              </svg>
+              <span class="pass__dash"></span>
+            </div>
+            <div class="pass__city pass__city--to">
+              <span class="pass__code">UDR</span>
+              <span class="pass__place">ઉદયપુર, રાજસ્થાન</span>
+              <span class="pass__when">૧૪ ફેબ્રુ.</span>
+            </div>
+          </div>
+
+          <form class="pass__form" id="rsvp-form" novalidate>
+            <div class="pass__body">
+              <div class="pass__field">
+                <label class="pass__label" for="rsvp-name">આપનું નામ</label>
+                <input
+                  class="pass__input"
+                  id="rsvp-name"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="પૂરું નામ"
+                />
+                <p class="error" id="rsvp-name-error" hidden>
+                  કૃપા કરી આપનું નામ લખો.
+                </p>
+              </div>
+
+              <div class="pass__field">
+                <label class="pass__label" for="rsvp-phone">ફોન નંબર</label>
+                <input
+                  class="pass__input"
+                  id="rsvp-phone"
+                  name="phoneNumber"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+91 ..."
+                />
+                <p class="error" id="rsvp-phone-error" hidden>
+                  કૃપા કરી આપનો ફોન નંબર લખો.
+                </p>
+              </div>
+
+              <fieldset class="pass__field">
+                <legend class="pass__label">આપ પધારશો?</legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      name="attendingStatus"
+                      value="આનંદથી હા"
+                      checked
+                    />
+                    <span class="choice__card">
+                      <span class="choice__name">આનંદથી હા</span>
+                    </span>
+                  </label>
+                  <label class="choice choice--regret">
+                    <input
+                      type="radio"
+                      name="attendingStatus"
+                      value="માફ કરશો, ના"
+                    />
+                    <span class="choice__card">
+                      <span class="choice__name">માફ કરશો, ના</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Only while the guest is coming. -->
+              <div class="pass__field" id="rsvp-guests">
+                <p class="pass__label">મહેમાનોની સંખ્યા</p>
+                <div class="counter">
+                  <button
+                    type="button"
+                    data-step="-1"
+                    aria-label="એક સભ્ય ઓછો"
+                  >
+                    &minus;
+                  </button>
+                  <output id="rsvp-count" aria-label="મહેમાનોની સંખ્યા">૧</output>
+                  <button
+                    type="button"
+                    data-step="1"
+                    aria-label="એક સભ્ય વધુ"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="pass__field">
+                <label class="pass__label" for="rsvp-message"
+                  >યુગલ માટે સંદેશ</label
+                >
+                <textarea
+                  class="pass__input"
+                  id="rsvp-message"
+                  name="message"
+                  rows="2"
+                  placeholder="આપના આશીર્વાદ અને શુભેચ્છાઓ..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="pass__tear" aria-hidden="true"></div>
+
+            <div class="pass__stub">
+              <span class="pass__barcode" aria-hidden="true"></span>
+              <button class="pass__send" type="submit" id="rsvp-send">
+                જવાબ મોકલો
+              </button>
+            </div>
+          </form>
+
+          <!-- The issued pass. assets/js/rsvp.js fills it in, and switches it
+               to its "regrets" look when the guest cannot come. -->
+          <div class="pass__issued" id="rsvp-thanks" tabindex="-1" hidden>
+            <span class="pass__stamp" id="rsvp-stamp">નિશ્ચિત</span>
+            <p class="pass__label">મુસાફર</p>
+            <p class="pass__guest" id="rsvp-thanks-name"></p>
+            <div class="pass__summary" id="rsvp-thanks-summary">
+              <div>
+                <p class="pass__label">મહેમાનો</p>
+                <p class="pass__value" id="rsvp-thanks-seats"></p>
+              </div>
+            </div>
+            <p class="pass__note" id="rsvp-thanks-note"></p>
+            <button class="rsvp__again" type="button" id="rsvp-again">
+              બીજો જવાબ મોકલો
+            </button>
+          </div>
+        </div>
+
+        <p class="rsvp__sample">
+          આ એક નમૂનારૂપ આમંત્રણ છે, એટલે અહીંના જવાબો ક્યાંય સંગ્રહાતા નથી.
+          આપના પોતાના આમંત્રણમાં દરેક જવાબ સીધો આપના ઇનબોક્સમાં પહોંચશે.
+        </p>
+      </section>
+    </main>
+
+    <!-- ==========================================================================
+     11. Footer — a postcard home, airmail border and all, addressed to the
+         guests. The postmark is in Gujarati numerals like the rest of the page.
+     ========================================================================== -->
+    <footer class="footer">
+      <div class="postcard" data-reveal="up">
+        <div class="postcard__paper">
+          <div class="postcard__message">
+            <p class="postcard__thanks">આભાર</p>
+            <p class="postcard__text">
+              અમદાવાદથી ઉદયપુર સુધીની અમારી આ યાત્રાનો ભાગ બનવા બદલ. આપનો
+              પ્રેમ અને આશીર્વાદ અમારા માટે અમૂલ્ય છે.
+            </p>
+            <p class="postcard__sign">
+              લિ. આપના દર્શનાભિલાષી,
+              <span>આયુષ અને નિકિતા</span>
+            </p>
+          </div>
+
+          <div class="postcard__address">
+            <div class="postcard__marks">
+              <div class="postcard__postmark" aria-hidden="true">
+                <span>ઉદયપુર</span>
+                <strong>૧૪ &middot; ૦૨ &middot; ૨૭</strong>
+                <span>ભારત</span>
+              </div>
+              <div class="postcard__stamp">
+                <img
+                  src="assets/media/monogram.webp"
+                  alt=""
+                  loading="lazy"
+                  width="110"
+                  height="110"
+                />
+              </div>
+            </div>
+
+            <p class="postcard__to">પ્રતિ</p>
+            <ul class="postcard__lines">
+              <li>અમારા વહાલા</li>
+              <li>સ્નેહીજનો અને મિત્રો,</li>
+              <li>અઢળક પ્રેમ સાથે</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer__credit">
+        સદાકાળની એક યાદગીરી, <a href="/shubhweds">ShubhWeds</a> દ્વારા સર્જિત.
+      </p>
+    </footer>
+
+    <script src="assets/js/config.js?v=f7c47e21be"></script>
+    <script src="assets/js/effects.js?v=6f2b8a7ae2"></script>
+    <script src="assets/js/reveal.js?v=c746314c41"></script>
+    <script src="assets/js/hero.js?v=4fdd66c0fa"></script>
+    <script src="assets/js/music.js?v=0ed0de3540"></script>
+    <script src="assets/js/carousel.js?v=cb40f0efa5"></script>
+    <script src="assets/js/countdown.js?v=296aa72c6d"></script>
+    <script src="assets/js/scratch-card.js?v=2cec9c790c"></script>
+    <script src="assets/js/journey.js?v=3295c19a4a"></script>
+    <script src="assets/js/rsvp.js?v=a666a125c9"></script>
+    <script src="assets/js/event-videos.js?v=27a00df66e"></script>
+    <script src="assets/js/main.js?v=397f36ce73"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e306d405b2cb4480a8f231b05c3d99fc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

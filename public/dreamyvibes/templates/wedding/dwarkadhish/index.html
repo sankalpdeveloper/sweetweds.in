@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madhav &amp; Radhika · 12 February 2027</title>
+<meta name="description" content="You are invited to the wedding of Madhav and Radhika in Dwarka, Gujarat.">
+<meta name="theme-color" content="#06302F">
+<!-- the DreamyVibes logo in the browser tab, the same on every page of the site -->
+<link rel="icon" href="/dreamyvibes/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/dreamyvibes/assets/brand/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/dreamyvibes/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/dreamyvibes/assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Great+Vibes&amp;family=Marcellus&amp;family=Noto+Serif+Gujarati:wght@500;600&amp;display=swap" rel="stylesheet">
+<link fetchpriority="high" rel="preload" as="image" href="media/film-first.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main>
+
+<!-- ===== Opening film: tap the teal curtains, they part on Shri Krishna at a palace window above
+     Dwarka; the details are written in the open sky while the film is still playing. ===== -->
+<section class="film" id="home" aria-label="Opening">
+  <div class="film__pin">
+    <div class="film__stage" id="stage">
+      <img fetchpriority="high" class="film__still film__still--first" src="media/film-first.webp" alt="" decoding="async">
+      <video class="film__video" id="film" muted playsinline preload="auto" poster="media/film-first.webp" aria-hidden="true" tabindex="-1">
+        <source src="media/film.mp4" type="video/mp4">
+        <source src="media/film.webm" type="video/webm">
+      </video>
+      <img fetchpriority="low" class="film__still film__still--last" id="still-last" src="media/film-last.webp" alt="Shri Krishna, a peacock feather in his crown, stands at a carved palace window looking out over the sea to the temples of Dwarka" decoding="async">
+
+      <div class="film__details" id="details">
+        <p class="fd fd--blessing" lang="gu" data-text="blessing"></p>
+        <h1 class="fd fd--name" id="name-a"></h1>
+        <p class="fd fd--rel" id="rel-a"></p>
+        <p class="fd fd--parents" id="parents-a"></p>
+        <p class="fd fd--amp"><span>&amp;</span></p>
+        <h1 class="fd fd--name" id="name-b"></h1>
+        <p class="fd fd--rel" id="rel-b"></p>
+        <p class="fd fd--parents" id="parents-b"></p>
+      </div>
+    </div>
+
+    <div class="film__gate" id="gate">
+      <button class="film__tap" type="button" id="open" aria-label="Open the invitation">
+        <span class="film__ring" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <button class="film__skip" type="button" id="skip">Skip</button>
+  </div>
+</section>
+
+<!-- ===== The golden palace niche (media/niche.webp, 941 × 1731): the blessing, the invitation and
+     the two families. Everything is filled in from content.js by script.js; a line with nothing to
+     show is hidden. ===== -->
+<section class="niche" id="invitation" aria-label="The invitation">
+  <div class="niche__frame">
+    <img loading="lazy" fetchpriority="low" class="niche__art" src="media/niche.webp" alt="" width="941" height="1731" decoding="async">
+    <div class="niche__in">
+      <!-- 3. Traditional blessings and formal invitation -->
+      <div class="part" id="kankotri">
+        <p class="n-blessing" lang="gu" data-text="kankotri.blessing"></p>
+        <h2 class="n-heading" lang="gu" data-text="kankotri.heading"></h2>
+        <p class="n-to" id="to" hidden></p>
+        <p class="n-text" data-text="kankotri.text"></p>
+      </div>
+      <!-- a fine gold rule with the eye of Krishna's peacock feather -->
+      <svg class="part n-rule" id="niche-rule" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><g id="feather-rule">
+        <path d="M6 13H96M144 13H234" stroke="#A87628" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="102" cy="13" r="1.7" fill="#A87628"/dreamyvibes/><circle cx="138" cy="13" r="1.7" fill="#A87628"/>
+        <path d="M120 1C129 6 131 14 127 20Q124 25 120 25Q116 25 113 20C109 14 111 6 120 1Z" fill="#B98A35"/>
+        <path d="M120 5.2C126.4 9 127.6 14.6 125 19Q123 22.6 120 22.6Q117 22.6 115 19C112.400 14.6 113.6 9 120 5.2Z" fill="#14746C"/>
+        <ellipse cx="120" cy="16.3" rx="3.7" ry="4.5" fill="#1E9FB5"/dreamyvibes/><path d="M120 12.6q3.1 2.500 2.200 5.700q-.8 1.700-2.200.6q-1.400 1.100-2.200-.6q-.9-3.200 2.200-5.700z" fill="#1B2E6B"/>
+      </g></svg>
+      <!-- 4. The families: built by script.js from families in content.js -->
+      <div class="part" id="niche-families"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Save the date (media/save-the-date.webp, 887 × 1774; its arch and frames are part of
+     the picture).
+     The golden rail along its top is the ledge the niche's lamps stand on. Every word and number is
+     real text, placed by style.css. ===== -->
+<section class="std" id="save-the-date" aria-label="Save the date">
+  <div class="std__frame">
+    <img loading="lazy" fetchpriority="low" class="std__art" src="media/save-the-date.webp" alt="" width="887" height="1774" decoding="async">
+    <div class="std__box std__box--date">
+      <div class="part">
+        <p class="std__blessing" lang="gu" data-text="saveTheDate.blessing"></p>
+        <h2 class="std__title" data-text="saveTheDate.title"></h2>
+      </div>
+      <svg class="part std__rule" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><use href="#feather-rule"/></svg>
+      <div class="part">
+        <p class="std__day" id="std-day"></p>
+        <p class="std__date" id="std-date"></p>
+        <p class="std__city" id="std-city"></p>
+      </div>
+    </div>
+    <div class="std__box std__box--time part"><p class="std__time" id="std-time"></p></div>
+    <div class="part" id="cd" role="timer" aria-label="Time left until the wedding">
+      <div class="std__box std__unit std__unit--1"><span class="std__num" data-cd="d">00</span><span class="std__lab">Days</span></div>
+      <div class="std__box std__unit std__unit--2"><span class="std__num" data-cd="h">00</span><span class="std__lab">Hours</span></div>
+      <div class="std__box std__unit std__unit--3"><span class="std__num" data-cd="m">00</span><span class="std__lab">Minutes</span></div>
+      <div class="std__box std__unit std__unit--4"><span class="std__num" data-cd="s">00</span><span class="std__lab">Seconds</span></div>
+    </div>
+    <div class="std__box std__box--line part">
+      <p class="std__line" id="std-line" data-text="saveTheDate.line"></p>
+      <p class="std__line" id="cd-done" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The celebrations begin (media/hindola.webp, 941 × 1672): a bride and groom on a golden
+     hindola. The heading is in the open parchment above them, the welcome under the swing between
+     the two lamps, and the days of the celebrations in the arch at its foot. Every word is real
+     text, placed by style.css; a box with nothing to show is hidden. ===== -->
+<section class="cel" id="celebrations" aria-label="The celebrations">
+  <div class="cel__frame">
+    <img loading="lazy" fetchpriority="low" class="cel__art" src="media/hindola.webp" alt="A bride and groom sit close together on a golden hindola hung with flowers and peacock feathers" width="941" height="1672" decoding="async">
+    <div class="cel__box cel__box--head part" data-fit>
+      <p class="cel__blessing" lang="gu" data-text="celebrations.blessing"></p>
+      <h2 class="cel__title" data-text="celebrations.title"></h2>
+    </div>
+    <div class="cel__box cel__box--text part" data-fit>
+      <p class="cel__text" data-text="celebrations.text"></p>
+    </div>
+    <div class="cel__box cel__box--days part" data-fit>
+      <p class="cel__span" data-text="celebrations.span"></p>
+      <p class="cel__dates" data-text="celebrations.dates"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Each ceremony, in date order, in its own golden temple card (media/event-card-*.webp: the
+     frame's crest, its plain sides and its foot, so the card grows with a ceremony's words without
+     stretching a carving). Built by script.js from events in content.js. ===== -->
+<section class="evs" id="ceremonies" aria-labelledby="ceremonies-title">
+  <h2 class="sr-only" id="ceremonies-title">The ceremonies</h2>
+  <div id="ceremony-list"></div>
+</section>
+
+<!-- the album and RSVP share one sheet of parchment, so it runs on from one to the other -->
+<div class="papers">
+
+<!-- ===== The couple's photographs, on the cards' parchment (media/parchment.webp): one at a time in
+     a golden arch, the ones on either side peeking in. Swipe, or the arrows on a computer. Built by
+     script.js from gallery in content.js. ===== -->
+<section class="paper alb" id="album" aria-labelledby="album-title">
+  <!-- the end of the ceremonies: the flowered arch from the foot of the hindola page, upside down,
+       on its own (media/events-foot.webp, 941 × 310, transparent around it) -->
+  <img class="alb__arch" src="media/events-foot.webp" alt="" width="941" height="310" loading="lazy" decoding="async">
+  <div class="part">
+    <p class="paper__kicker" data-text="album.kicker"></p>
+    <h2 class="paper__title" id="album-title" data-text="album.title"></h2>
+  </div>
+  <svg class="part paper__rule" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><use href="#feather-rule"/></svg>
+  <div class="alb__view part">
+    <div class="alb__track" id="album-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="The couple's photographs"></div>
+    <button class="alb__nav alb__nav--prev" type="button" id="album-prev" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+    <button class="alb__nav alb__nav--next" type="button" id="album-next" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="part">
+    <p class="alb__caption" id="album-caption"></p>
+    <p class="alb__hint" id="album-hint" data-text="album.hint"></p>
+  </div>
+</section>
+
+<!-- ===== RSVP, on the same parchment. Replies go through the shared RSVP client
+     (assets/lib/rsvp-client.js) to rsvp.endpoint in content.js. ===== -->
+<section class="paper rsv" id="rsvp" aria-labelledby="rsvp-title">
+  <div id="rsvp-form-wrap">
+    <div class="part">
+      <p class="paper__kicker" id="rsvp-by"></p>
+      <h2 class="paper__title" id="rsvp-title" data-text="rsvp.title"></h2>
+    </div>
+    <div class="rsv__card part">
+      <svg class="rsv__crest" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><use href="#feather-rule"/></svg>
+      <p class="rsv__line" data-text="rsvp.line"></p>
+      <form class="rsv__form" id="rsvp-form" novalidate>
+        <label class="rsv__field">
+          <span class="rsv__label">Your name</span>
+          <input class="rsv__input" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Full name">
+        </label>
+        <fieldset class="rsv__field">
+          <legend class="rsv__label">Will you be there?</legend>
+          <div class="rsv__seg">
+            <label class="rsv__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+            <label class="rsv__opt"><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
+          </div>
+        </fieldset>
+        <div id="form-yes">
+          <div class="rsv__field">
+            <span class="rsv__label" id="guests-label">Number of guests</span>
+            <div class="rsv__stepper" role="group" aria-labelledby="guests-label">
+              <button type="button" class="rsv__step" data-step="-1" aria-label="One fewer guest">−</button>
+              <span class="rsv__count" id="guests-val" aria-live="polite">1</span>
+              <button type="button" class="rsv__step" data-step="1" aria-label="One more guest">+</button>
+              <input type="hidden" name="guests" value="1">
+            </div>
+          </div>
+          <fieldset class="rsv__field" id="rsvp-events">
+            <legend class="rsv__label">Which ceremonies will you join?</legend>
+            <div class="rsv__chips" id="chips"></div>
+          </fieldset>
+        </div>
+        <label class="rsv__field">
+          <span class="rsv__label">A message for us <em>(optional)</em></span>
+          <textarea class="rsv__input" name="message" rows="4" maxlength="1000" placeholder="Your blessings &amp; wishes…"></textarea>
+        </label>
+        <p class="rsv__error" id="rsvp-error" role="alert"></p>
+        <button class="rsv__send" type="submit">Send RSVP</button>
+      </form>
+    </div>
+  </div>
+  <div class="rsv__card" id="rsvp-sending" role="status" hidden>
+    <p class="rsv__line">Sending your reply…</p>
+  </div>
+  <div class="rsv__check" id="rsvp-turnstile"></div>
+  <div class="rsv__card rsv__done" id="rsvp-done" hidden tabindex="-1">
+    <h2 class="paper__title rsv__thanks" id="rsvp-thanks"></h2>
+    <svg class="paper__rule" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><use href="#feather-rule"/></svg>
+    <p class="rsv__line" id="rsvp-note"></p>
+    <button class="rsv__send" type="button" id="rsvp-edit">Change my reply</button>
+    <button class="rsv__link" type="button" id="rsvp-copy" hidden>Copy a link to change it from another phone</button>
+  </div>
+</section>
+
+<!-- ===== The ending: a palace garden above Dwarka at sunset, with peacocks on its path
+     (media/ending.webp, 939 × 1674), its sky fading in from the parchment. The thank-you is written
+     in the open sky between its two pavilions, and the page ends on the picture. ===== -->
+<footer class="paper end" id="thanks">
+  <div class="end__words">
+    <h2 class="paper__title" data-text="closing.heading"></h2>
+    <p class="end__text" data-text="closing.text"></p>
+    <p class="end__families" data-text="closing.families"></p>
+    <p class="end__when" id="end-when"></p>
+    <p class="end__when" id="end-city"></p>
+    <p class="end__made">Your dream comes true with<br><a href="../../../index.html">dreamyvibes.in</a></p>
+  </div>
+  <img class="end__scene" src="media/ending.webp" alt="A palace garden at sunset above the sea and the temples of Dwarka, two peacocks on its painted marble path between flowering pavilions" width="939" height="1674" loading="lazy" decoding="async">
+</footer>
+
+</div>
+
+</main>
+
+<!-- pause or play the song (shown once the curtains are tapped; script.js, from music in content.js).
+     The conch fills with gold, from its tip up, as the guest scrolls down the page. -->
+<button class="music" id="music-btn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+  <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="shankh" transform="rotate(28 26 27)">
+        <path d="M26.2 4.6C27.6 4.6 28.6 6 29 7.6L31 8.3C32 8.7 32.6 9.6 32.8 10.8L35.2 11.9C36.6 12.6 37.4 14 37.6 15.6C39.6 17.6 40.9 20.4 41.6 23.6C42.6 28.4 41.6 33.2 38.4 36.6C35.6 39.4 32 41.6 29.6 45.4L27.6 48.6C27 49.6 25.6 49.5 25.3 48.4C24.4 44.6 22.2 41.6 19.2 38.6C15.4 34.8 13 30.6 13.2 25.4C13.4 20.6 15.6 16.6 18.4 14.4C18.6 12.8 19.4 11.6 20.8 10.9L22.6 10.1C22.8 8.8 23.4 7.8 24.4 7.4C24.8 5.8 25.4 4.6 26.2 4.6Z"/>
+      </g>
+      <linearGradient id="shankh-gold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#A8752A"/dreamyvibes/><stop offset=".55" stop-color="#E2B85C"/dreamyvibes/><stop offset="1" stop-color="#FBE7B0"/></linearGradient>
+      <!-- the gold rises from the conch's lowest point (row 49) to its highest (row 5) -->
+      <clipPath id="shankh-clip"><rect id="music-fill" x="0" y="49" width="52" height="0"/></clipPath>
+    </defs>
+    <use class="music__base" href="#shankh"/>
+    <use class="music__fill" href="#shankh" clip-path="url(#shankh-clip)"/>
+    <g class="music__lines" transform="rotate(28 26 27)">
+      <path d="M24.4 7.4Q26.6 8.6 29 7.6M22.6 10.1Q26.8 11.9 32.8 10.8M18.4 14.4Q27 18.4 37.6 15.6M37.6 15.6C35.6 22 35.2 30 36.6 36.4M16.2 22.4Q22 25.6 29.6 24.2M15.4 30.4Q20.6 33 26.4 32.2"/>
+    </g>
+  </svg>
+</button>
+
+<script src="content.js"></script>
+<script src="../../../assets/lib/dv.js"></script>
+<script src="../../../assets/lib/rsvp-client.js"></script>
+<!-- smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt) -->
+<script src="../../../assets/lib/vendor/lenis.min.js"></script>
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

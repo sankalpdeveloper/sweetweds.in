@@ -1,0 +1,474 @@
+/* Dwarkadhish – peacock teal and antique gold on a soft morning sky.
+   The opening film, a golden palace niche with the invitation, save the date, then the celebrations
+   on a golden hindola.
+   Motion follows the house rules in README.md: transform and opacity only, nothing animating
+   carries a filter or clip-path. */
+
+:root {
+  /* the top edge of the ceremony cards' parchment, left to right (media/event-card-top.webp, rows 0-8):
+     the hindola page fades into it, and the first card fades in from it, so the two pages meet with no line */
+  --card-edge: linear-gradient(90deg, #FACC84 6%, #FCD28E 19%, #FCD492 31%, #FDD696 44%, #FDD99B 56%, #FDD99C 69%, #FDD591 81%, #FDD48E 94%);
+  --teal: #0B4B49;          /* the velvet curtains */
+  --teal-deep: #06302F;
+  --gold: #C99B4A;
+  --gold-light: #F4DFA6;
+  --bronze: #6A431A;        /* small words on the sky: dark enough to read easily */
+  --cream: #FBF1E2;
+
+  --f-display: 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --f-gujarati: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+
+  --ease: cubic-bezier(.22, .8, .24, 1);
+
+  /* everything after the film is one column: the whole screen on phones, as wide as the film's
+     picture on wide screens, between folds of teal velvet */
+  --fw: 100%;
+  --folds:
+    linear-gradient(90deg, rgba(1, 20, 20, .7), transparent 30%, transparent 70%, rgba(1, 20, 20, .7)),
+    repeating-linear-gradient(90deg, #052B2A 0, #0E5552 34px, #083E3C 58px, #052B2A 92px);
+}
+@media (min-aspect-ratio: 3/4) {
+  :root { --fw: max(56.25svh, 400px); }
+  main { background: var(--folds); }
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }   /* no blue flash on a tap */
+/* pictures and the film are never picked up, selected or offered to save by a tap or a long press */
+img, video, svg { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.film__stage, .film__stage * { pointer-events: none; }
+.film { user-select: none; -webkit-user-select: none; }
+html { -webkit-text-size-adjust: 100%; background: var(--teal-deep); }
+html.is-locked, html.is-locked body { overflow: hidden; }
+body { margin: 0; background: var(--teal-deep); color: var(--teal); font: 600 1.12rem/1.6 var(--f-serif); overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus:not(:focus-visible) { outline: none; }
+/* Lenis (smooth mouse-wheel scrolling, script.js) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+[hidden] { display: none !important; }
+
+/* =====================================================================
+   The opening film
+   ===================================================================== */
+.film { position: relative; height: 100svh; }
+/* on wide screens the picture stands whole between folds of the same teal velvet */
+.film__pin {
+  position: relative; height: 100svh; overflow: hidden;
+  background: var(--folds);
+}
+
+/* the 9:16 picture: script.js sizes and places it (cover on phones, whole on wide screens).
+   It is centred here by CSS until then, so the curtains never show off-centre while scripts load */
+.film__stage {
+  position: absolute; left: 50%; top: 0;
+  height: 100svh; aspect-ratio: 9 / 16;
+  container-type: size;
+  background: var(--teal-deep);
+  translate: -50% 0;
+}
+@media (max-aspect-ratio: 3/4) {
+  .film__stage { width: max(100vw, 56.25svh); height: auto; top: 50%; translate: -50% -50%; }
+}
+@media (min-aspect-ratio: 3/4) {
+  .film__stage { box-shadow: 0 0 0 1px rgba(201, 155, 74, .6), 0 0 60px rgba(0, 0, 0, .55); }
+}
+/* on tall phones the view drifts to Shri Krishna while the curtains open and the camera moves in
+   (--drift, script.js), so the move is never noticed; skipped or still, it is simply there */
+.film.is-playing .film__stage { transform: translate3d(var(--drift, 0), 0, 0); transition: transform 4.6s cubic-bezier(.45, 0, .4, 1) .9s; }
+.film.is-fallback .film__stage { transform: translate3d(var(--drift, 0), 0, 0); transition: none; }
+
+.film__still, .film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film__video { opacity: 0; }
+.film__still--last { opacity: 1; }
+.js .film__still--last { opacity: 0; transition: opacity .25s linear; }
+/* the closed curtains stay as a picture until the video has its first frame on screen, so the
+   start never stutters or flashes (script.js adds .is-rolling) */
+.film.is-rolling .film__video { opacity: 1; }
+.film.is-rolling .film__still--first { opacity: 0; }
+/* played to the end, the video simply stays paused on its last frame. Only when it was skipped
+   (or can't play) does the last frame as a picture cover it; the video stays under the picture
+   until that has faded in, so nothing blinks between them. */
+.film.is-fallback .film__still--last { opacity: 1; }
+.film.is-fallback .film__video, .film.is-fallback .film__still--first { visibility: hidden; transition: visibility 0s .5s; }
+
+/* the details, in the open sky: right of Krishna's peacock feather (it ends 22% across), left of the
+   pink flowers (from 89%), under the scalloped arch and above the sea (60% down). The temple's
+   spire starts 49% down at 86% across, so the last lines stay clear of it too.
+   Container units: 1cqw = 1% of the picture's width. */
+.film__details {
+  position: absolute; left: 26.5%; width: 57%; top: 15%; height: 38%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: var(--bronze);
+  text-shadow: 0 0 1.4cqw rgba(255, 249, 238, .9);      /* a breath of light between the words and the sky */
+}
+.film__details > * { flex: none; margin: 0; }
+.fd--blessing { font: 600 3.7cqw/1.4 var(--f-gujarati); color: #8A4B12; white-space: nowrap; }
+.film__details .fd--name { margin: 2.2cqw 0 .8cqw; font: 400 12.6cqw/1.02 var(--f-script); color: var(--teal); -webkit-text-stroke: .12cqw currentColor; white-space: nowrap; }
+.fd--rel { font: italic 600 3.6cqw/1.3 var(--f-serif); }
+.fd--parents { font: 700 3.8cqw/1.3 var(--f-serif); text-wrap: balance; }
+/* the & between two fine gold lines */
+.film__details .fd--amp { display: flex; align-items: center; gap: 2.2cqw; margin: 2.8cqw 0 .6cqw; font: italic 600 5.2cqw/1 var(--f-serif); color: #9A6A1E; }
+.fd--amp::before, .fd--amp::after { content: ''; width: 12cqw; height: 1px; background: linear-gradient(90deg, transparent, #A87628); }
+.fd--amp::after { transform: scaleX(-1); }
+
+/* hidden at first, then written in one line after another while the camera settles (--i, script.js) */
+.js .film__details .fd { opacity: 0; transform: translateY(2.4cqw); }
+.js .film.is-written .film__details .fd {
+  opacity: 1; transform: none;
+  transition: opacity 1.1s var(--ease), transform 1.3s var(--ease);
+  transition-delay: calc(var(--i, 0) * .14s);
+}
+
+/* the closed curtains: a glowing ring on the seam where they meet (script.js places and sizes it) */
+.film__gate { position: absolute; inset: 0; z-index: 3; display: none; }
+.js .film__gate { display: block; }
+.film__tap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; padding: 0; }
+.film__tap:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -8px; }
+.film__ring {
+  position: absolute; left: var(--ring-x, 50%); top: var(--ring-y, 52%);
+  width: var(--ring-size, 92px); height: var(--ring-size, 92px);
+  translate: -50% -50%;
+}
+.film__ring i {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(255, 246, 214, .95);
+  box-shadow: 0 0 0 1px rgba(6, 48, 47, .45), 0 0 22px 4px rgba(255, 206, 110, .75), inset 0 0 14px rgba(255, 220, 140, .6);
+  animation: ring 2.4s var(--ease) infinite;
+}
+.film__ring i + i { animation-delay: 1.2s; }
+@keyframes ring { from { transform: scale(.55); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+.film.is-playing .film__gate, .film.is-open .film__gate { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.film.is-playing .film__ring i, .film.is-open .film__ring i { animation: none; }
+
+.film__skip {
+  position: absolute; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); z-index: 4;
+  min-height: 40px; padding: .55rem 1.1rem; border-radius: 999px;
+  border: 1px solid rgba(244, 223, 166, .7); background: rgba(6, 48, 47, .78);
+  font: 400 .78rem/1 var(--f-display); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-light);
+  opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s;
+}
+.film.can-skip .film__skip { opacity: 1; visibility: visible; transition: opacity .4s; }
+.film__skip:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* =====================================================================
+   The golden palace niche (media/niche.webp, 941 × 1731: the original picture is 1471 tall, and
+   only its plain shafts and parchment are 260 rows longer, so no carving or flower is stretched)
+   --u is one pixel of the picture, so the niche and its words scale together. The words keep to the
+   parchment: under the point of the arch (row 140; it is 500 wide by row 225), and at the foot
+   between the flowers (from row 1475, the outer 235 pixels on each side). If a family's words need
+   more room, the niche grows with them.
+   ===================================================================== */
+.niche, .std, .cel, .evs, .papers { position: relative; z-index: 1; width: var(--fw); margin: 0 auto; container-type: inline-size; text-align: center; color: var(--bronze); }
+@media (min-aspect-ratio: 3/4) { .niche, .std, .cel, .evs, .papers { box-shadow: 1px 0 0 rgba(201, 155, 74, .6), -1px 0 0 rgba(201, 155, 74, .6); } }
+/* read by screen readers, not shown */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* the beam at the top of the niche stands a little in front of the film's carpet */
+.niche::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px; background: linear-gradient(0deg, rgba(38, 14, 6, .6), transparent); pointer-events: none; opacity: 0; }
+.film.is-free + .niche::before, html:not(.js) .niche::before { opacity: 1; transition: opacity .8s; }
+.niche__frame { --u: calc(100cqw / 941); position: relative; display: grid; min-height: calc(1731 * var(--u)); background: #F9DCAE; }
+.niche__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.niche__in {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(50 * var(--u));
+  padding: calc(222 * var(--u)) calc(118 * var(--u)) calc(160 * var(--u));
+}
+.niche .part { width: 100%; }
+.niche p, .niche h2, .niche h3 { margin: 0; }
+.n-blessing { font: 600 calc(38 * var(--u))/1.5 var(--f-gujarati); color: #8A4B12; text-wrap: balance; }
+.niche .n-heading { margin-top: calc(8 * var(--u)); font: 600 calc(58 * var(--u))/1.45 var(--f-gujarati); color: var(--teal); text-wrap: balance; }
+.niche .n-to { margin-top: calc(12 * var(--u)); font: italic 700 calc(49 * var(--u))/1.25 var(--f-serif); color: #8A4B12; text-wrap: balance; }
+.niche .n-text { margin-top: calc(22 * var(--u)); font: 600 calc(45 * var(--u))/1.4 var(--f-serif); text-wrap: pretty; }
+.niche .n-rule { width: calc(440 * var(--u)); height: auto; }
+/* the families: name, "Suputra of", the parents, their place; "Sang" between two fine gold lines */
+.niche .n-name { font: 400 calc(112 * var(--u))/1.08 var(--f-script); color: var(--teal); -webkit-text-stroke: calc(1.1 * var(--u)) currentColor; text-wrap: balance; }
+.n-rel { font: italic 600 calc(42 * var(--u))/1.3 var(--f-serif); }
+.n-parents { font: 700 calc(46 * var(--u))/1.3 var(--f-serif); text-wrap: balance; }
+.n-place { font: italic 600 calc(42 * var(--u))/1.3 var(--f-serif); color: #8A4B12; }
+.niche .n-joined { display: flex; align-items: center; justify-content: center; gap: calc(26 * var(--u)); margin: calc(26 * var(--u)) 0 calc(22 * var(--u)); font: italic 700 calc(52 * var(--u))/1 var(--f-serif); color: #9A6A1E; }
+.n-joined::before, .n-joined::after { content: ''; width: calc(140 * var(--u)); height: 1px; background: linear-gradient(90deg, transparent, #A87628); }
+.n-joined::after { transform: scaleX(-1); }
+
+/* =====================================================================
+   Save the date (media/save-the-date.webp, 887 × 1774; --u is one pixel of the picture)
+   The arch is open from x 255 to 635 at row 185, from 95 to 790 by row 300, and down to the green
+   frame at row 945, which is open from row 954 to 1010. Each hanging frame is 164 wide from row 1330
+   to 1545. The countdown's line sits in the plain strip under them (rows 1648 to 1744).
+   ===================================================================== */
+.std__frame { --u: calc(100cqw / 887); position: relative; height: calc(1774 * var(--u)); margin-top: -1px; background: #FCD6A4; }   /* 1px over the niche, so no line shows between them */
+.std__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.std p, .std h2 { margin: 0; }
+.std__box, .cel__box {
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.std__box--date { --x: 95;  --y: 186; --w: 697; --h: 740; gap: calc(52 * var(--u)); }
+.std__box--time { --x: 120; --y: 949; --w: 647; --h: 66; }
+.std__box--line { --x: 50;  --y: 1648; --w: 787; --h: 96; }
+.std__blessing { font: 600 calc(56 * var(--u))/1.5 var(--f-gujarati); color: #8A4B12; }
+.std__rule { width: calc(420 * var(--u)); height: auto; }
+.std .std__title { margin-top: calc(26 * var(--u)); font: 400 calc(136 * var(--u))/1.15 var(--f-script); color: var(--teal); -webkit-text-stroke: calc(1.1 * var(--u)) currentColor; white-space: nowrap; }
+.std__day { padding-left: .28em; font: 400 calc(46 * var(--u))/1.2 var(--f-display); letter-spacing: .28em; text-transform: uppercase; color: #8A4B12; }
+.std .std__date { margin: calc(12 * var(--u)) 0; font: 400 calc(84 * var(--u))/1.3 var(--f-display); color: var(--teal); white-space: nowrap; }
+.std__city { font: italic 700 calc(58 * var(--u))/1.25 var(--f-serif); color: #8A4B12; }
+.std__time { font: 700 calc(46 * var(--u))/1 var(--f-serif); font-variant-numeric: lining-nums; color: var(--teal); white-space: nowrap; }   /* plain 1s and 0s, easy to read as a time */
+.std__line { font: italic 700 calc(50 * var(--u))/1.15 var(--f-serif); text-wrap: balance; }
+#cd-done { font-size: calc(41 * var(--u)); }   /* room for two lines */
+.std__unit { --y: 1325; --w: 164; --h: 225; }
+.std__unit--1 { --x: 60; }
+.std__unit--2 { --x: 261; }
+.std__unit--3 { --x: 463; }
+.std__unit--4 { --x: 664; }
+.std__num { font: 700 calc(104 * var(--u))/1.05 var(--f-serif); font-variant-numeric: lining-nums tabular-nums; color: var(--teal); }
+.std__num--long { font-size: calc(84 * var(--u)); line-height: 1.3; }   /* 100 days or more: three digits, on the same line */
+.std__lab { font: 400 calc(29 * var(--u))/1.3 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #6A3A10; }
+
+/* =====================================================================
+   The celebrations (media/hindola.webp, 941 × 1672; --u is one pixel of the picture)
+   The parchment is open above the couple between the swing's chains (x 112 to 828), under the
+   garland (it hangs to row 165) and over the groom's head (row 465); under the swing (it ends at
+   row 1035) down to the finial on the point of the arch (row 1300), between the lamps (x 95 to
+   850); and inside the arch, under its band (row 1440 in the middle, 1500 at x 300 and 640) to the
+   foot.
+   --k (script.js, fit) makes the words a little smaller when a couple's need more room than a box has.
+   ===================================================================== */
+.cel__frame { --u: calc(100cqw / 941); position: relative; height: calc(1672 * var(--u)); margin-top: -1px; background: #FDD385; }   /* 1px over save the date: their gold borders meet */
+.cel__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* its parchment is a deeper yellow than the ceremony cards' under it, which also shade from left to
+   right: its foot fades into their top edge (--card-edge), under the days of the celebrations */
+.cel__frame::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(130 * var(--u)); pointer-events: none;
+  background: var(--card-edge);
+  -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000);
+}
+.cel__box { z-index: 1; }
+.cel p, .cel h2 { margin: 0; }
+.cel__box--head { --x: 160; --y: 168;  --w: 621; --h: 294; }
+.cel__box--text { --x: 120; --y: 1045; --w: 701; --h: 240; }
+.cel__box--days { --x: 120; --y: 1515; --w: 701; --h: 140; }
+.cel__blessing { font: 600 calc(46 * var(--u) * var(--k, 1))/1.4 var(--f-gujarati); color: #8A4B12; }
+.cel .cel__title { margin-top: calc(8 * var(--u)); font: 400 calc(104 * var(--u) * var(--k, 1))/1.02 var(--f-script); color: var(--teal); -webkit-text-stroke: calc(1.1 * var(--u)) currentColor; text-wrap: balance; }
+.cel__text { font: 600 calc(42 * var(--u) * var(--k, 1))/1.4 var(--f-serif); text-wrap: pretty; }
+.cel__span { padding-left: .24em; font: 400 calc(32 * var(--u) * var(--k, 1))/1.2 var(--f-display); letter-spacing: .24em; text-transform: uppercase; color: #8A4B12; }
+.cel .cel__dates { margin-top: calc(10 * var(--u)); font: 400 calc(60 * var(--u) * var(--k, 1))/1.3 var(--f-display); color: var(--teal); white-space: nowrap; }
+
+/* =====================================================================
+   Each ceremony (media/event-card-*.webp, cut from one 1086 × 1448 picture; --u is one pixel of it)
+   The card is at least as tall as the picture, and grows with its words: only the plain strip of
+   its sides (event-card-mid) stretches, so the crest, the conches and the corners never do.
+   The words keep inside the frame: under the crest (the conches reach in to x 250 down to row 330,
+   so the vignette, at most 360 wide in the middle, starts at row 262), inside the sides (x 45 to 1043), and
+   above the corner flowers at the foot (they start at row 1160; by row 1250 they reach in only to
+   x 110), so the buttons have the whole width.
+   ===================================================================== */
+.evs { background: var(--card-edge); }   /* under the first card's faded top edge: what the hindola page ends on */
+/* the first card's top edge fades in from it, so there is no line where the two pages meet */
+.ev:first-child .ev__top { -webkit-mask-image: linear-gradient(transparent, #000 calc(28 * var(--u))); mask-image: linear-gradient(transparent, #000 calc(28 * var(--u))); }
+.ev { --u: calc(100cqw / 1086); position: relative; min-height: calc(1448 * var(--u)); margin-top: -1px; display: flex; }
+.ev__frame i { position: absolute; left: 0; right: 0; background-repeat: no-repeat; background-size: 100% 100%; }
+.ev__mid { top: calc(880 * var(--u) - 1px); bottom: calc(368 * var(--u) - 1px); background-image: url(media/event-card-mid.webp); }   /* 1px under each neighbour: no hairline between them */
+.ev__top { top: 0; height: calc(880 * var(--u)); background-image: url(media/event-card-top.webp); }
+.ev__bot { bottom: 0; height: calc(368 * var(--u)); background-image: url(media/event-card-bottom.webp); }
+.ev__in {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(20 * var(--u)); padding: calc(262 * var(--u)) calc(115 * var(--u)) calc(178 * var(--u));
+}
+/* pin codes and times in plain figures that sit on the line (set here, as each line's font resets it) */
+.ev p, .ev h3 { margin: 0; font-variant-numeric: lining-nums; }
+.ev .part { width: 100%; }
+/* the ceremony's vignette (320 wide, 352 to 404 tall): all the same height, so the cards line up */
+.ev .ev__pic { display: flex; justify-content: center; height: calc(310 * var(--u)); }
+.ev__pic img { height: 100%; width: auto; max-width: calc(360 * var(--u)); object-fit: contain; }
+.ev__name { font: 400 max(32px, calc(104 * var(--u)))/1.05 var(--f-script); color: var(--teal); -webkit-text-stroke: calc(1.1 * var(--u)) currentColor; text-wrap: balance; }
+.ev .ev__tag { margin-top: calc(6 * var(--u)); font: italic 600 max(15px, calc(44 * var(--u)))/1.3 var(--f-serif); text-wrap: balance; }
+.ev .ev__desc { margin-top: calc(14 * var(--u)); font: 600 max(15px, calc(42 * var(--u)))/1.4 var(--f-serif); text-wrap: pretty; }
+.ev .ev__rule { width: calc(380 * var(--u)); height: auto; }
+.ev__day { padding-left: .28em; font: 400 max(12px, calc(34 * var(--u)))/1.3 var(--f-display); letter-spacing: .28em; text-transform: uppercase; color: #8A4B12; }
+.ev__date { font: 400 max(20px, calc(58 * var(--u)))/1.25 var(--f-display); color: var(--teal); }
+.ev .ev__time { margin-top: calc(4 * var(--u)); font: 700 max(16px, calc(46 * var(--u)))/1.3 var(--f-serif); font-variant-numeric: lining-nums; color: var(--teal); }
+.ev__venue { font: 700 max(16px, calc(48 * var(--u)))/1.3 var(--f-serif); text-wrap: balance; }
+.ev__addr { font: italic 600 max(14px, calc(40 * var(--u)))/1.35 var(--f-serif); color: #8A4B12; text-wrap: balance; }
+.ev__note { font: 600 max(14px, calc(40 * var(--u)))/1.4 var(--f-serif); text-wrap: balance; }
+.ev .ev__note + .ev__note { margin-top: calc(6 * var(--u)); }
+.ev__label { margin-right: .7em; font: 400 max(11px, calc(28 * var(--u)))/1.5 var(--f-display);   /* on the same line as its words */ letter-spacing: .22em; text-transform: uppercase; color: #8A4B12; }
+/* directions and the calendar: easy to tap, side by side even on a small phone */
+.ev .ev__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ev__btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5em 1.1em; border-radius: 999px;
+  border: 1px solid var(--gold); background: var(--teal); color: var(--gold-light);
+  font: 400 max(12px, calc(28 * var(--u)))/1.2 var(--f-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+}
+.ev__btn--soft { background: rgba(255, 248, 230, .7); color: var(--teal); border-color: rgba(11, 75, 73, .55); }
+.ev__btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+@media (hover: hover) { .ev__btn { transition: background-color .2s, color .2s; } .ev__btn:hover { background: var(--teal-deep); } .ev__btn--soft:hover { background: #FFF8E6; } }
+
+/* =====================================================================
+   The album and RSVP, on the ceremony cards' parchment (media/parchment.webp: a plain piece of it
+   above its own mirror image, so it repeats down the page with no seam). --u is 1/1000 of the column.
+   ===================================================================== */
+.papers { margin-top: -1px; background: #FCD38E url(media/parchment.webp) center top / 100% auto repeat-y; }
+.paper { --u: calc(100cqw / 1000); container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: calc(36 * var(--u)); padding: calc(120 * var(--u)) calc(44 * var(--u)) calc(60 * var(--u)); }
+.paper p, .paper h2 { margin: 0; }
+.paper > .part { width: 100%; }
+.paper__kicker { font: italic 600 max(16px, calc(46 * var(--u)))/1.3 var(--f-serif); color: #8A4B12; font-variant-numeric: lining-nums; }
+.paper .paper__title { margin-top: calc(6 * var(--u)); font: 400 max(40px, calc(124 * var(--u)))/1.1 var(--f-script); color: var(--teal); -webkit-text-stroke: calc(1 * var(--u)) currentColor; text-wrap: balance; }
+.paper .paper__rule { width: calc(380 * var(--u)); height: auto; }
+
+/* ---------- the album: one photo in a golden arch, the ones either side peeking in ---------- */
+.alb { padding-inline: 0; padding-top: 0; }          /* the photos reach the edges of the column */
+/* the end of the ceremonies: the hindola page's flowered arch, upside down, hanging under the last card */
+.paper .alb__arch { width: 100%; height: auto; margin-bottom: calc(10 * var(--u)); }
+.paper .alb__view { position: relative; }
+.alb__track {
+  --w: calc(640 * var(--u));
+  position: relative; display: flex; gap: calc(30 * var(--u));
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: calc(28 * var(--u)) calc((100% - var(--w)) / 2) calc(56 * var(--u));   /* room for the gold edge and the shadow */
+}
+.alb__track::-webkit-scrollbar { display: none; }
+.alb__track:focus-visible { outline: 2px solid var(--teal); outline-offset: -6px; border-radius: 12px; }
+.alb__slide {
+  flex: 0 0 var(--w); margin: 0; aspect-ratio: 4 / 5; overflow: hidden; scroll-snap-align: center;
+  border-radius: 50% 50% calc(20 * var(--u)) calc(20 * var(--u)) / 28% 28% calc(20 * var(--u)) calc(20 * var(--u));
+  background: #EBC47E;
+  box-shadow: 0 0 0 calc(7 * var(--u)) #FBE7B8, 0 0 0 calc(11 * var(--u)) var(--gold), 0 0 0 calc(14 * var(--u)) var(--teal), 0 calc(18 * var(--u)) calc(34 * var(--u)) rgba(106, 67, 26, .3);
+  transform: scale(.86); opacity: .6; cursor: pointer;
+  transition: transform .55s var(--ease), opacity .55s var(--ease);
+}
+.alb__slide.is-active { transform: none; opacity: 1; cursor: default; }
+.alb__slide img { width: 100%; height: 100%; object-fit: cover; }
+/* the arrows, only where there is a mouse to click them */
+.alb__nav {
+  display: none; position: absolute; top: 50%; z-index: 1; width: 44px; height: 44px; padding: 0; translate: 0 -50%;
+  place-items: center; border-radius: 50%; border: 1px solid var(--gold); background: rgba(6, 48, 47, .85);
+  font: 400 30px/1 var(--f-serif); color: var(--gold-light);
+}
+.alb__nav span { margin-top: -4px; }
+.alb__nav--prev { left: calc(26 * var(--u)); }
+.alb__nav--next { right: calc(26 * var(--u)); }
+.alb__nav:disabled { opacity: .3; cursor: default; }
+.alb__nav:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .alb__nav { display: grid; } }
+.alb__caption { min-height: 1.2em; font: italic 700 max(19px, calc(56 * var(--u)))/1.2 var(--f-serif); color: var(--teal); }
+.paper .alb__hint { margin-top: calc(14 * var(--u)); padding-left: .3em; font: 400 max(11px, calc(28 * var(--u)))/1.4 var(--f-display); letter-spacing: .3em; text-transform: uppercase; color: #8A4B12; }
+
+/* ---------- RSVP: the form on a card of lighter parchment with a double gold edge ---------- */
+.rsv { padding-top: calc(70 * var(--u)); }
+.rsv #rsvp-form-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(36 * var(--u)); }
+.rsv__card {
+  position: relative; width: 100%; max-width: 560px; margin-top: 16px; padding: 36px 18px 24px;
+  border-radius: 26px; border: 1px solid rgba(169, 118, 40, .6); background: rgba(255, 249, 235, .55);
+  box-shadow: inset 0 0 0 5px rgba(255, 249, 235, .55), inset 0 0 0 6px rgba(169, 118, 40, .35), 0 20px 40px -20px rgba(106, 67, 26, .4);
+  text-align: left;
+}
+.rsv__crest {
+  position: absolute; left: 50%; top: 0; width: 150px; height: auto; padding: 5px 12px; translate: -50% -50%;
+  border-radius: 999px; border: 1px solid rgba(169, 118, 40, .6); background: #FCE3B4; box-sizing: content-box;
+}
+.rsv .rsv__line { font: italic 600 18px/1.45 var(--f-serif); color: var(--bronze); text-align: center; text-wrap: balance; }
+.rsv__form, #form-yes { display: grid; gap: 22px; }
+.rsv__form { margin-top: 22px; }
+.rsv__field { display: grid; gap: 9px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rsv__label { padding: 0; font: 400 12px/1.4 var(--f-display); letter-spacing: .2em; text-transform: uppercase; color: #6A3A10; }
+.rsv__label em { font: italic 600 14px/1 var(--f-serif); letter-spacing: 0; text-transform: none; }
+.rsv__input {
+  width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(169, 118, 40, .6);
+  background: rgba(255, 252, 244, .92); font: 600 17px/1.4 var(--f-serif); color: var(--teal);
+}
+textarea.rsv__input { resize: vertical; min-height: 110px; }
+.rsv__input::placeholder { color: rgba(106, 67, 26, .5); font-weight: 500; }
+.rsv__input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(201, 155, 74, .4); }
+/* attending: two big choices (the radio buttons stay, unseen, for the keyboard and screen readers) */
+.rsv__seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
+.rsv__opt, .rsv__chip { position: relative; display: block; }
+.rsv__opt input, .rsv__chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rsv__opt span, .rsv__chip span {
+  display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  border: 1px solid rgba(169, 118, 40, .6); background: rgba(255, 252, 244, .92); color: var(--teal);
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.rsv__opt span { min-height: 54px; padding: 8px 10px; border-radius: 14px; font: 600 16px/1.2 var(--f-serif); text-align: left; }   /* on a small phone 'Regretfully decline' takes two lines, beside its circle */
+.rsv__opt span::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; }
+.rsv__opt input:checked + span, .rsv__chip input:checked + span { background: linear-gradient(var(--teal), var(--teal-deep)); border-color: var(--gold); color: var(--gold-light); }
+.rsv__opt input:checked + span { box-shadow: 0 10px 20px -12px rgba(6, 48, 47, .9); }
+.rsv__opt input:checked + span::before { background: radial-gradient(currentColor 0 38%, transparent 44%); }
+.rsv__opt input:focus-visible + span, .rsv__chip input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 3px; }
+/* guests: − 1 + */
+.rsv__stepper { display: inline-flex; align-items: center; gap: 4px; justify-self: start; padding: 5px; border-radius: 999px; border: 1px solid rgba(169, 118, 40, .6); background: rgba(255, 252, 244, .92); }
+.rsv__step { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #F6E2B6; font: 600 22px/1 var(--f-serif); color: var(--teal); }
+.rsv__step:disabled { opacity: .35; cursor: default; }
+.rsv__step:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.rsv__count { min-width: 46px; text-align: center; font: 700 22px/1 var(--f-serif); font-variant-numeric: lining-nums; color: var(--teal); }
+/* the ceremonies: small pills to tick */
+.rsv__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rsv__chip span { min-height: 42px; padding: 8px 15px; border-radius: 999px; font: 600 16px/1.2 var(--f-serif); }
+.rsv__chip span::before { content: ''; flex: none; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid currentColor; font: 700 11px/1 system-ui, sans-serif; }
+.rsv__chip input:checked + span::before { content: '✓'; background: var(--gold-light); border-color: var(--gold-light); color: var(--teal); }
+.rsv__error { margin: 0; font: italic 600 16px/1.4 var(--f-serif); color: #9B1B30; text-align: center; }
+.rsv__error:empty { display: none; }
+.rsv__send {
+  width: 100%; min-height: 56px; padding: 0 .3em 0 .58em; border-radius: 999px; border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #16766E, var(--teal) 45%, var(--teal-deep)); box-shadow: 0 14px 26px -14px rgba(6, 48, 47, .9);
+  font: 400 14px/1 var(--f-display); letter-spacing: .28em; text-transform: uppercase; color: var(--gold-light);
+}
+.rsv__send:disabled { opacity: .6; cursor: default; }
+.rsv__send:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.rsv__link { margin-top: 4px; padding: 8px; border: 0; background: none; font: italic 600 16px/1.3 var(--f-serif); color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.rsv__done { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 30px; text-align: center; }
+.rsv__done:focus { outline: none; }
+.rsv__done .paper__rule { width: 150px; }
+.rsv__done .rsv__send { max-width: 320px; }
+.rsv .rsv__thanks { margin: 0; }
+
+/* ---------- the ending (media/ending.webp, 939 × 1674; in the column it is 1783 tall): its sky fades
+   in from the parchment, and the thank-you is written in it. The sky is open across the whole
+   picture down to the domes (row 320, 340 in the column), then between the two pavilions (x 190 to
+   740 of the picture, 202 to 788 of the column) down to the sea (row 1050, 1118 in the column), so
+   the words, 560 wide in the middle, keep to rows 200 to about 1050. ---------- */
+.end { display: block; position: relative; padding: 0; }
+.end__words {
+  position: absolute; z-index: 1; left: 50%; top: calc(200 * var(--u)); width: calc(560 * var(--u)); translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: calc(18 * var(--u));
+}
+.end__text { font: 600 max(16px, calc(46 * var(--u)))/1.45 var(--f-serif); color: var(--bronze); text-wrap: balance; }
+.end__families { font: italic 600 max(15px, calc(42 * var(--u)))/1.4 var(--f-serif); color: #8A4B12; text-wrap: balance; }
+.end .end__when + .end__when { margin-top: calc(-14 * var(--u)); }   /* the date and the city: one after the other */
+.end__when { padding-left: .18em; font: 400 max(12px, calc(30 * var(--u)))/1.5 var(--f-display); letter-spacing: .18em; text-transform: uppercase; color: #6A3A10; text-wrap: balance; }
+.end .end__made { margin-top: calc(16 * var(--u)); font: 600 max(14px, calc(36 * var(--u)))/1.45 var(--f-serif); color: #6A3A10; }
+.end__made a { font-weight: 700; color: var(--teal); text-decoration: none; border-bottom: 1px solid rgba(11, 75, 73, .35); }
+.end__made a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.end__scene {
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%);
+}
+
+/* ---------- the music button: a conch on teal that fills with gold as the page is read ---------- */
+.music {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20;
+  width: 52px; height: 52px; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid rgba(244, 223, 166, .75); background: rgba(6, 48, 47, .92);
+  box-shadow: inset 0 0 0 3px rgba(6, 48, 47, .92), inset 0 0 0 4px rgba(201, 155, 74, .55), 0 6px 18px rgba(1, 20, 20, .35);
+}
+.music svg { width: 40px; height: 40px; overflow: visible; transition: opacity .4s; }
+.music__base { fill: var(--teal); stroke: var(--gold-light); stroke-width: .9; }
+.music__fill { fill: url(#shankh-gold); stroke: var(--gold-light); stroke-width: .9; }
+.music__lines { fill: none; stroke: var(--gold-light); stroke-width: .75; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.music:not(.is-playing) svg { opacity: .6; }
+.music:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+/* while the song plays, a soft gold ring goes out from it (transform and opacity only) */
+.music::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold-light); opacity: 0; pointer-events: none; }
+.music.is-playing::after { animation: musicRipple 2.6s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes musicRipple { from { transform: scale(1); opacity: .7; } to { transform: scale(1.55); opacity: 0; } }
+
+/* each part of a page rises softly into place the first time it comes into view (script.js) */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity 1.1s var(--ease) var(--d, 0s), translate 1.3s var(--ease) var(--d, 0s); }
+.reveal.is-in { opacity: 1; translate: 0 0; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  /* the ring stays as a still circle, so there is still something to tap */
+  .film__ring i { animation: none; }
+  .film__ring i + i { display: none; }
+}

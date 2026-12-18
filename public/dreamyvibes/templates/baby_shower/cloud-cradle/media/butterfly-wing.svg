@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 80">
+  <!-- one wing of a peach butterfly seen from above (the body is at x 0); the other wing is this one mirrored -->
+  <defs>
+    <linearGradient id="u" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FCE8D6"/><stop offset=".55" stop-color="#F6C3A0"/><stop offset="1" stop-color="#E99A74"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCE8D6"/><stop offset=".6" stop-color="#F4BC98"/><stop offset="1" stop-color="#E48F6C"/></linearGradient>
+  </defs>
+  <path d="M1 37C6 15 29 1 45 3c7 1 6 12 1 20-8 11-24 16-45 16Z" fill="url(#u)" stroke="#6B4632" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M2 43c20 0 36 10 35 23-1 10-12 13-20 8C9 69 3 58 1 45Z" fill="url(#l)" stroke="#6B4632" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- the dark border along the outer edges, with little white spots -->
+  <path d="M30 6c7-3 15-4 16 1 1 6-3 13-8 18" fill="none" stroke="#6B4632" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <path d="M35 57c3 6 1 13-6 15" fill="none" stroke="#6B4632" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>
+  <g fill="#FFF8F0"><circle cx="40" cy="5.6" r="1.2"/><circle cx="45" cy="9" r="1.1"/><circle cx="34" cy="6" r="1"/><circle cx="44" cy="15" r="1"/><circle cx="34" cy="64" r="1"/><circle cx="31" cy="70" r="1"/></g>
+  <!-- veins -->
+  <g fill="none" stroke="#B67C58" stroke-width=".7" opacity=".7"><path d="M2 36 30 12M2 37 38 20M3 38 24 30"/><path d="M3 44 26 56M3 45 18 66"/></g>
+</svg>

@@ -1,0 +1,655 @@
+/* Ambari – a South Indian wedding on cream silk.
+   The page colour is sampled from the film's last frame, so the film and the page are one surface.
+   After the film the invitation is plain text for now; its design comes next.
+   Motion follows the house rules in README.md: transform and opacity only, nothing animating
+   carries a filter or clip-path, endless animations pause off-screen (DV.pauseOffscreen). */
+
+:root {
+  --cream: #EFDEC5;        /* the film's own cream (sampled from the last frame's sky) */
+  --paper: #FBF5EA;
+  --gold: #B8892F;
+  --gold-2: #D9AE52;
+  --gold-deep: #8A6420;
+  --maroon: #8C1D2C;       /* kanjeevaram red / kumkum */
+  --maroon-2: #6E1422;
+  --turmeric: #E3A92B;
+  --leaf: #4F6B3A;
+  --ink: #4A2E1A;
+  --ink-soft: #7A5A3C;
+  --line: rgba(138, 100, 32, .32);
+
+  --f-display: 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --f-ui: 'Jost', system-ui, sans-serif;
+  --f-tamil: 'Noto Serif Tamil', 'Cormorant Garamond', serif;
+
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }   /* no blue flash on a tap */
+/* pictures and the film are never picked up, selected or offered to save by a tap or a long press */
+img, video, svg { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.film__stage, .film__stage * { pointer-events: none; }
+.film { user-select: none; -webkit-user-select: none; }
+/* every button and link answers a tap with a soft press and release */
+button, .btn, a { transition: transform .35s cubic-bezier(.2, .8, .3, 1), opacity .35s ease, background-color .3s, color .3s, border-color .3s; }
+button:not(.film__tap):active, .btn:active, a:active { transform: scale(.96); opacity: .85; transition-duration: .12s; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+/* a soft gold ripple where the page is tapped (script.js), fading away */
+/* the parts of the page rise softly into place the first time they come into view (script.js) */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity 1.1s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), translate 1.3s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
+.reveal.is-in { opacity: 1; translate: 0 0; }
+.tap-glow {
+  position: fixed; z-index: 40; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(240, 201, 100, .45) 0%, rgba(217, 174, 82, .22) 45%, rgba(217, 174, 82, 0) 70%);
+  animation: tapGlow .7s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes tapGlow { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.6); } }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* Lenis (smooth mouse-wheel scrolling, script.js) does the smoothing itself */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+html.is-locked, html.is-locked body { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 1.12rem/1.6 var(--f-serif);
+  overflow-x: hidden;
+}
+img, svg, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+.tamil { font-family: var(--f-tamil); }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+[hidden] { display: none !important; }
+
+/* =====================================================================
+   1. The opening film
+   ===================================================================== */
+.film { position: relative; height: 100svh; }
+.film__pin { position: relative; height: 100svh; overflow: hidden; background: var(--cream); }
+
+/* the 9:16 picture: script.js sizes and places it (cover on phones, whole on wide screens) */
+.film__stage {
+  position: absolute; left: 50%; top: 0;
+  height: 100svh; aspect-ratio: 9 / 16;
+  transform-origin: 50% 50%;
+  container-type: size;
+  background: var(--cream);
+  translate: -50% 0;
+}
+/* centred by CSS until script.js places it (it then sets translate: none inline), so the doors
+   never show off-centre while the scripts load */
+@media (max-aspect-ratio: 3/4) {
+  /* -52%: the same crop as film.focusX (0.52) in content.js, so nothing shifts when script.js takes over */
+  .film__stage { width: max(100vw, 56.25svh); height: auto; top: 50%; translate: -52% -50%; }
+}
+.film__still, .film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film__video { opacity: 0; }
+.film__still--last { opacity: 1; }
+.js .film__still--last { opacity: 0; transition: opacity .25s linear; }
+/* the closed doors stay as a picture until the video has its first frame on screen, so the
+   start never stutters or flashes (script.js adds .is-rolling) */
+.film.is-rolling .film__video { opacity: 1; }
+.film.is-rolling .film__still--first { opacity: 0; }
+/* played to the end, the video simply stays paused on its last frame. Only when it was skipped
+   (or can't play) does the last frame as a picture cover it; the video stays under the picture
+   until that has faded in, so nothing blinks between them. */
+.film.is-fallback .film__still--last { opacity: 1; }
+.film.is-fallback .film__video, .film.is-fallback .film__still--first { visibility: hidden; transition: visibility 0s .5s; }
+
+/* the details, written into the empty sky of the last frame (container units: cqw = 1% of the picture's width) */
+.film__details {
+  position: absolute; left: 15%; right: 15%; top: 15.5%; height: 39%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: var(--ink);
+}
+.fd { margin: 0; }
+.fd--blessing { font-size: 4.1cqw; color: var(--maroon); letter-spacing: .04em; margin-bottom: 1.6cqw; }
+.fd--to { font: 500 2.5cqw/1.3 var(--f-ui); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 1.2cqw; }
+.fd--names { font: 400 11.5cqw/1 var(--f-script); color: var(--maroon); display: flex; flex-direction: column; align-items: center; }
+.fd--names span { display: block; padding: 0 .1em; }
+.fd--names em { font: italic 500 5.4cqw/1 var(--f-serif); color: var(--gold-deep); margin: .4cqw 0 .2cqw; }
+.fd--line { font: italic 500 3.6cqw/1.25 var(--f-serif); color: var(--ink-soft); margin-top: 1.8cqw; }
+.fd--rule { width: 46cqw; height: auto; margin: 2cqw 0 1.6cqw; }
+.fd--date { font: 400 4.2cqw/1.2 var(--f-display); color: var(--ink); letter-spacing: .02em; }
+.fd--time { font: 500 2.4cqw/1.4 var(--f-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); margin-top: 1cqw; }
+.fd--place { font: italic 500 3.4cqw/1.25 var(--f-serif); color: var(--ink-soft); margin-top: .8cqw; max-width: 60cqw; }
+
+/* hidden until the last moments of the film, then written in one line after another while it still plays */
+.js .film__details .fd { opacity: 0; transform: translateY(2.2cqw); }
+.js .film__details .fd--names span, .js .film__details .fd--names em { opacity: 0; transform: translateY(3cqw) scale(.96); }
+.js .film__details .fd--names { opacity: 1; transform: none; }
+.js .film.is-written .film__details .fd,
+.js .film.is-written .film__details .fd--names span,
+.js .film.is-written .film__details .fd--names em {
+  opacity: 1; transform: none;
+  transition: opacity 1.1s var(--ease), transform 1.3s var(--ease);
+  transition-delay: calc(var(--i, 0) * .16s + .15s);
+}
+.js .film__details .fd--rule { transform: scaleX(.2); }
+
+/* wide screens: the cream beside the picture gets hanging jasmine strings */
+.film__side { position: absolute; top: 0; bottom: 0; width: calc(50% - 28.125svh); display: none; }
+.film__side--l { left: 0; }
+.film__side--r { right: 0; }
+@media (min-aspect-ratio: 3/4) { .film__side { display: block; } }
+.strand { position: absolute; top: -4px; width: 14px; transform-origin: 50% 0; animation: sway 6s ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+.strand svg { width: 100%; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+
+/* the closed doors: a glowing ring on the knocker plate (script.js places and sizes it on the picture) */
+.film__gate {
+  position: absolute; inset: 0; z-index: 3;
+  display: none;
+}
+.js .film__gate { display: block; }
+.film__tap {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; background: transparent; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.film__ring {
+  position: absolute; left: var(--knock-x, 50%); top: var(--knock-y, 50%);
+  width: var(--knock-size, 92px); height: var(--knock-size, 92px);
+  translate: -50% -50%;
+}
+.film__ring i {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(255, 244, 205, .95);
+  box-shadow: 0 0 0 1px rgba(140, 29, 44, .45), 0 0 22px 4px rgba(255, 200, 90, .75), inset 0 0 14px rgba(255, 214, 120, .6);
+  animation: knock 2.4s var(--ease) infinite;
+}
+.film__ring i + i { animation-delay: 1.2s; }
+@keyframes knock { from { transform: scale(.55); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+.film.is-playing .film__gate, .film.is-open .film__gate { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.film.is-playing .film__ring i, .film.is-open .film__ring i { animation: none; }
+
+.film__skip {
+  position: absolute; right: 16px; top: max(16px, env(safe-area-inset-top)); z-index: 4;
+  padding: .55rem 1.1rem; border-radius: 999px;
+  border: 1px solid rgba(138, 100, 32, .45); background: rgba(245, 234, 218, .86);
+  font: 500 .7rem/1 var(--f-ui); letter-spacing: .24em; text-transform: uppercase; color: var(--maroon);
+  opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s;
+}
+.film.can-skip .film__skip { opacity: 1; visibility: visible; transition: opacity .4s; }
+
+
+/* =====================================================================
+   2–12. The invitation after the film: plain text on the film's cream,
+   no decoration yet (the design comes next)
+   ===================================================================== */
+.sec { position: relative; z-index: 1; padding: 3rem 0; text-align: center; border-top: 1px solid var(--line); }
+
+/* the temple parchment (724 × 2172) behind every section after the film. It is fixed to the
+   screen, as wide as the screen (or wider, so it is always at least one screen tall), and
+   script.js slides it up as the page scrolls: temple bells at the start, the temple at the end.
+   The film's own cream screen covers it until the film scrolls away. */
+.parchment { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.parchment img { position: absolute; left: 50%; top: 0; width: max(100%, 100lvh / 3); max-width: none; height: auto; translate: -50% 0; will-change: transform; }
+.sec .wrap { max-width: 640px; }
+.sec h2 { margin: 0 0 1rem; font: 400 1.9rem/1.2 var(--f-display); color: var(--maroon); }
+.sec h3 { margin: 0 0 .4rem; font: 400 1.35rem/1.25 var(--f-display); color: var(--ink); }
+.sec p { margin: 0 0 .6rem; }
+.sec .line { font-style: italic; color: var(--ink-soft); }
+.sec .small { font-size: .95rem; color: var(--ink-soft); }
+.sec .date { font: 400 1.2rem/1.4 var(--f-display); }
+.sec .weekday { font: 500 .8rem/1.4 var(--f-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); margin: 0; }
+.sec .names { margin: .4rem 0 .8rem; font: 400 clamp(2.4rem, 10vw, 3.4rem)/1.15 var(--f-script); color: var(--maroon); }
+.sec .blessing { font-size: 1.2rem; color: var(--maroon); }
+/* ---------------------------------------------------------------------
+   2–4. The couple, blessings and families inside one temple arch.
+   The frame (media/patra-frame.webp, 941 × 1672) is a border image cut across the plain pillar
+   shafts at rows 660 and 720: the arch, lanterns and garlands above and the palms, temple,
+   lamps and urli below keep their shape, and only that plain shaft stretches to the length of
+   the words. --u is one pixel of the frame; the frame is as wide as the screen, up to 560px.
+   --------------------------------------------------------------------- */
+.patra { position: relative; z-index: 1; }
+.patra + .sec { border-top: 0; }
+.patra__frame {
+  --fw: min(100vw, 560px);
+  --u: calc(var(--fw) / 941);
+  width: var(--fw); margin-inline: auto;
+  border-style: solid; border-color: transparent;
+  border-width: calc(660 * var(--u)) calc(110 * var(--u)) calc(952 * var(--u));
+  border-image: url("media/patra-frame.webp") 660 110 952 stretch;
+  text-align: center;
+}
+/* the words start under the lanterns (row 350) and end above the palms (row 982),
+   between the scroll brackets on the pillars */
+.patra__in { margin: calc(-310 * var(--u)) 0 calc(-262 * var(--u)); padding: 0 calc(50 * var(--u)); }
+.patra p { margin: 0; }
+.p-line { font: italic 500 calc(40 * var(--u))/1.35 var(--f-serif); color: var(--ink-soft); }
+.p-blessing { margin-bottom: calc(18 * var(--u)) !important; font-size: calc(50 * var(--u)); line-height: 1.4; color: var(--maroon); }
+.p-blessing + .p-line { margin-bottom: calc(22 * var(--u)) !important; }
+.p-text { font: 500 calc(40 * var(--u))/1.5 var(--f-serif); color: var(--ink); }
+/* the families */
+.patra .family h3 { margin: 0 0 calc(6 * var(--u)); font: 400 calc(86 * var(--u))/1.1 var(--f-script); color: var(--maroon); }
+.patra .family .line { font: italic 500 calc(38 * var(--u))/1.35 var(--f-serif); color: var(--ink-soft); }
+.patra .family p:not(.line):not(.small) { margin-top: calc(6 * var(--u)); font: 400 calc(40 * var(--u))/1.4 var(--f-display); color: var(--ink); }
+.patra .family .small { margin-top: calc(4 * var(--u)); font: italic 500 calc(36 * var(--u))/1.35 var(--f-serif); color: var(--ink-soft); }
+.patra .weds { margin: calc(34 * var(--u)) 0; font: italic 500 calc(48 * var(--u))/1 var(--f-serif); letter-spacing: .06em; color: var(--gold-deep); }
+/* the lotus divider between the parts (745 × 220) */
+.divider { width: calc(430 * var(--u)); height: auto; margin: calc(46 * var(--u)) auto; }
+
+/* ---------------------------------------------------------------------
+   5. Save the date and the countdown, on the countdown art (media/countdown-art.webp, 941 × 1330).
+   The art is as wide as the screen, up to 560px, and is cut into bands at its empty rows (every
+   band shows its own rows of the one picture). --u is one pixel of the art, so the bands, their
+   words and the space between them all scale together. Rows in the art:
+     top     0–474     the hanging lamps and the lotus rule (title above it, day and date below)
+     frame   474–630   the muhurtham frame
+     rule    686–732   the thin rule (the city above it, the closing line below it)
+     bells   758–1182  the brass rod and the four bell plaques (made taller: see below)
+     cal     1184–1330 the calendar pill
+   and under it all the temple tank (media/temple-tank.webp, 1122 × 1402, background keyed out): the
+   lotus pond and gopuram, the tank steps, and diyas drifting down between banana and sugarcane
+   stalks. Its open lower half is where the celebrations section (below) is written.
+   --------------------------------------------------------------------- */
+.std { position: relative; z-index: 1; }
+.std + .sec { border-top: 0; }
+.std__frame {
+  --fw: min(100vw, 560px);
+  --u: calc(var(--fw) / 941);
+  position: relative; width: var(--fw); margin-inline: auto;
+  container-type: inline-size; text-align: center;
+  /* pulled up under the temple arch above (same width and scale): the arch's carved bottom edge ends
+     108 art pixels above the bottom of its picture, and the lamp chains start 12 rows into this one,
+     so the chains hang straight from the arch */
+  margin-top: calc(-118 * var(--u));
+}
+.std__band {
+  position: relative;
+  height: calc((var(--y1) - var(--y0)) * var(--u));
+  background: url("media/countdown-art.webp") 0 calc(var(--y0) * -1 * var(--u)) / 100% auto no-repeat;
+}
+.std__band--top   { --y0: 0;    --y1: 474; }
+.std__band--frame { --y0: 474;  --y1: 630; }
+.std__band--rule  { --y0: 686;  --y1: 732; }
+.std__band--bells {
+  --y0: 758; --y1: 1182;
+  --s: 110;                                    /* how much taller the plaques are made, in art pixels */
+  height: calc((var(--y1) - var(--y0) + var(--s)) * var(--u));
+  margin-top: calc(34 * var(--u)); background: none;
+}
+/* The plaques are made taller by stretching only their plain, straight-sided middle (rows 985–1045,
+   x 110–835); the rod, the plaque tops, the bottoms with their bells and the jasmine strings at the
+   sides keep their shape. Neighbouring pieces overlap by 1px so no seam shows between them. */
+.std__bells { position: absolute; inset: 0; pointer-events: none; }
+.std__pc { position: absolute; display: block; background: url("media/countdown-art.webp") no-repeat; background-size: calc(941 * var(--u)) auto; }
+.std__pc--top { left: 0; right: 0; top: 0; height: calc(227 * var(--u) + 1px); background-position: 0 calc(-758 * var(--u)); }
+.std__pc--mid {
+  --k: calc((60 + var(--s)) / 60);             /* the stretch */
+  left: calc(110 * var(--u)); width: calc(725 * var(--u));
+  top: calc(227 * var(--u)); height: calc((60 + var(--s)) * var(--u));
+  background-size: calc(941 * var(--u)) calc(1330 * var(--k) * var(--u));   /* the art is 941 × 1330 */
+  background-position: calc(-110 * var(--u)) calc(-985 * var(--k) * var(--u));
+}
+.std__pc--bot {
+  left: calc(110 * var(--u)); width: calc(725 * var(--u));
+  top: calc((287 + var(--s)) * var(--u) - 1px); height: calc(137 * var(--u) + 1px);
+  background-position: calc(-110 * var(--u)) calc(-1045 * var(--u) + 1px);
+}
+.std__pc--l, .std__pc--r { top: calc(227 * var(--u)); height: calc(197 * var(--u)); }
+.std__pc--l { left: 0; width: calc(110 * var(--u)); background-position: 0 calc(-985 * var(--u)); }
+.std__pc--r { left: calc(835 * var(--u)); right: 0; background-position: calc(-835 * var(--u)) calc(-985 * var(--u)); }
+.std__band--cal   { --y0: 1184; --y1: 1330; margin-top: calc(40 * var(--u)); }
+.std__tank { display: block; width: 100%; height: auto; margin-top: calc(16 * var(--u)); }
+
+/* 6. the celebrations: pulled up into the open lower half of the temple tank (from 58% of its height,
+   which is 1.2496 × its width), between the banana stalks, so the two sections read as one */
+#celebrations { margin-top: calc(min(100vw, 560px) * -.525); padding-top: 0; padding-bottom: 1.4rem; }
+#celebrations .wrap { max-width: calc(min(100vw, 560px) * .64); }
+
+/* a word laid on a band, centred on row --y of the art */
+.std__t { position: absolute; left: 0; right: 0; top: calc((var(--y) - var(--y0)) * var(--u)); margin: 0; transform: translateY(-50%); white-space: nowrap; }
+.std__title { --y: 140; font: 400 11.5cqw/1 var(--f-script); color: var(--maroon); }
+.std__day   { --y: 362; padding-left: .32em; font: 500 3.2cqw/1 var(--f-ui); letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.std__date  { --y: 418; font: 500 7.6cqw/1 var(--f-serif); color: var(--maroon); }
+.std__time  { --y: 553; font: 600 4.1cqw/1 var(--f-serif); color: var(--ink); }   /* inside the muhurtham frame */
+
+/* the words between the bands, with room above and below */
+.std__city { margin: calc(34 * var(--u)) 0 calc(26 * var(--u)); font: 600 4.9cqw/1.2 var(--f-serif); color: var(--ink); }
+.std__line { margin: calc(26 * var(--u)) 6cqw 0; font: italic 500 4.3cqw/1.25 var(--f-serif); color: var(--ink-soft); }
+
+/* the four plaques on the brass rod: centred on each plaque, number above, label below */
+.std__unit { position: absolute; top: 0; bottom: 0; width: 0; }
+.std__unit--1 { left: 21.15%; }
+.std__unit--2 { left: 40.54%; }
+.std__unit--3 { left: 59.78%; }
+.std__unit--4 { left: 79.17%; }
+.std__num, .std__lab { position: absolute; left: 0; transform: translate(-50%, -50%); white-space: nowrap; }
+.std__num { top: calc((1044 - 758) * var(--u)); font: 400 8.4cqw/1 var(--f-display); color: var(--maroon); font-variant-numeric: tabular-nums; }
+.std__lab { top: calc((1118 - 758) * var(--u)); padding-left: .1em; font: 500 2.3cqw/1 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+
+/* the drawn calendar pill (x 202–736, rows 1219–1317): the whole pill is the button */
+.std__cal {
+  position: absolute; left: calc(202 * var(--u)); top: calc((1219 - 1184) * var(--u));
+  width: calc(534 * var(--u)); height: calc(98 * var(--u));
+  display: flex; align-items: center; justify-content: center; gap: 2cqw;
+  padding: 0; border: 0; border-radius: 999px; background: none; color: var(--maroon);
+}
+.std__cal svg { width: 4.4cqw; height: 4.4cqw; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.std__cal span { padding-left: .14em; font: 500 3.1cqw/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; }
+.std__cal:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.ceremony { padding: 1.6rem 0; border-top: 1px dashed var(--line); }
+.ceremony:first-child { border-top: 0; padding-top: 0; }
+
+/* ---------------------------------------------------------------------
+   7a. Every ceremony, inside a golden arch standing on a lotus in the water
+   (media/ceremony-lotus.webp, 1122 × 1402, transparent). Like the temple arch above, it is a border
+   image cut across its plain straight pillars (rows 520–700): the arch with its turmeric bowl above
+   and the lotus with its reflection below keep their shape, and only the pillars stretch to the
+   length of the words. --u is one pixel of the picture; it is 72% of the screen wide, up to 400px,
+   and the words are sized in --u so they shrink with it.
+   The arches go down the page in a zig-zag: the 1st, 3rd, 5th… on the left, the others on the
+   right, with space between them. As each one comes up the screen it glides in from beyond its
+   own side of the screen (script.js, lotusScroll), following the scroll.
+   --------------------------------------------------------------------- */
+#celebrations + #ceremonies { border-top: 0; padding-top: 0; }   /* no rule, and little space, between the temple tank and the lotus */
+#ceremonies { overflow-x: hidden; overflow-x: clip; }              /* the arches glide in from beyond the sides */
+#ceremonies .ceremony { padding: 0; border-top: 0; will-change: transform, opacity; }
+#ceremonies .ceremony + .ceremony { margin-top: 1.8rem; }
+#ceremonies .ceremony:nth-child(even) .lotus { margin-left: auto; }
+.lotus {
+  --fw: min(72vw, 400px);
+  --u: calc(var(--fw) / 1122);
+  width: var(--fw); margin-left: 0;
+  border-style: solid; border-color: transparent;
+  border-width: calc(520 * var(--u)) calc(190 * var(--u)) calc(702 * var(--u));
+  border-image: url("media/ceremony-lotus.webp") 520 190 702 fill stretch;
+}
+/* each ceremony's own picture (e.vignette) crowns the arch, in the space under its top (rows 210-460
+   of the picture, where the frame's own bowl was taken out). The border is outside the padding box,
+   so the rows are counted from the end of the top slice (row 520). */
+.lotus { position: relative; }
+.lotus__art {
+  position: absolute; left: 50%; top: calc((335 - 520) * var(--u));
+  width: auto; height: calc(250 * var(--u)); max-width: calc(480 * var(--u));
+  translate: -50% -50%; object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(74, 46, 26, .12));
+}
+/* the words: from just under the picture (row 460) to just above the lotus petals (row 810),
+   kept clear of the pillars */
+.lotus__in { margin: calc(25 * var(--u)) 0 calc(-120 * var(--u)); padding: 0 calc(14 * var(--u)); }
+.lotus__in h3 { margin: 0 0 calc(10 * var(--u)); font: 400 calc(118 * var(--u))/1.08 var(--f-script); color: var(--maroon); }
+.lotus__in p { margin: 0; }
+.lotus__in .line { margin-bottom: calc(26 * var(--u)); font-size: calc(56 * var(--u)); line-height: 1.25; }
+.lotus__when { font: 600 calc(42 * var(--u))/1.45 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--gold-deep); }
+.lotus__where { margin-top: calc(8 * var(--u)) !important; font-size: calc(60 * var(--u)); line-height: 1.25; color: var(--ink); }
+/* the calendar button */
+.lotus__actions { display: flex; justify-content: center; margin-top: calc(30 * var(--u)) !important; }
+.lotus__in .btn { margin: 0; min-height: 38px; padding: calc(16 * var(--u)) calc(36 * var(--u)); font-size: calc(34 * var(--u)); letter-spacing: .1em; white-space: nowrap; }
+
+/* once in, it floats gently in place: a slow rise and fall and an even slower sway from side to
+   side, at different speeds so the drift never repeats exactly. On its own layer, so the words
+   glide instead of jittering. */
+.lotus {
+  will-change: transform, translate;
+  animation:
+    lotusBob 8s cubic-bezier(.45, 0, .55, 1) infinite alternate,
+    lotusSway 13s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+@keyframes lotusBob { from { transform: translate3d(0, 2px, 0); } to { transform: translate3d(0, -9px, 0); } }
+@keyframes lotusSway { from { translate: -4px 0; } to { translate: 4px 0; } }
+
+/* the swans on the pond, between the last lotus and "Moments Together": no rule, little space */
+#ceremonies:has(+ #photos) { padding-bottom: 1rem; }
+#ceremonies + #photos { border-top: 0; padding-top: .5rem; }
+/* the venue, written in the open cream above the swans (the top 30% of media/swan-pond.webp,
+   1120 x 1226), the picture tucked up under it so the button sits just above the swans' heads */
+.venue { --w: min(100vw, 560px); position: relative; z-index: 1; width: calc(var(--w) * .62); margin: 0 auto; }
+.venue__label { display: flex; align-items: center; justify-content: center; gap: .7rem; margin: 0 0 .5rem !important; font: 600 .72rem/1 var(--f-ui); letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+.venue__label::before, .venue__label::after {
+  content: ''; width: 38px; height: 9px;
+  background:
+    radial-gradient(circle, var(--gold) 2.2px, transparent 2.6px) 0 50% / 9px 9px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 9px 50% / calc(100% - 9px) 1px no-repeat;
+}
+.venue__label::after { transform: scaleX(-1); }
+.venue__name { margin: 0 0 .35rem !important; font: 400 1.5rem/1.2 var(--f-display) !important; color: var(--maroon) !important; }
+.venue__addr { margin: 0 0 1.1rem !important; font: italic 500 1rem/1.35 var(--f-serif); color: var(--ink-soft); }
+.venue .venue__go {
+  white-space: nowrap;
+  gap: .5rem; padding: .85rem 1.6rem; background: var(--maroon); border-color: var(--maroon); color: #FBEFD8;
+  box-shadow: 0 6px 18px rgba(140, 29, 44, .22);
+}
+.venue__go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.pond-art { --w: min(100vw, 560px);   /* its sides run to the screen's edges on a phone */
+  display: block; width: var(--w); height: auto; margin: calc(var(--w) * -.36) auto .4rem; }
+
+/* ---------------------------------------------------------------------
+   8. The album: one photograph at a time inside the floral temple archway
+   (media/arch-frame.webp, 1039 x 1514, transparent inside). The photo sits behind the frame in
+   the arch's opening (x 154-881, rows 144-1446 of the frame), cut to its shape by
+   media/arch-mask.png (the opening, widened a little to run under the frame's inner edge), so the
+   pillars and the hanging jasmine strings lie over it.
+   --------------------------------------------------------------------- */
+/* the rod and its hanging lamps. Measured on the pictures: the rod (media/rod.webp) is 2111 x 195
+   at its source, the chains hang from row 146 (just under its bar); the album's archway is
+   1039 px wide at its source, its frame starts right under the heading, and the lamps hang at
+   x 67.5 / 140.5 (and mirrored) of it, the inner pair ending at row 206, the outer pair, which
+   hangs lower, at row 382. The heading has a fixed height so the chains always reach. */
+.gallery {
+  --rw: 100vw;                                         /* the rod runs from edge to edge of the screen */
+  --sw: min(80vw, 380px);
+  --bar: calc(var(--rw) * 146 / 2111);
+  --top: calc(var(--rw) * 195 / 2111 + 4.6rem);       /* where the archway starts */
+  position: relative;
+}
+.gallery__rod { display: block; width: var(--rw); max-width: none; height: auto; margin: 0 0 0 calc(50% - 50vw); position: relative; z-index: 2; }
+.gallery h2 { height: 2.3rem; margin: .8rem 0 1.5rem; line-height: 2.3rem; white-space: nowrap; }
+.lamp {
+  --x: 140.5; --end: 206; --lh: 94;
+  position: absolute; z-index: 1; top: var(--bar);
+  left: calc(50% - var(--sw) / 2 + var(--sw) * var(--x) / 1039);
+  width: calc(var(--sw) * 92 / 1039);
+  height: calc(var(--top) + var(--sw) * var(--end) / 1039 - var(--bar));
+  translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: lampSway 5s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+.lamp__chain { flex: 1; width: calc(var(--sw) * 15 / 1039); background: url("media/chain.png") 50% 100% / 100% auto repeat-y; }
+.lamp img { display: block; width: 100%; height: calc(var(--sw) * var(--lh) / 1039); }
+.lamp--1, .lamp--4 { --x: 67.5; --end: 382; --lh: 104; animation-duration: 6.2s; }
+.lamp--3 { --x: 898.5; animation-delay: -2.5s; }
+.lamp--4 { --x: 971.5; animation-delay: -3.1s; }
+.lamp--3 img, .lamp--4 img { transform: scaleX(-1); }
+@keyframes lampSway { from { rotate: -.6deg; } to { rotate: .6deg; } }
+
+.album { outline: none; --arch-mask: url("data:image/png;base64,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"); }   /* the arch opening (from media/arch-mask.png), inline so it also works when the page is opened as a file */
+.album:focus-visible .album__arch { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 12px; }
+.album__stage { position: relative; width: min(80vw, 380px); margin: 0 auto; }
+.album__arch, .album__mini { position: relative; aspect-ratio: 1039 / 1514; }
+.album__arch { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.album__win {
+  position: absolute; inset: 0;
+  -webkit-mask: var(--arch-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--arch-mask) 0 0 / 100% 100% no-repeat;
+}
+.album__img {
+  position: absolute; left: 14.8%; top: 9.5%; width: 70%; height: 86%;
+  object-fit: cover; object-position: 50% 30%;
+  opacity: 0; transform: scale(1.05);
+  transition: opacity .8s ease, transform 1.6s cubic-bezier(.2, .7, .2, 1);
+  pointer-events: none;
+}
+.album__img.is-on { opacity: 1; transform: none; }
+.album__frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+
+/* the round arrows, on the pillars at either side */
+.album__nav {
+  position: absolute; top: 54%; z-index: 1; width: 40px; height: 40px; margin-top: -20px;
+  display: grid; place-items: center; padding: 0;
+  border: 1px solid rgba(184, 137, 47, .55); border-radius: 50%;
+  background: rgba(251, 245, 234, .92); color: var(--gold-deep);
+  box-shadow: 0 2px 8px rgba(74, 46, 26, .12);
+}
+.album__nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.album__nav--prev { left: -14px; }
+.album__nav--next { right: -14px; }
+.album__nav:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.album__cap { min-height: 1.6em; margin: 1rem 0 .5rem !important; font: italic 500 1.15rem/1.4 var(--f-serif); color: var(--gold-deep); }
+.album__dots { display: flex; justify-content: center; gap: .1rem; margin-bottom: 1.1rem; }
+.album__dot { width: 26px; height: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.album__dot::before { content: ''; width: 8px; height: 8px; border-radius: 999px; background: rgba(138, 100, 32, .28); transition: width .3s var(--ease), background .3s; }
+.album__dot.is-on::before { width: 20px; background: var(--gold); }
+.album__thumbs { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+.album__thumb { width: 54px; padding: 0; border: 0; background: none; opacity: .55; transform: scale(.94); transition: opacity .3s, transform .3s var(--ease); }
+.album__thumb.is-on { opacity: 1; transform: none; }
+.album__thumb:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.album__mini .album__img { opacity: 1; transform: none; transition: none; }
+
+
+
+/* plain buttons and links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: .3rem;
+  padding: .6rem 1.3rem; border-radius: 999px; border: 1px solid var(--gold); background: transparent;
+  font: 500 .8rem/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--maroon); text-decoration: none;
+}
+.btn:disabled { opacity: .5; cursor: default; }
+.link { padding: 0; border: 0; background: none; font: inherit; color: var(--maroon); text-decoration: underline; text-underline-offset: 3px; }
+.btn:focus-visible, .link:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* the RSVP form */
+.form { display: grid; gap: 1.2rem; text-align: left; margin-top: 1.4rem; }
+.field { display: grid; gap: .4rem; margin: 0; padding: 0; border: 0; }
+.field > span, .field legend { font: 500 .75rem/1.4 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); padding: 0; }
+.field input[type="text"], .field textarea { width: 100%; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font: 500 1.05rem/1.4 var(--f-serif); color: var(--ink); }
+
+/* ---------------------------------------------------------------------
+   11. The RSVP board: a simple South Indian card. Cream, a fine double gold border, the lotus
+   ornament as its crown, and a row of kolam dots at its foot. Quiet underlined fields, the
+   answer as two pill buttons and the ceremonies as chips.
+   --------------------------------------------------------------------- */
+#rsvp .wrap { max-width: 460px; }
+#rsvp { border-top: 0; }   /* no rule above the RSVP board */
+.board {
+  position: relative; margin: 3rem auto 0; padding: 2.8rem 1.4rem 1.8rem;
+  background: linear-gradient(180deg, #FCF6EC, #F8EEDC);
+  border: 1px solid rgba(184, 137, 47, .7); border-radius: 18px;
+  box-shadow: inset 0 0 0 5px #FCF6EC, inset 0 0 0 6px rgba(184, 137, 47, .4), 0 12px 32px rgba(74, 46, 26, .08);
+}
+.board__crown { position: absolute; left: 50%; top: 0; width: 150px; height: auto; translate: -50% -58%; }
+.board h2 { margin-bottom: .3rem; font: 400 clamp(2.4rem, 11vw, 3rem)/1.1 var(--f-script); color: var(--maroon); }
+.board .form { gap: 1.4rem; margin-top: 1.6rem; }
+.board__kolam { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 1.6rem; }
+.board__kolam i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .7; }
+.board__kolam i:nth-child(2), .board__kolam i:nth-child(6) { width: 5px; height: 5px; }
+.board__kolam i:nth-child(3), .board__kolam i:nth-child(5) { width: 6px; height: 6px; background: var(--maroon); opacity: .55; }
+.board__kolam i:nth-child(4) { width: 9px; height: 9px; background: none; border: 1.5px solid var(--gold); opacity: 1; transform: rotate(45deg); border-radius: 2px; }
+
+/* quiet underlined fields */
+.board .field input[type="text"] { padding: .5rem .1rem; border: 0; border-bottom: 1px solid rgba(184, 137, 47, .55); border-radius: 0; background: transparent; }
+.board .field textarea { border-color: rgba(184, 137, 47, .4); border-radius: 12px; background: rgba(255, 255, 255, .45); }
+.board .field input[type="text"]:focus-visible { outline: none; border-bottom-color: var(--maroon); box-shadow: 0 1px 0 var(--maroon); }
+
+/* the answer: two pill buttons */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.seg__opt, .chip { position: relative; cursor: pointer; }
+.seg__opt input, .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg__opt span {
+  display: block; padding: .72rem .4rem; border: 1px solid rgba(184, 137, 47, .55); border-radius: 999px;
+  text-align: center; font: 500 1rem/1.2 var(--f-serif); color: var(--ink);
+  transition: background .25s, border-color .25s, color .25s;
+}
+.seg__opt input:checked + span { background: var(--maroon); border-color: var(--maroon); color: #FBEFD8; }
+.seg__opt input:focus-visible + span, .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* the ceremonies: chips */
+#chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip span {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .9rem;
+  border: 1px solid rgba(184, 137, 47, .45); border-radius: 999px;
+  font: 500 .95rem/1.2 var(--f-serif); color: var(--ink-soft);
+  transition: background .25s, border-color .25s, color .25s;
+}
+.chip input:checked + span { background: rgba(217, 174, 82, .16); border-color: var(--gold); color: var(--maroon); }
+.chip input:checked + span::before { content: '\2713'; font: 600 .8rem/1 var(--f-ui); color: var(--gold-deep); }
+
+/* the send button, filled */
+.board .form__submit { min-width: 62%; padding: .9rem 2rem; background: var(--maroon); border-color: var(--maroon); color: #FBEFD8; }
+.board .form__submit:disabled { opacity: .6; }
+#form-yes { display: grid; gap: 1.2rem; }
+#form-yes[hidden] { display: none; }
+.stepper { display: flex; align-items: center; gap: 1rem; }
+.stepper__btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold); background: var(--paper); font: 400 1.2rem/1 var(--f-ui); color: var(--maroon); }
+.stepper__btn:disabled { opacity: .35; cursor: default; }
+#guests-val { min-width: 2ch; text-align: center; font: 400 1.4rem/1 var(--f-display); }
+.form__error { margin: 0; color: var(--maroon); font-style: italic; }
+.form__error:empty { display: none; }
+.form > p:last-child { text-align: center; }
+.form__check:empty { display: none; }
+
+/* ---------------------------------------------------------------------
+   12. The ending: the oonjal in a Chettinad courtyard at sunset (media/ending.webp, 1086 x 1448)
+   closes the page. Its sky fades in from the parchment, and the closing words run down onto the
+   top of it, kept narrow enough to stay in the open sky between the roof eaves.
+   --------------------------------------------------------------------- */
+#thanks { padding-bottom: 0; border-top: 0; }
+#thanks .names { margin: .2rem 0 .5rem; display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+#thanks .names .amp { margin: .1rem 0; font: italic 500 .5em/1.2 var(--f-serif); color: var(--gold-deep); }
+#thanks p { margin-bottom: .35rem; }
+#thanks .wrap { position: relative; z-index: 1; max-width: calc(min(100vw, 640px) * .74); }
+.thanks__scene {
+  --w: min(100vw, 640px);
+  display: block; width: var(--w); height: auto; margin: calc(var(--w) * -.42) auto 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+}
+/* wider screens: the sides of the scene fade into the parchment too */
+@media (min-width: 640px) {
+  .thanks__scene {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to bottom, transparent 0, #000 34%), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+            mask-composite: intersect;
+  }
+}
+
+.made { margin-top: .9rem !important; font: 400 .95rem/1.4 var(--f-ui); letter-spacing: .02em; color: var(--ink-soft); }
+.made a { font-weight: 600; color: var(--maroon); text-decoration: none; }
+/* the page ends on the picture itself */
+#thanks .thanks__scene { margin-bottom: 0; }
+body { margin-bottom: 0; }
+
+.music-btn {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 25;
+  width: 46px; height: 46px; padding: 0; display: grid; place-items: center;
+  border: 1px solid rgba(184, 137, 47, .6); border-radius: 50%;
+  background: rgba(251, 245, 234, .92); color: var(--maroon);
+  box-shadow: 0 4px 14px rgba(74, 46, 26, .16);
+}
+.music-btn[hidden] { display: none; }
+.music-btn { box-shadow: inset 0 0 0 3px rgba(251, 245, 234, .92), inset 0 0 0 4px rgba(184, 137, 47, .45), 0 4px 14px rgba(74, 46, 26, .16); }
+.music-btn svg { width: 26px; height: 26px; overflow: visible; }
+.music-btn__ring { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; animation: bellRing 1.2s ease-in-out infinite; }
+.music-btn__bell { transform-origin: 12px 2.9px; animation: bellSwing 2.4s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes bellSwing { from { rotate: -9deg; } to { rotate: 9deg; } }
+@keyframes bellRing { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+.music-btn.is-off .music-btn__bell { animation: none; opacity: .55; }
+.music-btn.is-off .music-btn__ring { animation: none; opacity: 0; }
+.music-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 30; translate: -50% 0;
+  max-width: calc(100% - 32px); padding: .7rem 1.2rem; border-radius: 999px;
+  background: var(--maroon); color: #FBEFD8; font: 500 .9rem/1.3 var(--f-ui);
+  opacity: 0; transition: opacity .35s; pointer-events: none;
+}
+.toast.is-shown { opacity: 1; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

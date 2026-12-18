@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reyansh &amp; Myra · Wedding</title>
+<meta name="description" content="You are invited to the wedding of Reyansh and Myra.">
+<meta name="theme-color" content="#F2E0CA">
+<!-- the DreamyVibes logo in the browser tab, the same on every page of the site -->
+<link rel="icon" href="/dreamyvibes/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/dreamyvibes/assets/brand/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/dreamyvibes/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/dreamyvibes/assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Ring Box's fonts: Alex Brush for the names, Cormorant Garamond for the words -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Alex+Brush&amp;display=swap" rel="stylesheet">
+<link fetchpriority="high" rel="preload" as="image" href="media/film-first.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main>
+
+<!-- ===== Opening film: tap the seam of the ivory curtains, they part onto a garden with a white
+     pavilion; the names and families are written into the open cream sky while the film plays on. ===== -->
+<section class="film" id="home" aria-label="Opening">
+  <div class="film__pin">
+    <div class="film__stage" id="stage">
+      <img class="film__still film__still--first" src="media/film-first.webp" alt="" decoding="async" fetchpriority="high">
+      <!-- preload="none": script.js asks for the film only once the curtains are on the screen, so it never
+           slows down the first picture -->
+      <video class="film__video" id="film" muted playsinline preload="none" poster="media/film-first.webp" aria-hidden="true" tabindex="-1">
+        <source src="media/film.mp4" type="video/mp4">
+        <source src="media/film.webm" type="video/webm">
+      </video>
+      <!-- data-src: script.js asks for the last frame once the curtains are on the screen -->
+      <img class="film__still film__still--last" id="still-last" data-src="media/film-last.webp" alt="A garden with a white pavilion hung with roses and ivory curtains, between two carved pavilions, under a soft cream sky" decoding="async">
+      <!-- built by script.js: each name, "Daughter of" / "Son of", the parents, and "&" between them -->
+      <div class="film__details" id="details"></div>
+    </div>
+    <!-- the cream floral wallpaper grows out of the foot of the film once it has finished -->
+    <div class="film__floor" aria-hidden="true"><i></i></div>
+
+    <div class="film__gate" id="gate">
+      <button class="film__tap" type="button" id="open" aria-label="Open the invitation">
+        <span class="film__ring" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <button class="film__skip" type="button" id="skip">Skip</button>
+  </div>
+</section>
+
+<!-- ===== After the film: the page scrolls on over the cream floral wallpaper (media/wallpaper.webp,
+     the same as Ring Box's). ===== -->
+<div class="scroller" id="invitation">
+  <!-- 2. the invitation in the gold frame (media/frame.webp, Ring Box's): the heading, the words,
+       then each name with their family (from content.js, by script.js) -->
+  <section class="invite" id="couple" aria-label="The invitation">
+    <div class="invite__card" id="card"></div>
+  </section>
+
+  <!-- 3. save the date: the champagne gold emblem (media/date-cover.webp, drawn on the canvas by
+       script.js) over the same shape in ivory with the same gold rim (media/date-under.webp), where
+       the date lies: scratch the gold away and the date shows, then a few petals spread out -->
+  <section class="sd" id="date" aria-label="Save the date">
+    <h2 class="sd__title" data-text="saveDate.title"></h2>
+    <div class="sd__piece" id="sd-piece">
+      <img class="sd__under" src="media/date-under.webp" alt="" width="760" height="737" decoding="async" loading="lazy">
+      <div class="sd__date" id="sd-date"></div>
+      <canvas class="sd__foil" id="sd-foil" width="760" height="737" tabindex="0" role="button"></canvas>
+      <!-- the petals that spread out once the date shows (script.js adds them) -->
+      <div class="sd__petals" id="sd-petals" aria-hidden="true"></div>
+      <!-- a cartoon hand rubbing over the gold, until the first scratch -->
+      <img class="sd__hand" src="media/hand.webp" alt="" aria-hidden="true" decoding="async" loading="lazy">
+    </div>
+    <div class="sd__under-line">
+      <p class="sd__hint" data-text="saveDate.hint"></p>
+      <p class="sd__after" data-text="saveDate.after"></p>
+    </div>
+  </section>
+
+  <!-- 4. the celebrations begin: the heading and a few words under an ivory and champagne-gold vine
+       with white roses above them (media/vine.webp, 1100 × 138, see-through) -->
+  <section class="cel" id="celebrations" aria-label="The celebrations">
+    <img class="cel__vine" src="media/vine.webp" alt="" width="1100" height="138" decoding="async" loading="lazy">
+    <h2 class="cel__title" data-text="celebrations.heading"></h2>
+    <p class="cel__text" data-text="celebrations.text"></p>
+    <!-- the bride and groom on an ivory and gold sofa under a garland of white roses (media/couple.webp, see-through) -->
+    <img class="cel__couple" src="media/couple.webp" alt="An illustration of the bride resting her head on the groom's shoulder on an ivory and gold sofa, under a branch of white roses" width="900" height="899" decoding="async" loading="lazy">
+  </section>
+
+  <!-- 5. the ceremonies: one ivory and champagne-gold Jharokha frame each (media/jharokha-top, -mid and
+       -bottom.webp, cut from one 1122 × 1402 picture: only the plain middle of its sides stretches),
+       with the ceremony's own picture. Built by script.js from events in content.js. -->
+  <section class="evs" id="ceremonies" aria-label="The ceremonies">
+    <div id="ceremony-list"></div>
+  </section>
+
+  <!-- the venue, the same for every ceremony: written once, with one Directions button -->
+  <section class="venue" id="venue" aria-label="The venue">
+    <p class="venue__kicker" data-text="venue.kicker"></p>
+    <h2 class="venue__name" data-text="venue.name"></h2>
+    <p class="venue__addr" data-text="venue.address"></p>
+    <p class="venue__act"><a class="venue__btn" id="venue-btn" target="_blank" rel="noopener"><svg class="venue__pin" viewBox="0 0 24 30" aria-hidden="true" focusable="false"><path d="M12 29C12 29 2.5 18.6 2.5 11.5a9.5 9.5 0 0 1 19 0C21.5 18.6 12 29 12 29Z" fill="#A47A36" stroke="#7A5426" stroke-width=".9"/dreamyvibes/><g fill="#FFF8EC" stroke="#E7D3A8" stroke-width=".4"><ellipse cx="12" cy="7.4" rx="2.1" ry="2.9" transform="rotate(0 12 11.3)"/dreamyvibes/><ellipse cx="12" cy="7.4" rx="2.1" ry="2.9" transform="rotate(72 12 11.3)"/dreamyvibes/><ellipse cx="12" cy="7.4" rx="2.1" ry="2.9" transform="rotate(144 12 11.3)"/dreamyvibes/><ellipse cx="12" cy="7.4" rx="2.1" ry="2.9" transform="rotate(216 12 11.3)"/dreamyvibes/><ellipse cx="12" cy="7.4" rx="2.1" ry="2.9" transform="rotate(288 12 11.3)"/dreamyvibes/></g><circle cx="12" cy="11.3" r="1.4" fill="#D9B262"/></svg><span>Directions</span></a></p>
+  </section>
+
+  <!-- 8. the couple's photographs: one at a time in an arched gold frame, the ones either side peeking
+       in. Swipe, or the arrows on a computer (Blossom Palace's album). Built from gallery in content.js. -->
+  <section class="alb" id="album" aria-labelledby="album-title">
+    <p class="alb__kicker" data-text="album.kicker"></p>
+    <h2 class="alb__title" id="album-title" data-text="album.title"></h2>
+    <div class="alb__view">
+      <div class="alb__track" id="album-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="The couple's photographs"></div>
+      <button class="alb__nav alb__nav--prev" type="button" id="album-prev" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+      <button class="alb__nav alb__nav--next" type="button" id="album-next" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+    </div>
+    <p class="alb__caption" id="album-caption"></p>
+    <p class="alb__hint" id="album-hint" data-text="album.hint"></p>
+  </section>
+
+  <!-- 11. RSVP: Ring Box's form, in the Banarasi Jharokha frame (media/rsvp-top, -mid, -bottom.webp).
+       Replies go through the shared RSVP client (assets/lib/rsvp-client.js). -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+    <div class="rsvp__card">
+      <div class="rsvp__frame" aria-hidden="true"><i class="rf-mid"></i><i class="rf-top"></i><i class="rf-bot"></i></div>
+      <p class="rsvp__eyebrow r-in" id="rsvp-eyebrow"></p>
+      <h2 class="rsvp__title r-in" id="rsvp-title"></h2>
+      <p class="rsvp__by r-in" id="rsvp-by"></p>
+
+      <div class="rsvp__pane" id="rsvp-form-wrap">
+        <form class="rf" id="rsvp-form" novalidate>
+          <div class="rf__field r-in">
+            <input class="rf__input" id="rf-name" name="name" type="text" autocomplete="name" placeholder=" " maxlength="80" required>
+            <label class="rf__label" for="rf-name">Your name</label>
+            <span class="rf__line" aria-hidden="true"></span>
+          </div>
+
+          <fieldset class="rf__choice r-in">
+            <legend class="rf__legend">Will you be there?</legend>
+            <div class="rf__toggle" id="rf-toggle">
+              <span class="rf__glide" aria-hidden="true"></span>
+              <label class="rf__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+              <label class="rf__opt"><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
+            </div>
+          </fieldset>
+
+          <!-- only when accepting: opens and closes smoothly -->
+          <div class="rf__more" id="rf-more">
+            <!-- "Regretfully decline": a few warm words in the guests' place, so the card never feels empty -->
+            <div class="rf__miss" id="rf-miss" aria-live="polite">
+              <svg class="rf__miss-bloom" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g fill="#FFF8EC" stroke="#C9A35C" stroke-width=".9"><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(0 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(72 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(144 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(216 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(288 20 20)"/dreamyvibes/></g><circle cx="20" cy="20" r="4.3" fill="#C9A35C"/></svg>
+              <p class="rf__miss-title">We will miss you</p>
+              <p class="rf__miss-text" id="rf-miss-text">Your presence would have made our day complete. Though you cannot be with us, your love and blessings will be with us as we begin our forever.</p>
+            </div>
+            <div class="rf__more-in">
+              <div class="rf__guests">
+                <span class="rf__legend" id="rf-guests-label">Guests, including you</span>
+                <div class="rf__stepper" role="group" aria-labelledby="rf-guests-label">
+                  <button class="rf__step" type="button" data-step="-1" aria-label="One guest fewer">&minus;</button>
+                  <output class="rf__count" id="rf-count" aria-live="polite">1</output>
+                  <button class="rf__step" type="button" data-step="1" aria-label="One guest more">+</button>
+                </div>
+                <input type="hidden" name="guests" value="1">
+              </div>
+              <!-- which celebrations: one gold pill each, all ticked to begin with (script.js; hidden with only one) -->
+              <fieldset class="rf__events" id="rf-events">
+                <legend class="rf__legend">Which celebrations will you join?</legend>
+                <div class="rf__chips" id="rf-chips"></div>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="rf__field rf__field--note r-in">
+            <textarea class="rf__input rf__input--note" id="rf-note" name="message" rows="1" placeholder=" " maxlength="600"></textarea>
+            <label class="rf__label" for="rf-note">A blessing or a note <i>(optional)</i></label>
+            <span class="rf__line" aria-hidden="true"></span>
+          </div>
+
+          <p class="rf__error" id="rsvp-error" role="alert"></p>
+          <button class="rf__send r-in" type="submit">
+            <span class="rf__send-text">Send my reply</span>
+            <span class="rf__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <div class="rf__check" id="rsvp-turnstile"></div>
+        </form>
+      </div>
+
+      <div class="rsvp__pane rsvp__done" id="rsvp-done" hidden tabindex="-1">
+        <div class="rd__seal-wrap" aria-hidden="true">
+          <svg class="rd__seal" viewBox="0 0 80 80">
+            <circle class="rd__ring" cx="40" cy="40" r="34"/>
+            <path class="rd__tick" d="M27 41l9 9 17-19"/>
+          </svg>
+          <span class="rd__glints"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <h3 class="rd__thanks" id="rsvp-thanks"></h3>
+        <p class="rd__note" id="rsvp-note"></p>
+        <div class="rd__actions">
+          <button class="rd__link" type="button" id="rsvp-edit">Change my reply</button>
+          <button class="rd__link" type="button" id="rsvp-copy" hidden>Copy a link to change it later</button>
+        </div>
+        <p class="rd__status" id="rsvp-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. The thank-you (media/ending.webp, 941 × 1672): an ivory mandap with two seats, white peacocks and
+       jasmine vines at sunset; its top fades into the wallpaper. The words are in its open cream sky. -->
+  <section class="end" id="thank-you" aria-label="Thank you">
+    <div class="end__frame">
+      <img class="end__scene" src="media/ending.webp" alt="An ivory mandap hung with roses and jasmine, two seats beneath it and a lamp lit before them, between white peacocks at sunset" width="941" height="1672" loading="lazy" decoding="async">
+      <div class="end__words">
+        <h2 class="end__title" data-text="closing.heading"></h2>
+        <p class="end__text" data-text="closing.text"></p>
+        <p class="end__names" id="end-names"></p>
+        <p class="end__when" id="end-when"></p>
+        <p class="end__families" data-text="closing.families"></p>
+        <p class="end__made">Your dream comes true with<br><a href="../../../index.html">dreamyvibes.in</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- pause or play the song (shown once the curtains are tapped; script.js, from music in content.js).
+     While it plays, the ivory blossom turns slowly and a soft gold ring goes out from it. -->
+<button class="music" id="music-btn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+  <svg class="music__bloom" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <g fill="#FFF8EC" stroke="#C9A35C" stroke-width=".9"><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(0 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(72 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(144 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(216 20 20)"/dreamyvibes/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(288 20 20)"/></g>
+    <g fill="none" stroke="#D9BE88" stroke-width=".7" stroke-linecap="round"><path d="M20 16.5V6.5" transform="rotate(0 20 20)"/dreamyvibes/><path d="M20 16.5V6.5" transform="rotate(72 20 20)"/dreamyvibes/><path d="M20 16.5V6.5" transform="rotate(144 20 20)"/dreamyvibes/><path d="M20 16.5V6.5" transform="rotate(216 20 20)"/dreamyvibes/><path d="M20 16.5V6.5" transform="rotate(288 20 20)"/></g>
+    <circle cx="20" cy="20" r="4.3" fill="#C9A35C" stroke="#A47A36" stroke-width=".6"/>
+  </svg>
+</button>
+
+<script src="content.js"></script>
+<script src="../../../assets/lib/dv.js"></script>
+<!-- smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt) -->
+<script src="../../../assets/lib/vendor/lenis.min.js"></script>
+<script src="../../../assets/lib/rsvp-client.js"></script>
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

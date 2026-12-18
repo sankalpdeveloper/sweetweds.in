@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arjun &amp; Siya · Shubh Vivah</title>
+  <!-- the DreamyVibes logo in the browser tab, the same on every page of the site -->
+  <link rel="icon" href="/dreamyvibes/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/dreamyvibes/assets/brand/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/dreamyvibes/assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="/dreamyvibes/assets/brand/apple-touch-icon.png">
+  <meta name="description" content="Together with our families, we joyfully invite you to celebrate our wedding.">
+  <meta name="theme-color" content="#2a0f0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Hindi&display=swap">
+  <link fetchpriority="high" rel="preload" as="image" href="media/door-poster.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../../assets/lib/dv.js"></script>
+  <script src="content.js"></script>
+  <script src="sound.js"></script>
+  <script src="../../../assets/lib/rsvp-client.js"></script>
+  <script src="script.js"></script>
+  <!-- scroll-linked scenes (assets/lib/vendor/README.txt); deferred so the door shows first -->
+  <script src="../../../assets/lib/vendor/gsap.min.js" defer></script>
+  <script src="../../../assets/lib/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../../../assets/lib/vendor/lenis.min.js" defer></script>
+</head>
+<body>
+  <main class="stage" id="stage">
+
+    <!-- ============ The video: stays on screen the whole time ============
+         It plays the doors opening, the invitation's details appear over it while it
+         is still playing, and at 0:08 it simply pauses and stays as the background.
+         MP4 (H.264) for phones and most browsers; WebM (VP9) for browsers without H.264,
+         such as VS Code's preview and some Linux builds. The browser picks the first it can play. -->
+    <video class="video" id="doorVideo" poster="media/door-poster.webp"
+           playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback>
+      <source src="media/door.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+      <source src="media/door.webm" type='video/webm; codecs="vp9, opus"'>
+    </video>
+
+    <!-- ============ The invitation, layered over the video ============ -->
+    <section class="card" id="card" aria-label="Wedding invitation">
+      <!-- backup only: the 0:08 frame as a picture, used if the video can't play or on "Skip" -->
+      <img class="card__bg" id="cardBg" src="media/door-end.webp" alt="" width="1080" height="1920" loading="lazy">
+
+      <!-- portrait frame in the middle of the screen (the whole screen on phones) -->
+      <div class="frame frame--back">
+      <!-- gold Rajasthani arch -->
+      <svg class="arch" viewBox="0 0 360 1000" aria-hidden="true">
+        <defs>
+          <path id="arch-half" pathLength="1" d="M180 4 C178 16 170 22 160 25 C146 29 134 34 130 47 A31 31 0 0 0 79 85 A30 30 0 0 0 43 127 A30 30 0 0 0 21 180 C4 186 -2 210 4 232 C8 246 14 252 12 260 C10 266 4 266 4 272 L4 1000"/>
+          <g id="arch-ticks">
+            <path d="M127 51 l6 6 m0 -6 l-6 6 M76 89 l6 6 m0 -6 l-6 6 M40 131 l6 6 m0 -6 l-6 6 M18 184 l6 6 m0 -6 l-6 6"/>
+          </g>
+          <!-- the right leg fades out where the chhatri stands in front of it -->
+          <linearGradient id="arch-fade" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="300">
+            <stop offset="0" stop-color="#fff"/dreamyvibes/><stop offset="1" stop-color="#000"/>
+          </linearGradient>
+          <mask id="arch-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="380" height="1020">
+            <rect x="-10" y="-10" width="190" height="1020" fill="#fff"/>
+            <rect x="180" y="-10" width="190" height="1020" fill="url(#arch-fade)"/>
+          </mask>
+        </defs>
+        <g class="arch__line" fill="none" stroke-linecap="round" mask="url(#arch-mask)">
+          <use href="#arch-half"/>
+          <use href="#arch-half" transform="translate(360 0) scale(-1 1)"/>
+        </g>
+        <g class="arch__ticks" fill="none" stroke-linecap="round">
+          <use href="#arch-ticks"/>
+          <use href="#arch-ticks" transform="translate(360 0) scale(-1 1)"/>
+        </g>
+      </svg>
+
+      <!-- hanging temple bells -->
+      <svg class="bell bell--long" viewBox="0 0 40 200" aria-hidden="true"><use href="#bell"/></svg>
+      <svg class="bell bell--short" viewBox="0 0 40 200" aria-hidden="true"><use href="#bell"/></svg>
+      </div>
+
+      <!-- flowers sit in the real corners of the screen -->
+      <img class="flowers flowers--top" src="media/bougainvillea.webp" alt="" width="209" height="308" decoding="async">
+      <img class="flowers flowers--bottom" src="media/roses.webp" alt="" width="152" height="184" decoding="async">
+
+      <div class="petals" id="petals" aria-hidden="true"></div>
+
+      <div class="frame frame--front">
+      <div class="words">
+        <div class="group group--top">
+          <svg class="ganesha" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 19 L25.5 11 L29 14 L32 5 L35 14 L38.5 11 L40 19"/>
+              <circle cx="32" cy="3.4" r="1.4"/>
+              <path d="M23 21 Q32 15 41 21"/>
+              <path d="M23 21 C11 16 6 33 16 40 C19.5 42.5 23 39 23.5 34"/>
+              <path d="M41 21 C53 16 58 33 48 40 C44.5 42.5 41 39 40.5 34"/>
+              <path d="M30.3 19.6 Q32 23.4 33.7 19.6"/>
+              <path d="M32 25 C29.5 34 29.5 44 33.5 51 C37 57 45.5 56 45.5 50 C45.5 46.5 41.5 45.5 39.5 48"/>
+              <path d="M27.6 35 Q25.6 39 26.4 42.5"/>
+            </g>
+            <circle cx="27.5" cy="27" r="1.3"/dreamyvibes/><circle cx="36.5" cy="27" r="1.3"/>
+          </svg>
+          <p class="invocation" data-field="invocation">॥ श्री गणेशाय नमः ॥</p>
+          <p class="guest" id="guest" hidden></p>
+        </div>
+
+        <h1 class="names">
+          <span class="name" data-field="first">Arjun</span>
+          <span class="parents" data-field="firstParents" hidden></span>
+          <span class="and"><i></i>and<i></i></span>
+          <span class="name" data-field="second">Siya</span>
+          <span class="parents" data-field="secondParents" hidden></span>
+        </h1>
+      </div>
+
+      <!-- invites the guest down to the lake (and the wedding date) -->
+      <a class="scroll-cue" id="scrollCue" href="#lake" aria-label="Scroll down to the wedding date">
+        <span>Scroll</span><i aria-hidden="true"></i>
+      </a>
+      </div>
+    </section>
+
+    <!-- ============ First view: tap the closed doors (sits over the video's first frame) ============ -->
+    <div class="door" id="door" role="button" tabindex="0" aria-label="Tap the door to open the invitation">
+      <span class="door__glow" aria-hidden="true"></span>
+      <p class="door__hint" aria-hidden="true">
+        <span class="door__hint-small" data-field="doorGreeting">Padharo Sa</span>
+        <span class="door__hint-main" data-field="doorHint">Tap the door to enter</span>
+      </p>
+      <span class="door__spinner" aria-hidden="true"></span>
+    </div>
+    <button class="skip" id="skip" type="button" hidden>Skip</button>
+
+    <!-- shared drawing for both bells -->
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#7a4b17"/>
+          <stop offset=".35" stop-color="#e9c46f"/>
+          <stop offset=".55" stop-color="#f7e0a0"/>
+          <stop offset="1" stop-color="#8a5a1e"/>
+        </linearGradient>
+        <g id="bell">
+          <line x1="20" y1="0" x2="20" y2="148" stroke="#9a6a2a" stroke-width="1.6" stroke-dasharray="4 2.2" stroke-linecap="round"/>
+          <circle cx="20" cy="40" r="2.6" fill="url(#gold)"/>
+          <circle cx="20" cy="82" r="2.6" fill="url(#gold)"/>
+          <circle cx="20" cy="124" r="2.6" fill="url(#gold)"/>
+          <path d="M16 150 h8 l-1.5 4 h-5 z" fill="url(#gold)"/>
+          <path d="M20 152 C12 152 10.5 158 10.5 166 L9 180 C8.6 184 5 185 5 188 L35 188 C35 185 31.4 184 31 180 L29.5 166 C29.5 158 28 152 20 152 Z" fill="url(#gold)" stroke="#6e4413" stroke-width=".8"/>
+          <path d="M11 172 h18" stroke="#6e4413" stroke-width=".7" opacity=".6"/>
+          <rect x="4" y="187" width="32" height="3.2" rx="1.6" fill="url(#gold)" stroke="#6e4413" stroke-width=".6"/>
+          <circle cx="20" cy="194" r="3" fill="url(#gold)" stroke="#6e4413" stroke-width=".6"/>
+        </g>
+      </defs>
+    </svg>
+  </main>
+
+  <!-- ============ Scroll down: out across the lake, to the wedding date ============
+       Appears once the doors have opened. It starts on open water, continuing the
+       water at the bottom of the first view, so the two read as one scene. -->
+  <section class="lake" id="lake" aria-label="Wedding date and venue">
+    <!-- the water's reflection of the view above: the 0:08 frame (chhatri, palace water)
+         and the roses, mirrored at the join, rippled, fading into the open lake below -->
+    <div class="reflect" aria-hidden="true">
+      <!-- already mirrored and rippled (baked into the pictures, so the phone only shows them) -->
+      <img class="reflect__scene" src="media/reflect-scene.webp" alt="" width="1080" height="1920" decoding="async">
+      <div class="reflect__roses"><img src="media/reflect-roses.webp" alt="" width="152" height="184" decoding="async"></div>
+    </div>
+    <!-- the couple in their sandstone chhatri, standing on the water in the middle of the
+         lake, its rippled reflection below; the gold frame with the date begins under it -->
+    <figure class="couple" aria-label="The couple in a sandstone chhatri on the lake">
+      <img class="couple__reflect" src="media/couple-reflect.webp" alt="" width="840" height="566" loading="lazy" decoding="async">
+      <img class="couple__art" src="media/couple.webp" alt="The bride and groom, hand in hand, under a carved sandstone chhatri" width="840" height="1232" loading="lazy" decoding="async">
+    </figure>
+    <div class="lake__art" aria-hidden="true">
+      <img src="media/lake.webp" alt="" width="1080" height="1935" loading="lazy" decoding="async">
+      <!-- the three floating diyas, so their flames can flicker -->
+      <span class="diya" style="--x: 80%;   --y: 73.3%; --d: 2.3s"></span>
+      <span class="diya" style="--x: 27.7%; --y: 80.7%; --d: 2.9s"></span>
+      <span class="diya" style="--x: 68.4%; --y: 85.6%; --d: 2.6s"></span>
+    </div>
+    <!-- the open water carries on up above the lake picture (drawn after it, so it covers the far shore): its own water, mirrored at the
+         join (media/lake-up.webp), so the lake page can be taller and hold the couple -->
+    <div class="lake__up" aria-hidden="true"><img src="media/lake-up.webp" alt="" width="1080" height="1084" loading="lazy" decoding="async"></div>
+
+    <!-- the gold Rajasthani frame in the middle of the river, holding the date. It scrolls up
+         with the page; its base sits on the bottom edge of the screen once the lake fills it.
+         Drawn with border-image: the arch and corner ornaments keep their exact shape and only
+         the plain side rails grow, so the frame can be as tall as the screen needs. -->
+    <div class="panel">
+      <div class="panel__frame">
+      <div class="panel__words">
+        <p class="lake__flame lrise" aria-hidden="true"><i></i><svg viewBox="0 0 20 28"><path d="M10 1 C13 7 17 11 17 17 A7 7 0 0 1 3 17 C3 11 7 7 10 1 Z"/></svg><i></i></p>
+        <p class="date__title lrise" data-field="dateTitle">शुभ विवाह</p>
+        <p class="date__label lrise" data-field="dateLabel">Save the date</p>
+        <p class="date__row lrise">
+          <span class="date__side" data-field="weekday">Day</span>
+          <span class="date__day" data-field="day">DD</span>
+          <span class="date__side" data-field="month">Month</span>
+        </p>
+        <p class="date__year lrise" data-field="year">Year</p>
+        <!-- the Hindu calendar date (hidden when content.js leaves it empty) -->
+        <p class="tithi lrise" data-field="tithi" hidden></p>
+        <!-- the muhurat, and a live countdown to it (filled in by script.js from content.js) -->
+        <p class="muhurat lrise" id="muhurat" hidden><span data-field="timeLabel">Shubh Muhurat</span> · <span data-field="time"></span></p>
+        <div class="countdown lrise" id="countdown" hidden role="timer" aria-label="Time until the wedding">
+          <span class="countdown__tile"><b data-cd="d">0</b><i>Days</i></span>
+          <span class="countdown__tile"><b data-cd="h">00</b><i>Hours</i></span>
+          <span class="countdown__tile"><b data-cd="m">00</b><i>Mins</i></span>
+          <span class="countdown__tile"><b data-cd="s">00</b><i>Secs</i></span>
+        </div>
+        <p class="countdown__done lrise" id="countdownDone" hidden>The celebrations have begun</p>
+        <p class="heart lrise" aria-hidden="true"><i></i><svg viewBox="0 0 24 22"><path d="M12 21 C5 15 1 11.5 1 7 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 23 7 C23 11.5 19 15 12 21 Z"/></svg><i></i></p>
+        <p class="venue__label lrise" data-field="venueLabel">at the palace on the lake</p>
+        <p class="venue lrise" data-field="venue">Venue Location</p>
+        <p class="venue-note lrise" data-field="venueNote">Invitation to follow</p>
+        <a class="venue__map lrise" id="venueMap" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22 C12 22 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 22 12 22 Z M12 12 A2.5 2.5 0 1 0 12 7 A2.5 2.5 0 1 0 12 12 Z"/dreamyvibes/></svg><span data-field="mapLabel">Show us the way</span></a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Next page: inside the palace – carved ivory wall ============
+       Follows the lake. The wall picture fills the screen; add this page's
+       content inside .hall__content. -->
+  <section class="hall" id="hall" aria-label="Inside the palace">
+    <!-- the carved ivory wall runs all the way down to the mandap: the wall picture's top
+         (media/wall-top.webp), its carved panels repeated as far as the celebrations need
+         (media/wall-tile.webp), then its own lower part, melting into the ivory behind the
+         mandap (media/wall-foot.webp). script.js sets its height (--wall-h). -->
+    <div class="hall__art" aria-hidden="true">
+      <div class="hall__wall">
+        <img class="hall__wall-top" src="media/wall-top.webp" alt="" width="1080" height="1283" loading="lazy" decoding="async">
+        <div class="hall__wall-grow"></div>
+        <img class="hall__wall-foot" src="media/wall-foot.webp" alt="" width="1080" height="652" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <!-- the golden palace arch: two flowering chhatri pillars on the screen's two sides,
+         joined by a wide scalloped arch. The date frame above sits on its beam, and its
+         pillars hang down over the top of this page, tapering to points.
+         Drawn in five pieces – pillar, beam, crown, beam, pillar – so only the plain beams
+         stretch to span the screen; the pillars and the lotus crown keep their exact shape. -->
+    <div class="gate-wrap" aria-hidden="true">
+      <!-- the date frame's two gold rails and its ivory, carried on down behind the arch -->
+      <span class="gate__rails"></span>
+      <div class="gate gate--fill">
+        <span class="gate__p gate__pillar-l"></span><span class="gate__p gate__beam gate__beam-l"></span><span class="gate__p gate__crown"></span><span class="gate__p gate__beam gate__beam-r"></span><span class="gate__p gate__pillar-r"></span>
+      </div>
+      <div class="gate">
+        <span class="gate__p gate__pillar-l"></span><span class="gate__p gate__beam gate__beam-l"></span><span class="gate__p gate__crown"></span><span class="gate__p gate__beam gate__beam-r"></span><span class="gate__p gate__pillar-r"></span>
+      </div>
+    </div>
+    <div class="hall__content">
+      <!-- the celebrations, under the golden arch: each event's picture in a carved wooden
+           frame, its details on an arched ivory plaque below (built by script.js from the
+           events in content.js) -->
+      <section class="events" aria-labelledby="eventsTitle">
+        <!-- the heading sits up inside the golden arch, between its pillars -->
+        <div class="events__head">
+          <p class="events__intro" data-field="eventsIntro">two days of</p>
+          <h2 class="events__title" id="eventsTitle" data-field="eventsTitle">Mangal Utsav</h2>
+          <p class="events__rule" aria-hidden="true"><i></i><svg viewBox="0 0 20 28"><path d="M10 1 C13 7 17 11 17 17 A7 7 0 0 1 3 17 C3 11 7 7 10 1 Z"/></svg><i></i></p>
+        </div>
+        <div class="events__grid" id="eventsGrid"></div>
+      </section>
+      <!-- the carved sandstone pavilion with flowering vines, as wide as the screen: it starts
+           in the lower part of the wall, below empty wall under the golden arch, and carries
+           the page on; its ivory panel can hold this page's words -->
+      <div class="shrine">
+        <!-- the sacred havan fire burning in the pavilion's window, behind its hanging bell
+             (a still flame for guests who prefer less motion) -->
+        <picture class="havan">
+          <source srcset="media/havan-still.webp" media="(prefers-reduced-motion: reduce)">
+          <img src="media/havan.webp" alt="" width="280" height="458" loading="lazy" decoding="async">
+        </picture>
+        <!-- the pavilion is drawn in three parts so it can grow as tall as its details need:
+             the picture (media/mandap.webp) down to row 2280, then its carved pillars repeated
+             (a seamless 300-row stretch of the same picture), then the picture's last 127 rows -->
+        <div class="shrine__decor" aria-hidden="true">
+          <div class="shrine__top"><img src="media/mandap.webp" alt="" width="793" height="2408" loading="lazy" decoding="async"></div>
+          <div class="shrine__grow"></div>
+          <div class="shrine__foot"></div>
+        </div>
+        <!-- below the sacred fire, in the pavilion's ivory panel: the couple's photo album
+             (filled in by script.js from content.js) -->
+        <div class="details" id="details">
+
+          <!-- ===== the photo album: a little pile of prints. Swipe (or tap) and the top photo is
+               tossed aside and slips back under the pile, bringing the next one up ===== -->
+          <section class="album details__block" id="album" aria-labelledby="albumTitle" hidden>
+            <p class="details__side" data-field="albumSubtitle"></p>
+            <h3 class="details__caps" id="albumTitle" data-field="albumTitle">Our Album</h3>
+            <span class="details__rule" aria-hidden="true"></span>
+            <div class="album__stack" id="albumStack" tabindex="0" role="group" aria-roledescription="photo album" aria-label="Photo album: swipe, tap or use the arrow keys to see the next photo"></div>
+            <div class="album__nav">
+              <button class="album__btn" id="albumPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+              <p class="album__count" id="albumCount" aria-live="polite"></p>
+              <button class="album__btn" id="albumNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+      <!-- the pavilion's ending: its carved pillars end in kumbha and lotus pedestal bases -->
+      <div class="shrine-more" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ The RSVP: a palace jharokha ============
+       Between the pavilion's tapering pillars and the evening ghat, on the same parchment sky
+       (media/rsvp-sky.webp is the ghat picture's top row, softened, so both joins are seamless).
+       A compact, nearly square ivory card in a Rajasthani frame (media/rsvp-frame.webp, made with
+       Canva): gold paisley corners, flowering gold vines with lotus motifs along its sides and a
+       scalloped jharokha-shaped panel inside. Filled in and sent by script.js (rsvp in content.js). -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+    <div class="rsvp__sky" aria-hidden="true"></div>
+    <div class="rsvp__card">
+      <div class="rsvp__body">
+        <header class="rsvp__head">
+          <p class="rsvp__hi rs" lang="hi">पधारो सा</p>
+          <h2 class="rsvp__title rs" id="rsvpTitle">Will you join us?</h2>
+          <p class="rsvp__by rs" id="rsvpBy" hidden></p>
+        </header>
+
+        <div class="rsvp__panes">
+          <div class="rsvp__pane" id="rsvpFormWrap">
+            <form class="rform" id="rsvpForm" novalidate>
+              <label class="rfield rs">
+                <span class="rlabel rvh">Your name</span>
+                <input class="rinput" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Your name">
+              </label>
+
+              <fieldset class="rfield rs">
+                <legend class="rlabel rvh">Will you be there?</legend>
+                <div class="rchoice">
+                  <label class="rchoice__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+                  <label class="rchoice__opt"><input type="radio" name="attending" value="no"><span>Send blessings</span></label>
+                </div>
+              </fieldset>
+
+              <div class="ryes" id="rsvpYes">
+                <div class="ryes__in">
+                  <div class="rrow rs">
+                    <span class="rlabel" id="rsvpGuestsLabel">Guests, with you</span>
+                    <div class="rstep" role="group" aria-labelledby="rsvpGuestsLabel">
+                      <button class="rstep__btn" type="button" data-step="-1" aria-label="One fewer guest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12 H18"/></svg></button>
+                      <span class="rstep__val" id="rsvpGuests" aria-live="polite">1</span>
+                      <button class="rstep__btn" type="button" data-step="1" aria-label="One more guest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12 H18 M12 6 V18"/></svg></button>
+                      <input type="hidden" name="guests" value="1">
+                    </div>
+                  </div>
+                  <fieldset class="rfield rs" id="rsvpEventsWrap">
+                    <legend class="rlabel rvh">Which celebrations will you join?</legend>
+                    <div class="rchips" id="rsvpEvents"></div>
+                  </fieldset>
+                </div>
+              </div>
+
+              <label class="rfield rs">
+                <span class="rlabel rvh">A blessing for the couple (optional)</span>
+                <input class="rinput rinput--note" name="message" type="text" maxlength="300" placeholder="A blessing for the couple (optional)">
+              </label>
+
+              <p class="rerror" id="rsvpError" role="alert"></p>
+              <button class="rsend rs" type="submit"><span>Send my reply</span></button>
+            </form>
+          </div>
+
+          <div class="rsvp__pane rsending" id="rsvpSending" role="status" hidden>
+            <span class="rsending__lotus" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p class="rlabel">Sending your reply</p>
+          </div>
+
+          <div class="rsvp__pane rdone" id="rsvpDone" hidden tabindex="-1">
+            <svg class="rdone__mark" viewBox="0 0 52 52" aria-hidden="true"><circle pathLength="1" cx="26" cy="26" r="24"/dreamyvibes/><path pathLength="1" d="M15 27 L23 34 L37 19"/></svg>
+            <h3 class="rdone__thanks" id="rsvpThanks"></h3>
+            <p class="rdone__note" id="rsvpNote"></p>
+            <button class="rbtn" type="button" id="rsvpEdit">Change my reply</button>
+            <button class="rlink" type="button" id="rsvpCopy" hidden>Copy a link to change it from another phone</button>
+            <p class="rtoast" id="rsvpToast" role="status" hidden></p>
+          </div>
+          <div class="rcheck" id="rsvpTurnstile"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ The ending: an evening ghat on the lake ============
+       After the pavilion's tapering pillars, the ivory melts into one picture: a parchment
+       sky over the lake, palaces and a chhatri on its banks, diyas and petals on the water,
+       stone steps and flowers in the bottom corners. -->
+  <section class="finale" id="finale" aria-label="The ghat at evening">
+    <!-- the picture, with its diyas flickering on the water and a flock of birds crossing the
+         evening sky (positions are shares of the picture) -->
+    <div class="finale__scene" aria-hidden="true">
+      <img class="finale__art" src="media/ending-short.webp" alt="" width="941" height="1252" loading="lazy" decoding="async">
+      <span class="fdiya" style="--x: 23.6%; --y: 83.2%; --d: 2.4s"></span>
+      <span class="fdiya" style="--x: 37.4%; --y: 79.6%; --d: 2.9s"></span>
+      <span class="fdiya" style="--x: 60.8%; --y: 77.8%; --d: 2.2s"></span>
+      <span class="fdiya" style="--x: 80.4%; --y: 81.9%; --d: 2.7s"></span>
+      <span class="fdiya fdiya--small" style="--x: 57.1%; --y: 92.4%; --d: 2.5s"></span>
+      <div class="birds">
+        <svg class="bird" style="--bx: 0%;   --by: 0%;  --bd: 0s"   viewBox="0 0 24 10"><path d="M1 6 Q6 0 12 6 Q18 0 23 6"/></svg>
+        <svg class="bird" style="--bx: -7%;  --by: -9%; --bd: .3s"  viewBox="0 0 24 10"><path d="M1 6 Q6 0 12 6 Q18 0 23 6"/></svg>
+        <svg class="bird" style="--bx: -12%; --by: 7%;  --bd: .55s" viewBox="0 0 24 10"><path d="M1 6 Q6 0 12 6 Q18 0 23 6"/></svg>
+        <svg class="bird" style="--bx: -19%; --by: -3%; --bd: .15s" viewBox="0 0 24 10"><path d="M1 6 Q6 0 12 6 Q18 0 23 6"/></svg>
+        <svg class="bird" style="--bx: -25%; --by: 11%; --bd: .4s"  viewBox="0 0 24 10"><path d="M1 6 Q6 0 12 6 Q18 0 23 6"/></svg>
+      </div>
+    </div>
+    <!-- the closing words, over the picture's parchment sky -->
+    <div class="finale__words">
+      <p class="finale__rule" aria-hidden="true"><i></i><svg viewBox="0 0 20 28"><path d="M10 1 C13 7 17 11 17 17 A7 7 0 0 1 3 17 C3 11 7 7 10 1 Z"/></svg><i></i></p>
+      <p class="finale__closing" data-field="closing">Your presence is our good fortune</p>
+      <p class="finale__from" data-field="closingFrom"></p>
+      <p class="finale__tag" data-field="hashtag" hidden></p>
+      <p class="finale__brand">Your dream comes true with <a href="/dreamyvibes" target="_blank" rel="noopener">dreamyvibes.in</a></p>
+    </div>
+  </section>
+
+  <!-- background music: the shehnai takes over as the door's own music fades at 0:08, plays
+       through once and fades away (script.js, from music in content.js). The small round
+       button – a dhol that fills with gold as the guest scrolls – pauses it or plays it again. -->
+  <audio id="music" preload="none" playsinline></audio>
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+    <!-- a dhol on its side – two heads, gold bands and its criss-cross rope lacing – centred in
+         the medallion, that fills with gold, bottom to top, as the guest scrolls down the page
+         (like the other templates' rose and moon) -->
+    <svg class="dhol" viewBox="6 6 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="dhol-clip"><rect id="dholFill" x="0" y="37.6" width="52" height="0"/></clipPath>
+        <g id="dhol-art">
+          <!-- the barrel -->
+          <path d="M12 17 Q26 13 40 17 L40 35 Q26 39 12 35 Z" style="fill:var(--dh-body);stroke:var(--dh-line);stroke-width:.9;stroke-linejoin:round"/>
+          <!-- the rope lacing -->
+          <path d="M16.5 16.5 L19.2 35.9 L21.9 15.8 L24.6 36.4 L27.4 15.6 L30.1 36.2 L32.8 16.1 L35.5 35.5" style="fill:none;stroke:var(--dh-rope);stroke-width:.75;stroke-linejoin:round"/>
+          <path d="M16.5 35.5 L19.2 16.1 L21.9 36.2 L24.6 15.6 L27.4 36.4 L30.1 15.8 L32.8 35.9 L35.5 16.5" style="fill:none;stroke:var(--dh-rope);stroke-width:.75;stroke-linejoin:round;opacity:.75"/>
+          <!-- gold bands by each head -->
+          <path d="M15.6 16.1 Q17 26 15.6 35.9" style="fill:none;stroke:var(--dh-line);stroke-width:1.5"/>
+          <path d="M36.4 16.1 Q35 26 36.4 35.9" style="fill:none;stroke:var(--dh-line);stroke-width:1.5"/>
+          <!-- the two heads -->
+          <ellipse cx="12" cy="26" rx="3.4" ry="9.1" style="fill:var(--dh-head);stroke:var(--dh-line);stroke-width:.9"/>
+          <ellipse cx="40" cy="26" rx="3.4" ry="9.1" style="fill:var(--dh-head);stroke:var(--dh-line);stroke-width:.9"/>
+          <ellipse cx="40" cy="26" rx="1.5" ry="4.2" style="fill:none;stroke:var(--dh-line);stroke-width:.6;opacity:.7"/>
+        </g>
+      </defs>
+      <use class="dhol__base" href="#dhol-art"/>
+      <use class="dhol__fill" href="#dhol-art" clip-path="url(#dhol-clip)"/>
+    </svg>
+    <span class="music-btn__waves" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

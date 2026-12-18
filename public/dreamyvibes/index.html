@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamyVibes — Invitation websites for life's finest occasions</title>
+<meta name="description" content="Invitation websites composed like fine stationery, for weddings, birthdays, homecomings and every gathering worth remembering.">
+<meta name="theme-color" content="#FFF8F2">
+<!-- favicons: Google Search shows the 48px (or larger) icon next to the site name -->
+<link rel="icon" href="/dreamyvibes/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/dreamyvibes/assets/brand/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/dreamyvibes/assets/brand/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/dreamyvibes/assets/brand/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/dreamyvibes/assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/dreamyvibes/assets/brand/icon-512.png">
+<link rel="apple-touch-icon" href="/dreamyvibes/assets/brand/apple-touch-icon.png">
+<link rel="canonical" href="/dreamyvibes/">
+<link rel="manifest" href="/dreamyvibes/site.webmanifest">
+<!-- for Google: the site's name and logo in search results (structured data is read, never run) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "/dreamyvibes/#website",
+      "name": "DreamyVibes",
+      "alternateName": ["Dreamy Vibes", "dreamyvibes.in"],
+      "url": "/dreamyvibes/",
+      "publisher": { "@id": "/dreamyvibes/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "/dreamyvibes/#organization",
+      "name": "DreamyVibes",
+      "alternateName": "Dreamy Vibes",
+      "url": "/dreamyvibes/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "/dreamyvibes/assets/brand/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "/dreamyvibes/assets/brand/og-image.jpg",
+      "description": "Invitation websites composed like fine stationery, for weddings, birthdays, homecomings and every gathering worth remembering.",
+      "email": "hello@dreamyvibes.in",
+      "sameAs": ["https://www.instagram.com/dreamy_vibes.in/"]
+    }
+  ]
+}
+</script>
+<!-- link previews on WhatsApp, Instagram, Facebook and X -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DreamyVibes">
+<meta property="og:title" content="DreamyVibes · Invitation websites for life's finest occasions">
+<meta property="og:description" content="Invitation websites composed like fine stationery, with RSVPs gathered in one private place.">
+<meta property="og:url" content="/dreamyvibes/">
+<meta property="og:image" content="/dreamyvibes/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The DreamyVibes logo: a child reaching for the stars against a full moon">
+<meta name="twitter:card" content="summary_large_image">
+<!-- the fonts are served from this site (assets/fonts, declared at the top of home.css): the five the first
+     screen uses start downloading straight away, so the invitation card is written in its own lettering from
+     the start instead of flashing in a stand-in font and jumping when the real one arrives -->
+<link rel="preload" href="/dreamyvibes/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/dreamyvibes/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/dreamyvibes/assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/dreamyvibes/assets/fonts/pinyon-script-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/dreamyvibes/assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/dreamyvibes/assets/css/home.css">
+<script>document.documentElement.classList.add('js')</script>
+<!-- before the first paint: lighter phones skip the constant motion from the start (no petals that vanish) -->
+<script src="/dreamyvibes/assets/js/boot.js"></script>
+</head>
+<body>
+
+<!-- shared icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-moon" viewBox="0 0 22 22"><path d="M15 3.5a8 8 0 1 0 3.5 11.8A6.5 6.5 0 0 1 15 3.5z"/dreamyvibes/><path d="M17.5 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></symbol>
+  <symbol id="i-crescent" viewBox="0 0 22 22"><path d="M15 3.5a8 8 0 1 0 3.5 11.8A6.5 6.5 0 0 1 15 3.5z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 10 10"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></symbol>
+  <symbol id="i-bloom" viewBox="-12 -12 24 24"><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(0)"/dreamyvibes/><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(45)"/dreamyvibes/><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(90)"/dreamyvibes/><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(135)"/dreamyvibes/><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(180)"/dreamyvibes/><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(225)"/dreamyvibes/><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(270)"/dreamyvibes/><ellipse cy="-6.2" rx="3.3" ry="5.4" transform="rotate(315)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(22.5)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(67.5)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(112.5)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(157.5)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(202.5)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(247.5)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(292.5)"/dreamyvibes/><ellipse cy="-3.6" rx="2.4" ry="3.6" opacity=".8" transform="rotate(337.5)"/dreamyvibes/><circle r="2.6" fill="#B5652B"/dreamyvibes/><circle r="1.1" fill="#F7D58A"/></symbol>
+  <symbol id="i-rose" viewBox="-14 -14 28 28"><circle r="12.5" fill="#E9A3B0"/dreamyvibes/><path d="M-11 2c1-8 7-13 13-12 7 1 10 7 9 12" fill="#F2BDC6"/dreamyvibes/><circle r="8" fill="#D9798C"/dreamyvibes/><path d="M-6 1c0-4 3-7 7-7s6 3 5 6" fill="none" stroke="#F6CAD2" stroke-width="1.4" stroke-linecap="round"/dreamyvibes/><path d="M-3 2c0-2.6 2-4 4-4s3.4 1.6 3 3.4" fill="none" stroke="#A8485F" stroke-width="1.2" stroke-linecap="round"/dreamyvibes/><circle cx="0.6" cy="0.8" r="1.6" fill="#A8485F"/></symbol>
+  <symbol id="i-leaf" viewBox="0 -5 18 10"><path d="M0 0C4-5 12-6 18 0 12 6 4 5 0 0z"/dreamyvibes/><path d="M1 0h15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/></symbol>
+  <symbol id="i-corner" viewBox="0 0 160 160"><g fill="none" stroke="#B88A4A" stroke-width="1.1" stroke-linecap="round"><path d="M10 54C10 28 28 10 54 10"/dreamyvibes/><path d="M54 10c26 0 44 8 96 2"/dreamyvibes/><path d="M10 54c0 26-8 44-2 96"/dreamyvibes/><path d="M22 60c4-18 20-34 38-38" stroke-opacity=".5"/></g>
+<g fill="#7C9A6E"><use href="#i-leaf" x="58" y="2" width="20" height="11" transform="rotate(-12 58 7)"/dreamyvibes/><use href="#i-leaf" x="84" y="9" width="17" height="9" transform="rotate(14 84 13)"/dreamyvibes/><use href="#i-leaf" x="108" y="3" width="15" height="8" transform="rotate(-8 108 7)"/dreamyvibes/><use href="#i-leaf" x="2" y="58" width="20" height="11" transform="rotate(102 7 58)"/dreamyvibes/><use href="#i-leaf" x="9" y="84" width="17" height="9" transform="rotate(76 13 84)"/dreamyvibes/><use href="#i-leaf" x="3" y="108" width="15" height="8" transform="rotate(98 7 108)"/></g>
+<use href="#i-rose" x="8" y="8" width="44" height="44"/dreamyvibes/><use href="#i-rose" x="44" y="-2" width="22" height="22"/dreamyvibes/><use href="#i-rose" x="-2" y="44" width="22" height="22"/>
+<use href="#i-bloom" x="126" y="2" width="14" height="14" fill="#EFA83A"/dreamyvibes/><use href="#i-bloom" x="2" y="126" width="14" height="14" fill="#EFA83A"/>
+<g fill="#C9A15A"><circle cx="146" cy="12" r="1.6"/dreamyvibes/><circle cx="12" cy="146" r="1.6"/dreamyvibes/><circle cx="70" cy="30" r="1.3"/dreamyvibes/><circle cx="30" cy="70" r="1.3"/></g></symbol>
+  <symbol id="i-mandala" viewBox="-100 -100 200 200"><g fill="none" stroke="currentColor" stroke-width=".6"><circle r="14"/dreamyvibes/><circle r="22"/dreamyvibes/><circle r="40"/dreamyvibes/><circle r="58"/dreamyvibes/><circle r="74"/dreamyvibes/><circle r="96"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(0)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(30)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(60)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(90)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(120)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(150)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(180)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(210)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(240)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(270)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(300)"/dreamyvibes/><path d="M0-40C11-50 12-64 0-74-12-64-11-50 0-40z" transform="rotate(330)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(15)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(45)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(75)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(105)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(135)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(165)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(195)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(225)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(255)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(285)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(315)"/dreamyvibes/><path d="M0-74C8-82 8-90 0-96-8-90-8-82 0-74z" transform="rotate(345)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(0)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(45)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(90)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(135)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(180)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(225)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(270)"/dreamyvibes/><path d="M0-22C6-28 6-34 0-40-6-34-6-28 0-22z" transform="rotate(315)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(0)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(30)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(60)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(90)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(120)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(150)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(180)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(210)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(240)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(270)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(300)"/dreamyvibes/><circle cy="-86" r="1.6" transform="rotate(330)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(0)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(30)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(60)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(90)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(120)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(150)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(180)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(210)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(240)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(270)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(300)"/dreamyvibes/><path d="M0-14V-22" transform="rotate(330)"/></g></symbol>
+  <symbol id="i-divider" viewBox="0 0 260 26"><g fill="none" stroke="#B88A4A" stroke-width=".9"><path d="M4 13h88M168 13h88"/dreamyvibes/><path d="M92 13c8-8 16-8 22 0M168 13c-8-8-16-8-22 0" /></g><g fill="#C9A15A"><circle cx="4" cy="13" r="1.8"/dreamyvibes/><circle cx="256" cy="13" r="1.8"/dreamyvibes/><circle cx="80" cy="13" r="1.3"/dreamyvibes/><circle cx="180" cy="13" r="1.3"/dreamyvibes/></g><use href="#i-leaf" x="98" y="9" width="16" height="8" fill="#7C9A6E" transform="rotate(200 114 13) translate(16 0)"/dreamyvibes/><use href="#i-leaf" x="146" y="9" width="16" height="8" fill="#7C9A6E"/dreamyvibes/><use href="#i-rose" x="117" y="1" width="26" height="24"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 200 270"><path d="M14 4Q30 150 150 250" fill="none" stroke="#6B7F4E" stroke-width="2" stroke-linecap="round"/dreamyvibes/><g transform="translate(16.3 21.4) rotate(33.2) scale(1.05)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#6F9A63"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(20.8 45.4) rotate(125.4) scale(1.02)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#86AE74"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(26.9 68.7) rotate(25.6) scale(0.98)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#5C8A57"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(34.4 91.4) rotate(117.7) scale(0.95)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#9BBF86"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(43.4 113.4) rotate(17.7) scale(0.91)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#4F7A52"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(54.0 134.8) rotate(109.8) scale(0.88)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#6F9A63"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(66.0 155.5) rotate(9.9) scale(0.84)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#86AE74"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(79.6 175.5) rotate(102.0) scale(0.81)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#5C8A57"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(94.6 194.9) rotate(2.3) scale(0.77)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#9BBF86"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(111.2 213.6) rotate(94.7) scale(0.73)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#4F7A52"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g transform="translate(129.2 231.6) rotate(-4.7) scale(0.70)"><path d="M0 0C7-9 22-11 34 0 22 11 7 9 0 0z" fill="#6F9A63"/dreamyvibes/><path d="M2 0H30" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/dreamyvibes/></g><g fill="#FFFDF8" stroke="#E9D9C9" stroke-width=".5"><circle cx="48.4" cy="87.5" r="3.7"/dreamyvibes/><circle cx="44.6" cy="92.6" r="3.7"/dreamyvibes/><circle cx="38.6" cy="90.6" r="3.7"/dreamyvibes/><circle cx="38.6" cy="84.3" r="3.7"/dreamyvibes/><circle cx="44.6" cy="82.3" r="3.7"/dreamyvibes/></g><circle cx="42.96" cy="87.46" r="2.3" fill="#EFA83A"/dreamyvibes/><g fill="#FFFDF8" stroke="#E9D9C9" stroke-width=".5"><circle cx="88.3" cy="167.4" r="3.1"/dreamyvibes/><circle cx="85.2" cy="171.6" r="3.1"/dreamyvibes/><circle cx="80.2" cy="170.0" r="3.1"/dreamyvibes/><circle cx="80.2" cy="164.7" r="3.1"/dreamyvibes/><circle cx="85.2" cy="163.1" r="3.1"/dreamyvibes/></g><circle cx="83.8176" cy="167.35760000000002" r="1.9" fill="#EFA83A"/dreamyvibes/><g fill="#FFFDF8" stroke="#E9D9C9" stroke-width=".5"><circle cx="141.1" cy="229.5" r="2.8"/dreamyvibes/><circle cx="138.3" cy="233.4" r="2.8"/dreamyvibes/><circle cx="133.8" cy="231.9" r="2.8"/dreamyvibes/><circle cx="133.8" cy="227.2" r="2.8"/dreamyvibes/><circle cx="138.3" cy="225.7" r="2.8"/dreamyvibes/></g><circle cx="137.04000000000002" cy="229.54" r="1.7" fill="#EFA83A"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- ===== Masthead ===== -->
+<header class="nav">
+  <div class="nav__in">
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#collection">Collection</a>
+      <a href="#videos">Videos</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav__logo" href="#top" aria-label="DreamyVibes, back to top">
+      <img class="nav__mark" src="/dreamyvibes/assets/brand/emblem-ink-112.webp" alt="" width="40" height="40" fetchpriority="high">
+      <span>DreamyVibes</span>
+    </a>
+    <div class="nav__cta">
+      <a class="btn btn--gold btn--sm magnetic" href="#collection"><span>Begin your invite</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <svg class="branch branch--l" aria-hidden="true" viewBox="0 0 200 270"><use href="#i-branch"/></svg>
+  <svg class="branch branch--r" aria-hidden="true" viewBox="0 0 200 270"><g transform="matrix(-1 0 0 1 200 0)"><use href="#i-branch"/></g></svg>
+  <svg class="hero__mandala" aria-hidden="true" viewBox="-100 -100 200 200"><use href="#i-mandala"/></svg>
+  <div class="petals" aria-hidden="true"><i></i><i class="lf"></i><i></i><i class="lf"></i><i></i><i class="lf"></i><i></i><i class="lf"></i><i></i><i class="lf"></i></div>
+  <div class="hero__inner">
+    <div class="hero__copy hero__card">
+      <svg class="corner corner--tl" aria-hidden="true" viewBox="0 0 160 160"><use href="#i-corner"/></svg>
+      <svg class="corner corner--tr" aria-hidden="true" viewBox="0 0 160 160"><use href="#i-corner"/></svg>
+      <svg class="corner corner--bl" aria-hidden="true" viewBox="0 0 160 160"><use href="#i-corner"/></svg>
+      <svg class="corner corner--br" aria-hidden="true" viewBox="0 0 160 160"><use href="#i-corner"/></svg>
+      <p class="hero__script">You are cordially invited</p>
+      <p class="eyebrow eyebrow--center hero__eyebrow"><span class="eyebrow__rule"></span>Est. MMXXVI <span class="eyebrow__dot"></span> Invitation websites<span class="eyebrow__rule"></span></p>
+      <h1 class="hero__title">
+        <span class="line"><span>Every great</span></span>
+        <span class="line"><span>evening begins</span></span>
+        <span class="line"><span>with an <em class="foil">invitation</em></span></span>
+      </h1>
+      <div class="hero__foot">
+        <svg class="divider" aria-hidden="true" viewBox="0 0 260 26"><use href="#i-divider"/></svg>
+        <p class="hero__lede">Invitation websites composed like fine stationery, for weddings, birthdays, homecomings and every gathering worth remembering.</p>
+        <div class="hero__cta">
+          <a class="btn btn--rose magnetic" href="#collection"><span>Explore the collection</span></a>
+          <a class="btn btn--line magnetic" href="#process"><span>See how it works</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__base">
+    <a class="hero__scroll" href="#occasions"><span class="hero__scroll-line"></span>Scroll to explore</a>
+    <span class="hero__count">Invites for every occasion <svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg> Made to your taste</span>
+  </div>
+</section>
+
+<!-- ===== Occasions ribbon ===== -->
+<section class="ribbon" id="occasions" aria-label="Occasions we design for">
+  <div class="marquee marquee--a" data-dir="-1">
+    <div class="marquee__track">
+      <span>Weddings</span><svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Engagements</span><svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Haldi &amp; Mehendi</span><svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Birthdays</span><svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Baby showers</span><svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Housewarmings</span><svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Anniversaries</span><svg aria-hidden="true" viewBox="0 0 10 10"><use href="#i-star"/></svg>
+    </div>
+  </div>
+  <div class="marquee marquee--b" data-dir="1" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Anniversaries</span><svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Housewarmings</span><svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Baby showers</span><svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Birthdays</span><svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Haldi &amp; Mehendi</span><svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Engagements</span><svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+      <span>Weddings</span><svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Collection ===== -->
+<section class="collection" id="collection">
+  <svg class="branch branch--sec branch--r" aria-hidden="true" viewBox="0 0 200 270"><g transform="matrix(-1 0 0 1 200 0)"><use href="#i-branch"/></g></svg>
+  <div class="wrap">
+    <header class="collection__head">
+      <h2 class="display" data-reveal><span class="collection__script">discover</span>The<br><em>Collection</em></h2>
+      <div class="collection__intro" data-reveal style="--d:.1s">
+        <p>Explore seventeen invitation websites, including thirteen wedding designs, two engagement designs and one each for housewarmings and baby showers. We also create custom invitations for birthdays, business and shop openings, or any celebration you have in mind. Each one becomes a complete website with your names, events, venue and photographs.</p>
+      </div>
+    </header>
+
+    <!-- two kinds of invitation: the websites (the designs below) and their one-minute video films
+         (/video/<occasion>/<design>/, made by scripts/video/make_video.py; docs/video-invitations.md).
+         home.js switches the panels; the "Videos" link and /#videos open the video tab. -->
+    <div class="kinds" role="tablist" aria-label="Kind of invitation">
+      <button type="button" class="kind" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="true">Website invitations<sup>17</sup></button>
+      <button type="button" class="kind" role="tab" id="tab-videos" aria-controls="videos" aria-selected="false" tabindex="-1">Video invitations<sup>11</sup></button>
+    </div>
+
+    <div class="kind-panel" id="panel-sites" role="tabpanel" aria-labelledby="tab-sites">
+    <div class="filters" role="group" aria-label="Filter by occasion" data-reveal>
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All designs<sup>17</sup></button>
+      <button type="button" class="filter" data-filter="wedding" aria-pressed="false">Wedding<sup>13</sup></button>
+      <button type="button" class="filter" data-filter="engagement" aria-pressed="false">Engagement<sup>2</sup></button>
+      <button type="button" class="filter" data-filter="housewarming" aria-pressed="false">House Warming<sup>1</sup></button>
+      <button type="button" class="filter" data-filter="babyshower" aria-pressed="false">Baby Shower<sup>1</sup></button>
+      <button type="button" class="filter" data-filter="birthday" aria-pressed="false">Birthday<sup>soon</sup></button>
+      <button type="button" class="filter" data-filter="business" aria-pressed="false">Business opening<sup>soon</sup></button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:1; --tone:#123f33">
+        <div class="card__frame">
+        <div class="card__art art-resham-safar lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoNABIAPrVInkmnJCKhMAgA4BaJagCdL1AB0ipZcQocANtaXAD+51DhEnGXugBjXSr94rG0ubvx5ojPZrPQ5FiwVx3y876+Nzg5tTlZemPd1ntH+5buXSVmf4jWyYUZIyAZAyCdzQs2a+eAbyiYAAAA)">
+          <img class="art-photo" src="/dreamyvibes/assets/cards/resham-safar-540.webp" srcset="/dreamyvibes/assets/cards/resham-safar-300.webp 300w, /dreamyvibes/assets/cards/resham-safar-420.webp 420w, /dreamyvibes/assets/cards/resham-safar-540.webp 540w, /dreamyvibes/assets/cards/resham-safar-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 01 · Wedding</span><h3>Resham Safar</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Resham%20Safar%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fwedding%2Fresham-safar%2F" target="_blank" rel="noopener" aria-label="Love Resham Safar? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/resham-safar/" aria-label="Resham Safar: open the live embroidered hill train wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:2; --tone:#152d55">
+        <div class="card__frame">
+        <div class="card__art art-neel-kamal lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoNABIAPrVInkmnJCKhMAgA4BaJZgCdMoMjbEJP0lU0QwQJAQ2AAP7vLcCjFamSwXiASv/B8EHeJ744oLUmCpsnL5tM3FrvbgOVVs783kSwkqC2VGP4BbDMkq4nLaK/hHSbEwcD5whC/fYF9D0tKV+64hzaRFvrv6BpS474NTDettgZ7EzP9oeeMkhhvhfSY0TrY1ILAAA=)">
+          <img class="art-photo" src="/dreamyvibes/assets/cards/neel-kamal-540.webp" srcset="/dreamyvibes/assets/cards/neel-kamal-300.webp 300w, /dreamyvibes/assets/cards/neel-kamal-420.webp 420w, /dreamyvibes/assets/cards/neel-kamal-540.webp 540w, /dreamyvibes/assets/cards/neel-kamal-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 02 · Wedding</span><h3>Neel Kamal</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Neel%20Kamal%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fwedding%2Fneel-kamal%2F" target="_blank" rel="noopener" aria-label="Love Neel Kamal? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/neel-kamal/" aria-label="Neel Kamal: open the live moonlit lake wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:3; --tone:#863733">
+        <div class="card__frame">
+        <div class="card__art art-mogra-jhula lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwBACdASoNABIAPrVInkmnJCKhMAgA4BaJYwCdMoRwACnx5QHP10rwOKIUAAD+8HbkmqWhnB+As7j7FtfTzfQ7di3t49fVeBJ9Il3iiGIUbKc2VcqHjbTxzvqBUjtwTEwRGBYMeAAAAA==)">
+          <img class="art-photo" src="/dreamyvibes/assets/cards/mogra-jhula-540.webp" srcset="/dreamyvibes/assets/cards/mogra-jhula-300.webp 300w, /dreamyvibes/assets/cards/mogra-jhula-420.webp 420w, /dreamyvibes/assets/cards/mogra-jhula-540.webp 540w, /dreamyvibes/assets/cards/mogra-jhula-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 03 · Wedding</span><h3>Mogra Jhula</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Mogra%20Jhula%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fwedding%2Fmogra-jhula%2F" target="_blank" rel="noopener" aria-label="Love Mogra Jhula? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/mogra-jhula/" aria-label="Mogra Jhula: open the live jasmine swing wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="babyshower" data-reveal style="--n:4; --tone:#A2545C">
+        <div class="card__frame">
+        <div class="card__art art-cloud lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoNABIAPrVKnkmnJCKhMAgA4BaJYwCdMoR3ACoakSFDHtMP7mRAAP7wWe7bxK3x9ECbgssgg0rkhPM/68arjURvsOUQrPZLjJ7/ien3m4WEv1A4IJnkqb8lEAA=)">
+          <img class="art-photo" src="/dreamyvibes/assets/cards/cloud-cradle-540.webp" srcset="/dreamyvibes/assets/cards/cloud-cradle-300.webp 300w, /dreamyvibes/assets/cards/cloud-cradle-420.webp 420w, /dreamyvibes/assets/cards/cloud-cradle-540.webp 540w, /dreamyvibes/assets/cards/cloud-cradle-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <div class="pop stack">
+            <span class="a-cap">The baby shower of</span>
+            <span class="a-script">Ananya &amp; Rohan</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 04 · Baby Shower</span><h3>Cloud Cradle</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees">₹999</span><s class="card__was" aria-label="Was 1,299 rupees">₹1,299</s><span class="card__off">23% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Cloud%20Cradle%20baby%20shower%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fbaby_shower%2Fcloud-cradle%2F" target="_blank" rel="noopener" aria-label="Love Cloud Cradle? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/baby_shower/cloud-cradle/" aria-label="Cloud Cradle: open the live peach clouds and cradle baby shower invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:5; --tone:#B08A4E">
+        <div class="card__frame">
+        <div class="card__art art-ivory lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoNABIAPrVInkmnJCKhMAgA4BaJQBOgA9XuJVbB2VcWAAD+8nznKNDRcAjJX1x6EUhXtyCn4IqQAaAM4wmlLCAux7g7JX+QdLyspxSaSEpXY8XPDmMly7gTFgAAAA==)">
+          <img class="art-photo" src="/dreamyvibes/assets/cards/ivory-pavilion-540.webp" srcset="/dreamyvibes/assets/cards/ivory-pavilion-300.webp 300w, /dreamyvibes/assets/cards/ivory-pavilion-420.webp 420w, /dreamyvibes/assets/cards/ivory-pavilion-540.webp 540w, /dreamyvibes/assets/cards/ivory-pavilion-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <div class="pop stack">
+            <span class="a-cap">The wedding of</span>
+            <span class="a-script">Reyansh &amp; Myra</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 05 · Wedding</span><h3>Ivory Pavilion</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Ivory%20Pavilion%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fwedding%2Fivory-pavilion%2F" target="_blank" rel="noopener" aria-label="Love Ivory Pavilion? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/ivory-pavilion/" aria-label="Ivory Pavilion: open the live ivory garden pavilion wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:6; --tone:#8B1426">
+        <div class="card__frame">
+        <div class="card__art art-shahi lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoNABIAPrVInkmnJCKhMAgA4BaJYgC7LwG4HWAAZkwyl7yQIUA4AP5tJbw1bNvKPybvQwEr5yCf7yWVcGr+C5n4Czzf+tZyzmsTKvEXPUFNvI3UetkKFg6aP4wSfJ7X3WBwZUvRR+CUZTUyLbvQeXHEK/G8eZ3HkAA=)">
+          <img class="art-photo" src="/dreamyvibes/assets/cards/shahi-dwaar-540.webp" srcset="/dreamyvibes/assets/cards/shahi-dwaar-300.webp 300w, /dreamyvibes/assets/cards/shahi-dwaar-420.webp 420w, /dreamyvibes/assets/cards/shahi-dwaar-540.webp 540w, /dreamyvibes/assets/cards/shahi-dwaar-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <div class="pop stack">
+            <span class="a-cap">The wedding of</span>
+            <span class="a-script">Aarav &amp; Kiara</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 06 · Wedding</span><h3>Shahi Dwaar</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Shahi%20Dwaar%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fwedding%2Fshahi-dwaar%2F" target="_blank" rel="noopener" aria-label="Love Shahi Dwaar? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/shahi-dwaar/" aria-label="Shahi Dwaar: open the live royal haveli wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:7; --tone:#B0476A">
+        <div class="card__frame">
+        <div class="card__art art-blossom-palace lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBACdASoNABIAPrVInkmnJCKhMAgA4BaJZACdMoR3ACXB/BS6P5hqdx2ZBAD+1xX9VA7xlYTC/0H57iWPf9JNcfCpYinsDFMut1hluTkCstIukBbjTWBTJ0iN5WhwQsRkc+C+4c3FGHURrZp4mdEvZey8kGygAAA=)">
+          <img class="art-photo" src="/dreamyvibes/assets/cards/blossom-palace-540.webp" srcset="/dreamyvibes/assets/cards/blossom-palace-300.webp 300w, /dreamyvibes/assets/cards/blossom-palace-420.webp 420w, /dreamyvibes/assets/cards/blossom-palace-540.webp 540w, /dreamyvibes/assets/cards/blossom-palace-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 07 · Wedding</span><h3>Blossom Palace</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Blossom%20Palace%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fwedding%2Fblossom-palace%2F" target="_blank" rel="noopener" aria-label="Love Blossom Palace? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/blossom-palace/" aria-label="Blossom Palace: open the live cherry blossom palace wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:8; --tone:#0B4B49">
+        <div class="card__frame">
+        <div class="card__art art-dwarkadhish lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoNABIAPrVInkmnJCKhMAgA4BaJYgCsAB8zZDzukApJzmZtngAA/Dx8hpm14KB6catvIjXUY10tRAzSDPQlsx0ACqz1hwQ9n10ypFfmyh5a1cI5zCdUSOQvsJ9kp54YgTvPJucMDMAQ3FCAAAA=)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/dwarkadhish-540.webp" srcset="/dreamyvibes/assets/cards/dwarkadhish-300.webp 300w, /dreamyvibes/assets/cards/dwarkadhish-420.webp 420w, /dreamyvibes/assets/cards/dwarkadhish-540.webp 540w, /dreamyvibes/assets/cards/dwarkadhish-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 08 · Wedding</span><h3>Dwarkadhish</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Dwarkadhish%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fdwarkadhish%2F" target="_blank" rel="noopener" aria-label="Love Dwarkadhish? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/dwarkadhish/" aria-label="Dwarkadhish: open the live Shri Krishna and Dwarka wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:9; --tone:#7A0F20">
+        <div class="card__frame">
+        <div class="card__art art-srinivasa lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoNABIAPrVInkmnJCKhMAgA4BaJZgCdMoADQyoXdzX7MWf6AAD+PIT51xMgSpDc6s3vAxO4QtY0/+kVOyAefrBiIT+YLWKdZjjYUdIQPf99PsF2yxzKqRxst1eLsWloE3PjXbbZxLHCBXp5o6sZl50+lp1Ei40Mmn0rtU6s1BgAAA==)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/srinivasa-kalyanam-540.webp" srcset="/dreamyvibes/assets/cards/srinivasa-kalyanam-300.webp 300w, /dreamyvibes/assets/cards/srinivasa-kalyanam-420.webp 420w, /dreamyvibes/assets/cards/srinivasa-kalyanam-540.webp 540w, /dreamyvibes/assets/cards/srinivasa-kalyanam-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 09 · Wedding</span><h3>Srinivasa Kalyanam</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Srinivasa%20Kalyanam%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fsrinivasa-kalyanam%2F" target="_blank" rel="noopener" aria-label="Love Srinivasa Kalyanam? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/srinivasa-kalyanam/" aria-label="Srinivasa Kalyanam: open the live Tirupati Balaji temple wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="engagement" data-reveal style="--n:10; --tone:#B08A4E">
+        <div class="card__frame">
+        <div class="card__art art-ringbox lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoNABIAPrVInkmnJCKhMAgA4BaJQBdgBFoXLM1SffMsRacQAPzwrkSinplkBPn8L9a34ZSC3PJOGe3z+UIeXH62ripdqap4YU/4v+nH/XFzZEUWygT1qNZ2cPO+WK5MgRbu8T3jU7iD6nFY8Z+3t/AAAAA=)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/ring-box-540.webp" srcset="/dreamyvibes/assets/cards/ring-box-300.webp 300w, /dreamyvibes/assets/cards/ring-box-420.webp 420w, /dreamyvibes/assets/cards/ring-box-540.webp 540w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="553" height="766" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 10 · Engagement</span><h3>Ring Box</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Ring%20Box%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fengagement%2Fring-box%2F" target="_blank" rel="noopener" aria-label="Love Ring Box? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/engagement/ring-box/" aria-label="Ring Box: open the live gold and rose engagement invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:11; --tone:#9C3B2E">
+        <div class="card__frame">
+        <div class="card__art art-gauri lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASoNABIAPrVInkmnJCKhMAgA4BaJZACdLwDrAP0AywD9AALbPlBfzbPJyhJAAP64S/Asu+EIo+1ESZICd6TWweTzkd4e+4imz7cTmPHV5tJCZvWtnS34VQxRp3CoPdGBhaS1TzrcPe5K9yJs0eXocii0CXT/CtRZ9st2b2AA)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/gauri-shankar-540.webp" srcset="/dreamyvibes/assets/cards/gauri-shankar-300.webp 300w, /dreamyvibes/assets/cards/gauri-shankar-420.webp 420w, /dreamyvibes/assets/cards/gauri-shankar-540.webp 540w, /dreamyvibes/assets/cards/gauri-shankar-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <span class="art-gauri__shine"></span>
+          <div class="pop stack">
+            <span class="a-cap">Blessed by Shiv &amp; Parvati</span>
+            <span class="a-script">गौरी शंकर</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 11 · Wedding</span><h3>Gauri Shankar</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Gauri%20Shankar%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fgauri-shankar%2F" target="_blank" rel="noopener" aria-label="Love Gauri Shankar? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/gauri-shankar/" aria-label="Gauri Shankar: open the live Shiv–Parvati wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:12; --tone:#8C1D2C">
+        <div class="card__frame">
+        <div class="card__art art-ambari lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoNABIAPrVKnkonJCKhsAgA4BaJQBOmUABpXsjyB4dt4bAtj2AA/uuy3UYqU6I7msrVqSahFcYF9QWSsnm1S4+cFWW8yUlLERMo5vjmW3F5pSIKneLYG+KKRyP38l/SoBD5IeSZCcAAAA==)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/ambari-540.webp" srcset="/dreamyvibes/assets/cards/ambari-300.webp 300w, /dreamyvibes/assets/cards/ambari-420.webp 420w, /dreamyvibes/assets/cards/ambari-540.webp 540w, /dreamyvibes/assets/cards/ambari-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <div class="pop stack">
+            <span class="a-cap">A South Indian temple welcome</span>
+            <span class="a-script">Karthik &amp; Meenakshi</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 12 · Wedding</span><h3>Ambari</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Ambari%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fambari%2F" target="_blank" rel="noopener" aria-label="Love Ambari? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/ambari/" aria-label="Ambari: open the live South Indian temple wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:13; --tone:#B0475A">
+        <div class="card__frame">
+        <div class="card__art art-rajasthan lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoNABIAPrVInkmnJCKhMAgA4BaJZACdMoR3ACfIm2CgkLVkj3q94AD+8GoU+yQnOitadDy29RguN7vmMLYCzIIJsY2UE88WK+IJg1qPNBg6yy3ZCCUhOmUOsXwDB/fJLzfzMSP8VjdQVs1d99Ck1TtxBruPVL7akeU5q+egAAA=)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/padharo-sa-540.webp" srcset="/dreamyvibes/assets/cards/padharo-sa-300.webp 300w, /dreamyvibes/assets/cards/padharo-sa-420.webp 420w, /dreamyvibes/assets/cards/padharo-sa-540.webp 540w, /dreamyvibes/assets/cards/padharo-sa-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <div class="pop stack">
+            <span class="a-cap">A royal Rajasthani welcome</span>
+            <span class="a-script">पधारो सा</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 13 · Wedding</span><h3>Padharo Sa</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Padharo%20Sa%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fpadharo-sa%2F" target="_blank" rel="noopener" aria-label="Love Padharo Sa? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/padharo-sa/" aria-label="Padharo Sa: open the live royal Rajasthani wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="housewarming" data-reveal style="--n:14; --tone:#8B3A26">
+        <div class="card__frame">
+        <div class="card__art art-housewarming lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoNABIAPrVInkmnJCKhMAgA4BaJQBOgBD0q8kfQMlhcWAD+7gFg086amVEp4GAEvwRuAh9dWGiAi8yJOS43EbScQUmTgmtOOy1DrhoXALaM1Xz7bCnsA+rdCRKUAA==)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/house-warming-540.webp" srcset="/dreamyvibes/assets/cards/house-warming-300.webp 300w, /dreamyvibes/assets/cards/house-warming-420.webp 420w, /dreamyvibes/assets/cards/house-warming-540.webp 540w, /dreamyvibes/assets/cards/house-warming-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <div class="pop stack">
+            <span class="a-cap">Shree Ganeshay Namah</span>
+            <span class="a-script">House Warming</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 14 · House Warming</span><h3>Griha Pravesh</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees">₹999</span><s class="card__was" aria-label="Was 1,299 rupees">₹1,299</s><span class="card__off">23% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Griha%20Pravesh%20house%20warming%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fhome_warming%2Ftemplate-1%2F" target="_blank" rel="noopener" aria-label="Love Griha Pravesh? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/home_warming/template-1/" aria-label="Griha Pravesh: open the live house warming invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:15; --tone:#3B4E8C">
+        <div class="card__frame">
+        <div class="card__art art-moonlit art-moonlit--photo lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoNABIAPrVInkmnJCKhMAgA4BaJZgCdMoR4Gc+86fOYnPqQ+KJvcqCOAP5sVBpKED+g7C1T4UXEVSqdNjDcgcmHlQgC1m8nGizfoUBITKL8CQpzeumh1AVgGq9V+jxayFn9vHrjNmh2uTxzTjLyeOCb87bLqXyfyckzV1neQ1+7dd/ByslSwa32aazvMhk7n9/HejnrXRMKox4Kjq9engAA)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/moonlit-vows-540.webp" srcset="/dreamyvibes/assets/cards/moonlit-vows-300.webp 300w, /dreamyvibes/assets/cards/moonlit-vows-420.webp 420w, /dreamyvibes/assets/cards/moonlit-vows-540.webp 540w, /dreamyvibes/assets/cards/moonlit-vows-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="847" height="1173" fetchpriority="low" decoding="async">
+          <div class="frame pop">
+            <svg viewBox="0 0 22 22" fill="none" stroke-width="1.2"><use href="#i-crescent"/></svg>
+            <span class="a-name">Ananya</span>
+            <span class="a-and">and</span>
+            <span class="a-name">Vihaan</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 15 · Wedding</span><h3>Moonlit Vows</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Moonlit%20Vows%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fmoonlit-vows%2F" target="_blank" rel="noopener" aria-label="Love Moonlit Vows? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/moonlit-vows/" aria-label="Moonlit Vows: open the live wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="wedding" data-reveal style="--n:16; --tone:#2F8A63">
+        <div class="card__frame">
+        <div class="card__art art-emerald lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAwCdASoNABIAPrVInkmnJCKhMAgA4BaJQBOgBA3Nv8aAAP7tBbikFTdAbvfzyoJZhxVWR9loA9/y6sTefAbTemjyYita7QGB81BxEPcjFOJgcpJychwA)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/emerald-jharokha-540.webp" srcset="/dreamyvibes/assets/cards/emerald-jharokha-300.webp 300w, /dreamyvibes/assets/cards/emerald-jharokha-420.webp 420w, /dreamyvibes/assets/cards/emerald-jharokha-540.webp 540w, /dreamyvibes/assets/cards/emerald-jharokha-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+          <div class="pop stack">
+            <span class="a-cap">A wedding in emerald</span>
+            <span class="a-script">Mira &amp; Advait</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 16 · Wedding</span><h3>Emerald Jharokha</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Emerald%20Jharokha%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Femerald-jharokha%2F" target="_blank" rel="noopener" aria-label="Love Emerald Jharokha? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/wedding/emerald-jharokha/" aria-label="Emerald Jharokha: open the live wedding invitation"></a>
+      </article>
+
+      <article class="card" data-cat="engagement" data-reveal style="--n:17; --tone:#A8585A">
+        <div class="card__frame">
+        <div class="card__art art-vintage lqip" aria-hidden="true" style="--lqip:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoNABIAPrVInkmnJCKhMAgA4BaJZACw7CBTOxkwcftA2AAA/rglsAc5dDZ6NIuThUz+YlYW56EjojEmJ15CNVpQUbuk0RyvSNwY9PmIYeEmaYhLQSbpIlEfvceczyYEwwea3aamb/vXf1SUqFXPpSqn2gYxxSwAAAA=)">
+          <img class="art-photo" loading="lazy" src="/dreamyvibes/assets/cards/vintage-garden-540.webp" srcset="/dreamyvibes/assets/cards/vintage-garden-300.webp 300w, /dreamyvibes/assets/cards/vintage-garden-420.webp 420w, /dreamyvibes/assets/cards/vintage-garden-540.webp 540w, /dreamyvibes/assets/cards/vintage-garden-720.webp 720w" sizes="(max-width: 520px) calc(50vw - 47px), (max-width: 860px) calc(46vw - 27px), (max-width: 1100px) calc(29vw - 18px), 264px" alt="" width="1040" height="1440" fetchpriority="low" decoding="async">
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">No. 17 · Engagement</span><h3>Vintage Garden</h3><p class="card__price"><span class="card__now" aria-label="Price: 1,799 rupees">₹1,799</span><s class="card__was" aria-label="Was 2,100 rupees">₹2,100</s><span class="card__off">14% off</span></p><span class="card__live">Live preview</span><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Vintage%20Garden%20design%20and%20would%20like%20it%20for%20my%20invitation.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Ftemplates%2Fengagement%2Fvintage-garden%2F" target="_blank" rel="noopener" aria-label="Love Vintage Garden? Make it yours: message DreamyVibes on WhatsApp"><span><span class="card__pick-long">Love it? </span>Make it yours</span></a></div>
+        <a class="card__link" href="/dreamyvibes/templates/engagement/vintage-garden/" aria-label="Vintage Garden: open the live rose garden engagement invitation"></a>
+      </article>
+
+      <article class="card card--soon" data-soon data-reveal style="--n:18; --tone:#E58FA0">
+        <div class="card__frame">
+        <div class="card__art art-soon" aria-hidden="true">
+          <div class="frame pop">
+            <svg viewBox="0 0 10 10"><use href="#i-star"/></svg>
+            <span class="a-cap">On the drawing table</span>
+            <span class="a-big">Coming<br><i>soon</i></span>
+            <span class="a-cap" data-soon-list>Birthday · Business</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no" data-soon-no>More occasions</span><h3>New designs, soon</h3><p class="card__soon-note">We are composing designs for every occasion. They will appear here as each one is ready.</p></div>
+      </article>
+
+      <article class="card card--bespoke" data-always data-reveal style="--n:19; --tone:#C76B7E">
+        <div class="card__frame">
+        <div class="card__art art-bespoke" aria-hidden="true">
+          <div class="frame pop">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.1"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/dreamyvibes/><path d="M14 7.5l2.5 2.5"/></svg>
+            <span class="a-cap">Made only for you</span>
+            <span class="a-big">Your event,<br><i>your design</i></span>
+            <span class="a-cap">Any occasion · Any style</span>
+          </div>
+        </div>
+        <span class="card__gloss" aria-hidden="true"></span>
+        <span class="card__dew" aria-hidden="true"></span>
+        <span class="card__pool" aria-hidden="true"><i></i><i></i></span>
+        <span class="card__seal" aria-hidden="true"><img src="/dreamyvibes/assets/brand/emblem-seal-96.webp" alt="" width="64" height="64" decoding="async"></span>
+        </div>
+        <div class="card__cap"><span class="card__no">Bespoke · Any occasion</span><h3>Your personalised event</h3><p class="card__soon-note">Have a design in mind? Tell us your idea and we will craft an invitation to your own taste.</p><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20have%20an%20idea%20for%20my%20own%20personalised%20event%20and%20would%20like%20a%20bespoke%20invitation%20designed%20for%20it.%0AOccasion%3A%20%0ADate%3A%20%0AMy%20idea%3A%20" target="_blank" rel="noopener" aria-label="Your personalised event: contact DreamyVibes on WhatsApp for a bespoke design"><span>Contact us</span></a></div>
+        <a class="card__link" href="#contact" aria-label="Your personalised event: contact us for a bespoke design"></a>
+      </article>
+
+    </div>
+    </div>
+
+    <div class="kind-panel" id="videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+      <p class="kind-panel__intro">Every design also comes as a one-minute video invitation: your names, dates, ceremonies, photographs and song, in the same artwork, ready to share on WhatsApp and Instagram. <strong>₹999 for the video alone, or only ₹500 when you also take the website invitation.</strong> Tap a film to play it.</p>
+      <div class="vfilters" role="group" aria-label="Filter video invitations by occasion">
+        <button type="button" class="vfilter" data-vfilter="all" aria-pressed="true">All videos<sup>11</sup></button>
+        <button type="button" class="vfilter" data-vfilter="wedding" aria-pressed="false">Wedding<sup>8</sup></button>
+        <button type="button" class="vfilter" data-vfilter="engagement" aria-pressed="false">Engagement<sup>2</sup></button>
+        <button type="button" class="vfilter" data-vfilter="housewarming" aria-pressed="false">House Warming<sup>soon</sup></button>
+        <button type="button" class="vfilter" data-vfilter="babyshower" aria-pressed="false">Baby Shower<sup>1</sup></button>
+        <button type="button" class="vfilter" data-vfilter="birthday" aria-pressed="false">Birthday<sup>soon</sup></button>
+      </div>
+
+      <div class="vgrid" id="vgrid">
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/neel-kamal/video.mp4" data-label="Neel Kamal video invitation, 49 seconds, with music" aria-label="Play the Neel Kamal video invitation, 49 seconds, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/neel-kamal/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" style="top: 49%" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 49 sec film</span><h3>Neel Kamal</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/neel-kamal/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Neel%20Kamal%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fneel-kamal%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Neel Kamal video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/mogra-jhula/video.mp4" data-label="Mogra Jhula video invitation, one minute, with music" aria-label="Play the Mogra Jhula video invitation, one minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/mogra-jhula/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" style="top: 61%" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 1 min film</span><h3>Mogra Jhula</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/mogra-jhula/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Mogra%20Jhula%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fmogra-jhula%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Mogra Jhula video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/ivory-pavilion/video.mp4" data-label="Ivory Pavilion video invitation, one minute, with music" aria-label="Play the Ivory Pavilion video invitation, one minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/ivory-pavilion/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 1 min film</span><h3>Ivory Pavilion</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/ivory-pavilion/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Ivory%20Pavilion%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fivory-pavilion%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Ivory Pavilion video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/ambari/video.mp4" data-label="Ambari video invitation, one minute, with music" aria-label="Play the Ambari video invitation, one minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/ambari/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 1 min film</span><h3>Ambari</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/ambari/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Ambari%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fambari%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Ambari video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/dwarkadhish/video.mp4" data-label="Dwarkadhish video invitation, one minute, with music" aria-label="Play the Dwarkadhish video invitation, one minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/dwarkadhish/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 1 min film</span><h3>Dwarkadhish</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/dwarkadhish/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Dwarkadhish%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fdwarkadhish%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Dwarkadhish video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/blossom-palace/video.mp4" data-label="Blossom Palace video invitation, one minute, with music" aria-label="Play the Blossom Palace video invitation, one minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/blossom-palace/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 1 min film</span><h3>Blossom Palace</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/blossom-palace/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Blossom%20Palace%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fblossom-palace%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Blossom Palace video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/shahi-dwaar/video.mp4" data-label="Shahi Dwaar video invitation, one minute, with music" aria-label="Play the Shahi Dwaar video invitation, one minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/shahi-dwaar/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 1 min film</span><h3>Shahi Dwaar</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/shahi-dwaar/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Shahi%20Dwaar%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fshahi-dwaar%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Shahi Dwaar video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="wedding">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/wedding/srinivasa-kalyanam/video.mp4" data-label="Srinivasa Kalyanam video invitation, one minute, with music" aria-label="Play the Srinivasa Kalyanam video invitation, one minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/wedding/srinivasa-kalyanam/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Wedding · 1 min film</span><h3>Srinivasa Kalyanam</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/wedding/srinivasa-kalyanam/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Srinivasa%20Kalyanam%20video%20invitation%20and%20would%20like%20one%20for%20my%20wedding.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fwedding%2Fsrinivasa-kalyanam%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Srinivasa Kalyanam video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="engagement">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/engagement/ring-box/video.mp4" data-label="Ring Box engagement video invitation, under a minute, with music" aria-label="Play the Ring Box engagement video invitation, under a minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/engagement/ring-box/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Engagement · 1 min film</span><h3>Ring Box</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/engagement/ring-box/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Ring%20Box%20video%20invitation%20and%20would%20like%20one%20for%20my%20engagement.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fengagement%2Fring-box%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Ring Box video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+        <article class="vcard" data-cat="engagement">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/engagement/vintage-garden/video.mp4" data-label="Vintage Garden engagement video invitation, under a minute, with music" aria-label="Play the Vintage Garden engagement video invitation, under a minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/engagement/vintage-garden/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Engagement · 1 min film</span><h3>Vintage Garden</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/engagement/vintage-garden/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Vintage%20Garden%20video%20invitation%20and%20would%20like%20one%20for%20my%20engagement.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fengagement%2Fvintage-garden%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Vintage Garden video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <article class="vcard" data-cat="babyshower">
+          <div class="vcard__screen">
+            <a class="vcard__play" href="/dreamyvibes/video/baby_shower/cloud-cradle/video.mp4" data-label="Cloud Cradle baby shower video invitation, under a minute, with music" aria-label="Play the Cloud Cradle baby shower video invitation, under a minute, with music"><img class="vcard__thumb" src="/dreamyvibes/video/baby_shower/cloud-cradle/thumb.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vcard__icon" aria-hidden="true"></span></a>
+          </div>
+          <div class="card__cap"><span class="card__no">Baby Shower · 1 min film</span><h3>Cloud Cradle</h3><p class="card__price"><span class="card__now" aria-label="Price: 999 rupees for the video alone">₹999</span><span class="card__off">Video only</span></p><p class="vcard__combo">Only <strong>₹500</strong> with a website invitation</p><a class="vcard__site" href="/dreamyvibes/templates/baby_shower/cloud-cradle/">See the website</a><a class="card__pick" href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20love%20the%20Cloud%20Cradle%20video%20invitation%20and%20would%20like%20one%20for%20my%20baby%20shower.%0Ahttps%3A%2F%2Fdreamyvibes.in%2Fvideo%2Fbaby_shower%2Fcloud-cradle%2Fvideo.mp4" target="_blank" rel="noopener" aria-label="Love the Cloud Cradle video? Make it yours: message DreamyVibes on WhatsApp"><span>Make it yours</span></a></div>
+        </article>
+
+        <!-- shown in place of the films when an occasion has none yet -->
+        <p class="vgrid__soon" id="vgrid-soon" hidden>Video invitations for this occasion are coming soon. Would you like one made now? <a href="https://wa.me/918320712925?text=Hi%20DreamyVibes%21%20I%20would%20like%20a%20video%20invitation%20for%20my%20event.%0AOccasion%3A%20%0ADate%3A%20" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Process ===== -->
+<section class="process" id="process">
+  <svg class="branch branch--sec branch--l" aria-hidden="true" viewBox="0 0 200 270"><use href="#i-branch"/></svg>
+  <svg class="branch branch--sec branch--r" aria-hidden="true" viewBox="0 0 200 270"><g transform="matrix(-1 0 0 1 200 0)"><use href="#i-branch"/></g></svg>
+  <div class="wrap">
+    <header class="process__head">
+      <svg class="divider" aria-hidden="true" viewBox="0 0 260 26" data-reveal><use href="#i-divider"/></svg>
+      <p class="eyebrow eyebrow--center" data-reveal>The process</p>
+      <h2 class="display display--md" data-reveal style="--d:.08s">From first draft to <em class="foil">final RSVP</em></h2>
+    </header>
+    <div class="steps" id="steps">
+      <article class="step">
+        <div class="step__num" aria-hidden="true">I</div>
+        <div class="step__rail" aria-hidden="true"><span></span><i></i></div>
+        <div class="step__txt">
+          <h3>Pick a design</h3>
+          <p>Choose the style that suits the occasion and the people you are inviting.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step__num" aria-hidden="true">II</div>
+        <div class="step__rail" aria-hidden="true"><span></span><i></i></div>
+        <div class="step__txt">
+          <h3>Tell your story</h3>
+          <p>Add names, events, venues and photographs. We shape it into your page.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step__num" aria-hidden="true">III</div>
+        <div class="step__rail" aria-hidden="true"><span></span><i></i></div>
+        <div class="step__txt">
+          <h3>Send one link</h3>
+          <p>Share it with every guest and gather their replies in one place.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="terms-strip">
+      <div class="terms-strip__item" data-reveal>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="12" r="9"/dreamyvibes/><path d="M12 7v5l3.5 2"/></svg>
+        <div>
+          <h3>One payment, six full months</h3>
+          <p>Pay once and your invitation link stays live for 6 months from the day it is delivered. No subscriptions, no renewal fees.</p>
+        </div>
+      </div>
+      <div class="terms-strip__item" data-reveal style="--d:.1s">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M4 20h4L19 9l-4-4L4 16z"/dreamyvibes/><path d="M13.5 6.5l4 4"/></svg>
+        <div>
+          <h3>Want something extra?</h3>
+          <p>Additional customisation beyond your chosen design, such as new sections, layouts or animations, is charged separately. We quote before we begin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RSVP dashboard ===== -->
+<section class="replies" id="replies">
+  <div class="wrap replies__in">
+    <div class="replies__copy">
+      <p class="eyebrow" data-reveal><span class="eyebrow__rule"></span>Your RSVP dashboard</p>
+      <h2 class="display display--md" data-reveal style="--d:.08s">Every reply, in one <em>private</em> place</h2>
+      <p class="replies__lede" data-reveal style="--d:.14s">Guests answer on your invitation in a few taps. You follow every answer on a dashboard made only for you, with no app to install and no password to remember.</p>
+
+      <ol class="replies__steps">
+        <li data-reveal style="--d:.1s">
+          <span class="replies__no" aria-hidden="true">01</span>
+          <div>
+            <h3>Your guests reply</h3>
+            <p>They choose yes or no, how many are coming and which celebrations they will join. Plans changed? They can update their reply later from the same phone.</p>
+          </div>
+        </li>
+        <li data-reveal style="--d:.16s">
+          <span class="replies__no" aria-hidden="true">02</span>
+          <div>
+            <h3>You get your private link</h3>
+            <p>When your invitation goes live, we send you a personal dashboard link. Open it once on your phone or laptop and it remembers you there. Misplaced it? We send a fresh one and the old link stops working.</p>
+          </div>
+        </li>
+        <li data-reveal style="--d:.22s">
+          <span class="replies__no" aria-hidden="true">03</span>
+          <div>
+            <h3>Watch the replies arrive</h3>
+            <p>New replies appear on their own, with a head count for every celebration to plan catering and seating. Download the guest list for Excel at any time, or get an email for each reply.</p>
+          </div>
+        </li>
+      </ol>
+      <!-- a working dashboard with made-up guests, nothing saved (dashboard.js, "sample dashboard") -->
+      <p class="replies__try" data-reveal style="--d:.26s">
+        <a class="btn btn--line" href="/dreamyvibes/dashboard/?demo">See a sample dashboard</a>
+        <span>Try it with made-up guests</span>
+      </p>
+    </div>
+
+    <figure class="dash-mock" data-reveal style="--d:.12s">
+      <div class="dash-mock__frame" role="img" aria-label="A sample RSVP dashboard: 142 guests coming from 58 replies, 9 unable to attend, a head count for each celebration, and the latest replies.">
+        <div class="dash-mock__bar" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <p>dreamyvibes.in/dashboard</p>
+          <b><i></i>Live</b>
+        </div>
+        <div class="dash-mock__body" aria-hidden="true">
+          <p class="dash-mock__date">Saturday, 6 February 2027</p>
+          <p class="dash-mock__title">Ishaan &amp; Tara</p>
+          <div class="dash-mock__stats">
+            <div class="dash-mock__stat dash-mock__stat--hero"><span>Guests coming</span><b>142</b></div>
+            <div class="dash-mock__stat"><span>Joyfully, yes</span><b>58</b></div>
+            <div class="dash-mock__stat"><span>Sadly, no</span><b>9</b></div>
+          </div>
+          <p class="dash-mock__label">Guests per celebration</p>
+          <ul class="dash-mock__bars">
+            <li style="--v:.45"><span>Haldi</span><i><s></s></i><b>64</b></li>
+            <li style="--v:.62"><span>Mehendi</span><i><s></s></i><b>88</b></li>
+            <li style="--v:.82"><span>Sangeet</span><i><s></s></i><b>116</b></li>
+            <li style="--v:1"><span>Wedding</span><i><s></s></i><b>142</b></li>
+            <li style="--v:.92"><span>Reception</span><i><s></s></i><b>131</b></li>
+          </ul>
+          <p class="dash-mock__label">Latest replies</p>
+          <ul class="dash-mock__rows">
+            <li><span>Rahul Sharma</span><em class="is-yes">Coming · 3</em><small>2 min ago</small></li>
+            <li><span>Priya Patel</span><em class="is-no">Not coming</em><small>18 min ago</small></li>
+            <li><span>Aarav Mehta</span><em class="is-yes">Coming · 2</em><small>1 hr ago</small></li>
+          </ul>
+        </div>
+        <div class="dash-mock__toast" aria-hidden="true"><i></i><span>New reply from <b>The Kapoor Family</b> · 5 guests</span></div>
+      </div>
+      <figcaption>A sample dashboard. Yours shows your own guests, and only you can see it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== FAQ (plain <details>, opens and closes without any script) ===== -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <header class="faq__head">
+      <svg class="divider" aria-hidden="true" viewBox="0 0 260 26" data-reveal><use href="#i-divider"/></svg>
+      <p class="eyebrow eyebrow--center" data-reveal>Good to know</p>
+      <h2 class="display display--md" data-reveal style="--d:.08s">Frequently asked <em>questions</em></h2>
+    </header>
+    <div class="faq__list" data-reveal style="--d:.12s">
+      <details class="faq__item">
+        <summary>Can I customise this design?</summary>
+        <p>Yes, absolutely! Just let us know what you would like to change, and we will make it to your taste. Major customisations are charged extra.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Which occasions do you create invitations for?</summary>
+        <p>We create digital invitations for weddings, engagements and baby showers.</p>
+      </details>
+      <details class="faq__item">
+        <summary>How do I pay?</summary>
+        <p>Pay half the amount in advance to book your invitation and we start work. Pay the remaining half once you have seen your invitation and are happy with it, and we send you the final link.</p>
+      </details>
+      <details class="faq__item">
+        <summary>What is RSVP?</summary>
+        <p>RSVP is a button on your invitation that lets guests confirm they are coming and say how many people will attend.</p>
+        <p>You also get a personal dashboard where you can see and manage every reply in one place.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Can I get a video invitation?</summary>
+        <p>Yes! A video invitation on its own costs ₹999. If you buy a digital invitation link, you can add a video for just ₹500.</p>
+      </details>
+      <details class="faq__item">
+        <summary>How long will it take to receive my invitation?</summary>
+        <p>Your invitation will be ready within 4–5 hours after you share all the required details with us.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Closing card ===== -->
+<section class="closing" id="begin">
+  <svg class="branch branch--sec branch--l" aria-hidden="true" viewBox="0 0 200 270"><use href="#i-branch"/></svg>
+  <div class="wrap">
+    <div class="closing__card" data-reveal>
+      <svg class="closing__stamp" aria-hidden="true" viewBox="0 0 140 140">
+        <defs><path id="stamp-path" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1 -104 0"/></defs>
+        <circle cx="70" cy="70" r="69" class="closing__stamp-bg"/>
+        <g class="closing__stamp-text"><text><textPath href="#stamp-path" textLength="318">DREAMYVIBES · EST. MMXXVI · INVITATIONS ·</textPath></text></g>
+        <g transform="translate(52 52) scale(1.64)" fill="none" stroke-width=".8"><use href="#i-moon" width="22" height="22"/></g>
+      </svg>
+      <svg class="corner corner--tl" aria-hidden="true" viewBox="0 0 160 160"><use href="#i-corner"/></svg>
+      <svg class="corner corner--br" aria-hidden="true" viewBox="0 0 160 160"><use href="#i-corner"/></svg>
+      <p class="hero__script closing__script">With love, from us to you</p>
+      <svg class="divider" aria-hidden="true" viewBox="0 0 260 26"><use href="#i-divider"/></svg>
+      <h2 class="display display--md">Your story, <em>beautifully</em> announced.</h2>
+      <p>Start with a design today and have your invitation ready to share. Dreaming of something of your own? Tell us your idea and we will design your personalised event, made to your taste.</p>
+      <div class="closing__cta">
+        <a class="btn btn--ink magnetic" href="#collection"><span>Choose a design</span></a>
+        <a class="btn btn--line magnetic" href="#contact"><span>Design my own</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__mark" src="/dreamyvibes/assets/brand/emblem-ink.png" alt="" width="72" height="72" loading="lazy">
+        <div class="footer__logo">DreamyVibes</div>
+        <p>Invitation websites for life's finest occasions.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <div class="footer__label" id="contact">Contact</div>
+          <a href="mailto:hello@dreamyvibes.in">hello@dreamyvibes.in</a>
+          <a href="https://wa.me/918320712925?text=Hi%20DreamyVibes%2C%20I%27d%20like%20to%20know%20more%20about%20your%20invitations." target="_blank" rel="noopener">WhatsApp +91 83207 12925</a>
+          <a href="https://www.instagram.com/dreamy_vibes.in/" target="_blank" rel="noopener">Instagram @dreamy_vibes.in</a>
+        </div>
+        <div>
+          <div class="footer__label">Legal</div>
+          <a href="/dreamyvibes/terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+    <svg class="divider footer__divider" aria-hidden="true" viewBox="0 0 260 26"><use href="#i-divider"/></svg>
+    <div class="footer__word" aria-hidden="true" data-reveal>DreamyVibes</div>
+    <div class="footer__base">
+      <span>© 2026 DreamyVibes</span>
+      <span><a href="/dreamyvibes/terms.html">Terms &amp; Conditions</a> · dreamyvibes.in</span>
+    </div>
+  </div>
+</footer>
+
+<!-- smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt) -->
+<script src="/dreamyvibes/assets/lib/vendor/lenis.min.js"></script>
+<script src="/dreamyvibes/assets/js/home.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

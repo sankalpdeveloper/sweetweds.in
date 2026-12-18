@@ -1,0 +1,475 @@
+/* Srinivasa Kalyanam – temple gold on maroon velvet.
+   The opening film, a golden lotus divider, a burgundy silk hall, save the date in a golden arch with
+   the countdown on hanging plaques, the celebrations in a temple doorway, the events on silk
+   banners, the venue, the photographs in a golden arch, the
+   RSVP, and the thank you in the canopy of the wedding hall.
+   The page colour is taken from the velvet in the film's last frame.
+   Motion follows the house rules in README.md: transform and opacity only, nothing animating
+   carries a filter or clip-path. */
+
+:root {
+  --velvet: #46030A;       /* the velvet behind the deities (sampled from the last frame) */
+  --velvet-deep: #2A0407;
+  --gold: #D9AE52;
+  --gold-light: #FBE7AE;
+  --gold-mid: #F0C964;
+  --ivory: #FBF0DC;        /* jasmine */
+
+  --f-display: 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --f-ui: 'Jost', system-ui, sans-serif;
+  --f-telugu: 'Noto Serif Telugu', 'Cormorant Garamond', serif;
+
+  --ease: cubic-bezier(.22, .8, .24, 1);
+
+  /* everything after the film is one column: the whole screen on phones, as wide as the film's
+     picture on wide screens */
+  --fw: 100%;
+  /* folds of velvet beside the column on wide screens */
+  --folds:
+    linear-gradient(90deg, rgba(20, 1, 3, .75), transparent 30%, transparent 70%, rgba(20, 1, 3, .75)),
+    repeating-linear-gradient(90deg, #2A0407 0, #4A060D 34px, #37050A 58px, #2A0407 92px);
+}
+@media (min-aspect-ratio: 3/4) { :root { --fw: max(56.25svh, 400px); } }
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }   /* no blue flash on a tap */
+/* pictures and the film are never picked up, selected or offered to save by a tap or a long press */
+img, video, svg { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.film__stage, .film__stage * { pointer-events: none; }
+.film { user-select: none; -webkit-user-select: none; }
+html { -webkit-text-size-adjust: 100%; background: var(--velvet-deep); }
+html.is-locked, html.is-locked body { overflow: hidden; }
+body { margin: 0; background: var(--velvet-deep); color: var(--ivory); font: 500 1.12rem/1.6 var(--f-serif); overflow-x: hidden; }
+img, svg, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus:not(:focus-visible) { outline: none; }
+main { background: var(--folds); }
+/* Lenis (smooth mouse-wheel scrolling, script.js) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+[hidden] { display: none !important; }
+
+/* =====================================================================
+   The opening film
+   ===================================================================== */
+.film { position: relative; height: 100svh; }
+/* on wide screens the picture stands whole between folds of the same velvet */
+.film__pin {
+  position: relative; height: 100svh; overflow: hidden;
+  background: var(--folds);
+}
+
+/* the 9:16 picture: script.js sizes and places it (cover on phones, whole on wide screens).
+   It is centred here by CSS until then, so the doors never show off-centre while the scripts load */
+.film__stage {
+  position: absolute; left: 50%; top: 0;
+  height: 100svh; aspect-ratio: 9 / 16;
+  container-type: size;
+  background: var(--velvet-deep);
+  translate: -50% 0;
+}
+@media (max-aspect-ratio: 3/4) {
+  .film__stage { width: max(100vw, 56.25svh); height: auto; top: 50%; translate: -50% -50%; }
+}
+@media (min-aspect-ratio: 3/4) {
+  .film__stage { box-shadow: 0 0 0 1px rgba(217, 174, 82, .55), 0 0 60px rgba(0, 0, 0, .6); }
+}
+.film__still, .film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film__video { opacity: 0; }
+.film__still--last { opacity: 1; }
+.js .film__still--last { opacity: 0; transition: opacity .25s linear; }
+/* the closed doors stay as a picture until the video has its first frame on screen, so the
+   start never stutters or flashes (script.js adds .is-rolling) */
+.film.is-rolling .film__video { opacity: 1; }
+.film.is-rolling .film__still--first { opacity: 0; }
+/* played to the end, the video simply stays paused on its last frame. Only when it was skipped
+   (or can't play) does the last frame as a picture cover it; the video stays under the picture
+   until that has faded in, so nothing blinks between them. */
+.film.is-fallback .film__still--last { opacity: 1; }
+.film.is-fallback .film__video, .film.is-fallback .film__still--first { visibility: hidden; transition: visibility 0s .5s; }
+
+/* the couple's names and their parents' names, on the velvet between the hanging flowers (they end
+   23.5% down the picture) and the deities' arches (they start 59% down). Container units: 1cqw = 1%
+   of the picture's width. Tall phones crop the picture's sides, so the words keep to the middle 72%. */
+.film__details {
+  position: absolute; left: 14%; right: 14%; top: 24.3%; height: 33.2%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: var(--ivory);
+}
+.film__details > * { flex: none; margin: 0; }
+/* gold leaf. The gold fills only the title's own box, so the padding gives the script's tall curls and
+   long strokes room inside it (a negative margin takes the extra height back, so nothing moves) */
+.fd--name, .std__title, .fest__title, .h-name, .album__title, .thanks__title, .thanks__names span {
+  color: var(--gold-mid);
+  background: linear-gradient(180deg, #FFF4CF 12%, #F6D683 48%, #D9A33C 88%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.film__details .fd--name { padding: .24em .22em .14em; margin: -.24em 0 -.08em; font: 400 12.2cqw/1 var(--f-script); white-space: nowrap; }
+.fd--rel { font: italic 500 3.5cqw/1.25 var(--f-serif); color: var(--gold-light); }
+.fd--parents { font: italic 600 4.1cqw/1.25 var(--f-serif); color: var(--ivory); text-wrap: balance; }
+/* the & between two fine gold lines */
+.film__details .fd--amp { display: flex; align-items: center; gap: 2.4cqw; margin: 1.3cqw 0 2.4cqw; font: italic 500 5cqw/1 var(--f-serif); color: var(--gold-mid); }
+.fd--amp::before, .fd--amp::after { content: ''; width: 13cqw; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.fd--amp::after { transform: scaleX(-1); }
+
+/* hidden until the camera comes to rest, then written in one line after another (--i, script.js) */
+.js .film__details .fd { opacity: 0; transform: translateY(2.4cqw); }
+.js .film.is-written .film__details .fd {
+  opacity: 1; transform: none;
+  transition: opacity 1.1s var(--ease), transform 1.3s var(--ease);
+  transition-delay: calc(var(--i, 0) * .16s);
+}
+
+/* the closed doors: a glowing ring round the two door knockers (script.js places and sizes it) */
+.film__gate { position: absolute; inset: 0; z-index: 3; display: none; }
+.js .film__gate { display: block; }
+.film__tap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; padding: 0; }
+.film__tap:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -8px; }
+.film__ring {
+  position: absolute; left: var(--knock-x, 50%); top: var(--knock-y, 63.7%);
+  width: var(--knock-size, 92px); height: var(--knock-size, 92px);
+  translate: -50% -50%;
+}
+.film__ring i {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(255, 244, 205, .95);
+  box-shadow: 0 0 0 1px rgba(70, 3, 10, .45), 0 0 22px 4px rgba(255, 200, 90, .75), inset 0 0 14px rgba(255, 214, 120, .6);
+  animation: knock 2.4s var(--ease) infinite;
+}
+.film__ring i + i { animation-delay: 1.2s; }
+@keyframes knock { from { transform: scale(.55); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+.film.is-playing .film__gate, .film.is-open .film__gate { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.film.is-playing .film__ring i, .film.is-open .film__ring i { animation: none; }
+
+.film__skip {
+  position: absolute; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); z-index: 4;
+  min-height: 40px; padding: .55rem 1.1rem; border-radius: 999px;
+  border: 1px solid rgba(240, 201, 100, .6); background: rgba(42, 4, 7, .78);
+  font: 500 .7rem/1 var(--f-ui); letter-spacing: .24em; text-transform: uppercase; color: var(--gold-light);
+  opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s;
+}
+.film.can-skip .film__skip { opacity: 1; visibility: visible; transition: opacity .4s; }
+.film__skip:focus-visible, .music-btn:focus-visible, .venue__go:focus-visible, .album__nav:focus-visible, .album__dot:focus-visible, .made a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* =====================================================================
+   The golden lotus divider (media/divider.webp, 2144 × 272 at full size)
+   It takes no height of its own: its beam (55% down the picture) lies exactly on the line between
+   the film and the hall, with the lotus rising over the film's carpet and the jasmine hanging over
+   the hall's silk. It appears when the doors are open and the page can be scrolled, never over the closed doors.
+   ===================================================================== */
+.divider { position: relative; z-index: 2; width: var(--fw); height: 0; margin: 0 auto; pointer-events: none; }
+.divider img { position: absolute; left: 0; top: 0; width: 100%; height: auto; translate: 0 -55%; filter: drop-shadow(0 4px 6px rgba(20, 1, 3, .55)); }
+.js .film + .divider { opacity: 0; }
+.js .film.is-free + .divider { opacity: 1; transition: opacity .8s var(--ease); }
+
+/* =====================================================================
+   The burgundy silk hall (media/hall.webp, 941 × 2024: the original picture is 1672 tall, and one
+   section of its pillars, 352 rows, is repeated to make room for the families)
+   --u is one pixel of the picture, so a page and its words scale together. The words keep between
+   the pillars, under the chandeliers (they end at row 262) and above the lamps (from row 1800).
+   If a family's words need more room, the hall grows with them.
+   ===================================================================== */
+.hall, .std, .fest, .evs, .venue, .album, .rsvp, .thanks { position: relative; z-index: 1; width: var(--fw); margin: 0 auto; container-type: inline-size; text-align: center; color: var(--ivory); }
+@media (min-aspect-ratio: 3/4) { .hall, .std, .fest, .evs, .venue, .album, .rsvp, .thanks { box-shadow: 1px 0 0 rgba(217, 174, 82, .55), -1px 0 0 rgba(217, 174, 82, .55); } }
+.hall__frame, .std__frame, .fest__frame { --u: calc(100cqw / 941); position: relative; background: var(--velvet); }
+.hall__frame { display: grid; min-height: calc(2024 * var(--u)); }
+.hall__art, .std__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hall__in {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(58 * var(--u));
+  padding: calc(285 * var(--u)) calc(100 * var(--u)) calc(240 * var(--u));
+}
+.hall .part { width: 100%; }
+.hall p, .std p, .std h2 { margin: 0; }
+
+.h-blessing { font: 400 calc(64 * var(--u))/1.35 var(--f-display), var(--f-telugu); color: var(--gold-mid); letter-spacing: .03em; text-wrap: balance; }
+.hall .h-to { margin-top: calc(24 * var(--u)); font: italic 600 calc(50 * var(--u))/1.25 var(--f-serif); color: var(--gold-mid); text-wrap: balance; }
+.hall .h-text { margin-top: calc(24 * var(--u)); font: 600 calc(47 * var(--u))/1.42 var(--f-serif); text-wrap: pretty; }
+.hall .h-to + .h-text { margin-top: calc(14 * var(--u)); }
+/* the families: name, "Beloved son of", the parents, their place; "Weds" between two fine gold lines */
+.hall .h-name { display: inline-block; padding: .24em .22em .14em; margin: -.24em 0 -.06em; font: 400 calc(122 * var(--u))/1 var(--f-script); text-wrap: balance; }
+.h-rel { font: italic 500 calc(43 * var(--u))/1.3 var(--f-serif); color: var(--gold-light); }
+.h-parents { font: 600 calc(47 * var(--u))/1.3 var(--f-serif); text-wrap: balance; }
+.h-place { font: italic 500 calc(43 * var(--u))/1.3 var(--f-serif); color: var(--gold-light); }
+.hall .h-weds { display: flex; align-items: center; justify-content: center; gap: calc(26 * var(--u)); margin: calc(34 * var(--u)) 0 calc(46 * var(--u)); font: italic 600 calc(54 * var(--u))/1 var(--f-serif); color: var(--gold-mid); }
+.h-weds::before, .h-weds::after { content: ''; width: calc(140 * var(--u)); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.h-weds::after { transform: scaleX(-1); }
+.hall .h-rule { width: calc(460 * var(--u)); height: auto; }
+
+/* =====================================================================
+   Save the date (media/countdown.webp, 941 × 1672)
+   Each box is an open space of the picture, in its own pixels (--x, --y, --w, --h), and its words
+   are centred in it:
+     title   under the lotus rail (it ends at row 119), above the big arch (from row 362)
+     date    inside the big arch: its lotus hangs to row 445, its sill starts at row 791
+     line    between the big arch (ends row 823) and the plaques (from row 975)
+     cd      the plaques (media/plaques.webp, 1722 × 804 shown 921 wide), from row 975 to row 1405.
+             Inside it each piece of silk is 131 wide, centred on x 189.3, 369.8, 552.2 and 734.3,
+             from row 136 to row 340. The picture behind them is plain velvet (the original's four
+             small arches and its button are painted out).
+   The page overlaps the foot of the hall by 118 rows, so the hall's flowers and lamps stand
+   on its rail, with no gap. The picture is see-through above the rail (the lotus stays whole) and its top rows are
+   tinted to carry on the hall's velvet, so no line shows between the two pages.
+   ===================================================================== */
+.std { scroll-margin-top: 60px; }   /* a link to this page keeps the rail in view */
+.std__frame { height: calc(1672 * var(--u)); margin-top: calc(-118 * var(--u)); background: none; }
+.std__box, .cd {
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+}
+.std__box { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.std__box--title { --x: 60;  --y: 125;  --w: 821; --h: 237; }
+.std__box--date  { --x: 100; --y: 486;  --w: 741; --h: 300; }
+.std__box--line  { --x: 90;  --y: 832;  --w: 761; --h: 146; }
+
+.std .std__title { padding: .24em .2em .16em; margin-top: -.14em; font: 400 calc(138 * var(--u))/1 var(--f-script); white-space: nowrap; }
+.std__day { padding-left: .32em; font: 500 calc(35 * var(--u))/1.2 var(--f-ui); letter-spacing: .32em; text-transform: uppercase; color: var(--gold-mid); }
+.std__date { font: 400 calc(70 * var(--u))/1.35 var(--f-display); color: var(--gold-light); white-space: nowrap; }
+.std__time { font: 600 calc(48 * var(--u))/1.35 var(--f-serif); font-variant-numeric: lining-nums; }   /* plain 1s and 0s, easy to read as a time */
+.std__city { font: italic 600 calc(52 * var(--u))/1.3 var(--f-serif); color: var(--gold-light); }
+.std__line { font: italic 500 calc(54 * var(--u))/1.25 var(--f-serif); color: var(--gold-light); text-wrap: balance; }
+
+/* the countdown, one number on each plaque */
+.cd { --x: 10; --y: 975; --w: 921; --h: 430; }
+.cd__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cd__unit { --y: 138; --w: 128; --h: 200; }
+.cd__unit--1 { --x: 125.3; }
+.cd__unit--2 { --x: 305.8; }
+.cd__unit--3 { --x: 488.2; }
+.cd__unit--4 { --x: 670.3; }
+.cd__num { font: 600 calc(92 * var(--u))/1.05 var(--f-serif); color: #7A0F20; font-variant-numeric: lining-nums tabular-nums; }
+.cd__num--long { font-size: calc(76 * var(--u)); line-height: 1.27; }   /* 100 days or more: three digits, on the same line */
+.cd__lab { padding-left: .03em; font: 500 calc(23 * var(--u))/1.3 var(--f-ui); letter-spacing: .03em; text-transform: uppercase; color: #4A1A12; }
+
+/* =====================================================================
+   The celebrations (media/temple.webp, 1122 × 1358 shown 941 wide, so 1139 tall; media/velvet.webp)
+   The picture starts 222 rows up the page above: the arch (x 306–633) rises between the two lamp
+   birds (x 174–762), just under the plaques' bells. From the top of this section the doorway is
+   open from row 420 to the tips of its pillars on row 914, between x 81 and x 858. The velvet
+   starts with the colours the page above ends on. Longer words make the section taller.
+   ===================================================================== */
+.fest__frame { display: grid; min-height: calc(984 * var(--u)); background: var(--velvet) url("media/velvet.webp") 0 0 / 100% 100% no-repeat; }
+.fest__art { position: absolute; left: 0; top: calc(-222 * var(--u)); width: 100%; height: auto; pointer-events: none; }
+.fest__in {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(26 * var(--u));
+  padding: calc(436 * var(--u)) calc(125 * var(--u)) calc(90 * var(--u));
+}
+.fest__title, .fest__text { margin: 0; }
+.fest__title { padding: .24em .2em .14em; margin-top: -.18em; font: 400 calc(104 * var(--u))/1.02 var(--f-script); text-wrap: balance; }
+.fest__text { font: 600 calc(48 * var(--u))/1.4 var(--f-serif); text-wrap: balance; }
+
+/* =====================================================================
+   The events, on silk banners (media/silk-a.webp and silk-b.webp, 1009 × 1526, see-through)
+   Each banner is 879 wide in --u (941 = the page), so the tips of its rod line up with the outer
+   edges of the temple's pillar ends above (x 33 and x 907). On the banner, in the same units, the
+   silk is open between x 167 and x 694 and from row 125 to row 1200; the words keep to x 190–670.
+   The velvet (media/velvet-row.webp) has the colours the temple section ends on.
+   ===================================================================== */
+.evs { background: url("media/velvet-row.webp") 0 0 / 100% 100%; }
+.ev { --u: calc(100cqw / 941); position: relative; display: grid; width: calc(879 * var(--u)); min-height: calc(1329.5 * var(--u)); margin: 0 auto; padding-bottom: calc(30 * var(--u)); box-sizing: content-box; }
+.ev__silk { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 30 * var(--u)); pointer-events: none; }
+.ev__in {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: calc(480 * var(--u)); margin: calc(160 * var(--u)) 0 calc(200 * var(--u)) calc(190 * var(--u));
+  color: #4A1A12;
+}
+.ev__in > * { margin: 0; }
+/* the picture starts at the same height on every banner; the room left over is shared equally (the
+   auto margins) under the picture, above and below the rule, and above the venue */
+.ev__art { display: block; flex: none; width: calc(320 * var(--u)); height: calc(242 * var(--u)); margin-bottom: auto; object-fit: contain; }
+/* bold: the script and the date have one weight only, so a fine line of their own colour thickens them */
+.ev__name, .ev__date { -webkit-text-stroke: calc(2.1 * var(--u)) currentColor; }
+.ev__name { margin-top: calc(10 * var(--u)); font: 400 calc(93 * var(--u))/1.05 var(--f-script); color: #7A0F20; text-wrap: balance; }
+.ev__name--long { font-size: calc(74 * var(--u)); }
+.ev__tag { margin: calc(14 * var(--u)) 0 calc(24 * var(--u)); font: italic 700 calc(48 * var(--u))/1.25 var(--f-serif); color: #5E2A18; text-wrap: balance; }
+.ev .ev__rule { width: calc(340 * var(--u)); height: auto; flex: none; margin: auto 0; }
+.ev__rule path[stroke] { stroke: #8C1D2C; }
+.ev__rule circle, .ev__rule g { fill: #8C1D2C; }
+.ev__day { margin-top: calc(22 * var(--u)); padding-left: .3em; font: 600 calc(27 * var(--u))/1.2 var(--f-ui); letter-spacing: .3em; text-transform: uppercase; color: #7A0F20; }
+.ev__date { -webkit-text-stroke-width: calc(1.6 * var(--u)); font: 400 calc(45 * var(--u))/1.35 var(--f-display); color: #4A1A12; white-space: nowrap; }
+.ev__time { margin-bottom: calc(14 * var(--u)); font: 700 calc(41 * var(--u))/1.3 var(--f-serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+.ev__where { margin-top: auto; font: italic 700 calc(47 * var(--u))/1.2 var(--f-serif); color: #7A0F20; text-wrap: balance; }
+
+/* =====================================================================
+   The venue, on the same velvet as the events
+   ===================================================================== */
+.venue { background: url("media/velvet-row.webp") 0 0 / 100% 100%; }
+.venue__in { --u: calc(100cqw / 941); display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; padding: calc(60 * var(--u)) calc(90 * var(--u)) calc(70 * var(--u)); }
+.venue__in > * { margin: 0; }
+.venue__label { display: flex; align-items: center; gap: calc(24 * var(--u)); padding-left: .3em; font: 500 calc(32 * var(--u))/1.2 var(--f-ui); letter-spacing: .3em; text-transform: uppercase; color: var(--gold-mid); }
+.venue__label::before, .venue__label::after { content: ''; width: calc(120 * var(--u)); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.venue__label::before { margin-left: -.3em; }
+.venue__label::after { margin-left: -.3em; transform: scaleX(-1); }
+.venue__name { margin-top: calc(26 * var(--u)); font: 400 calc(66 * var(--u))/1.25 var(--f-display); color: var(--gold-light); text-wrap: balance; }
+.venue__addr { margin-top: calc(14 * var(--u)); font: italic 600 calc(46 * var(--u))/1.3 var(--f-serif); font-variant-numeric: lining-nums; color: var(--ivory); text-wrap: balance; }
+.venue__go {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em; margin-top: calc(44 * var(--u));
+  min-height: max(46px, calc(104 * var(--u))); padding: 0 calc(60 * var(--u)); border-radius: 999px;
+  border: 1px solid var(--gold-mid); background: #6E0F1E; color: var(--gold-light); text-decoration: none; white-space: nowrap;
+  font: 500 max(12px, calc(32 * var(--u)))/1 var(--f-ui); letter-spacing: .1em; text-transform: uppercase;
+  transition: transform .35s var(--ease), opacity .35s;
+}
+.venue__go:active { transform: scale(.96); opacity: .85; transition-duration: .12s; }
+.venue__go svg { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+
+/* =====================================================================
+   The photographs, one at a time in a golden arch (media/frame.webp, 1004 × 1499, shown 840 wide)
+   --f is one pixel of the frame. The photographs lie behind it in a box (x 78–920, rows 112–1464)
+   whose rounded top, 420 × 442, runs down the middle of the gold: its edge is at least 23 pixels
+   inside the arch and the pillars everywhere, so it never shows and no mask is needed. The
+   photographs themselves start on row 150, just above the opening, to keep room over the heads.
+   ===================================================================== */
+.album { background: url("media/velvet-row.webp") 0 0 / 100% 100%; }
+.album__in { --u: calc(100cqw / 941); display: flow-root; padding: 0 0 calc(100 * var(--u)); }   /* flow-root: only the arch moves up, so nothing covers the button above */
+/* the silk arch: its point is on row 212 of 640, and it opens to about 740 wide by row 490, where the
+   title is drawn up into it. Its faded top lies over the foot of the venue, so there is no gap */
+.album .album__arch { display: block; width: 100%; height: auto; margin: calc(-105 * var(--u)) 0 0; pointer-events: none; }
+.album__in > * { margin: 0; }
+.album .album__title { position: relative; margin-top: calc(-132 * var(--u)); padding: .24em .2em .22em; font: 400 calc(112 * var(--u))/1 var(--f-script); white-space: nowrap; }
+.album__stage { --f: calc(840 * var(--u) / 1004); position: relative; width: calc(1004 * var(--f)); height: calc(1499 * var(--f)); margin: 0 auto; }
+.album__frame { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.album__win {
+  position: absolute; left: calc(78 * var(--f)); top: calc(112 * var(--f)); width: calc(842 * var(--f)); height: calc(1352 * var(--f));
+  overflow: hidden; border-radius: calc(420 * var(--f)) calc(420 * var(--f)) 0 0 / calc(442 * var(--f)) calc(442 * var(--f)) 0 0;
+  background: #3A050C;
+  isolation: isolate;   /* the photographs' own z-index counts only in here, never above the arch */
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+/* the new photograph fades in over the old one, which stays until it is covered: nothing goes dark */
+.album__img { position: absolute; left: 0; top: calc(38 * var(--f)); width: 100%; height: calc(100% - 38 * var(--f)); max-width: none; object-fit: cover; opacity: 0; transition: opacity 0s .7s; }
+.album__img.is-on { z-index: 1; opacity: 1; transition: opacity .7s var(--ease); }
+.album__cap { min-height: 1.3em; padding: calc(26 * var(--u)) calc(80 * var(--u)) 0; box-sizing: content-box; font: italic 600 calc(52 * var(--u))/1.3 var(--f-serif); color: var(--gold-light); text-wrap: balance; }
+/* under the photograph, so nothing covers the couple: an arrow, the dots, an arrow */
+.album__bar { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: calc(14 * var(--u)) 1rem 0; }
+.album__nav {
+  flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(240, 201, 100, .75); background: transparent; color: var(--gold-light);
+  transition: transform .35s var(--ease), opacity .35s;
+}
+.album__nav:active { transform: scale(.92); transition-duration: .12s; }
+.album__nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.album__dots { display: flex; flex-wrap: wrap; justify-content: center; }
+.album__dot { width: 28px; height: 36px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.album__dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(217, 174, 82, .42); transition: transform .3s var(--ease), background-color .3s; }
+.album__dot.is-on::before { background: var(--gold-mid); transform: scale(1.5); }
+
+/* =====================================================================
+   The RSVP: one calm cream card with a burgundy and gold edge. Its text is in rem, not --u, so it
+   follows the guest's own text size; the fields are at least 16px, so an iPhone doesn't zoom in.
+   ===================================================================== */
+.rsvp { scroll-margin-top: 40px; background: url("media/velvet-row.webp") 0 0 / 100% 100%; }
+.rsvp__in { padding: calc(10 * 100cqw / 941) calc(44 * 100cqw / 941) calc(90 * 100cqw / 941); }
+.board {
+  --wine: #7A0F20; --bark: #4A1A12; --edge: rgba(150, 100, 30, .6);
+  padding: 2.3rem 1.5rem 2rem; border-radius: 16px; color: var(--bark);
+  background: linear-gradient(180deg, #FCF3E0, #F3DFB8);
+  box-shadow: inset 0 0 0 1px #C9962E, inset 0 0 0 5px #FBEFD8, inset 0 0 0 8px var(--wine), inset 0 0 0 9px #D9AE52;
+}
+.board p, .board h2 { margin: 0; }
+.board__title { font: 400 clamp(1.7rem, 8.4cqw, 2.3rem)/1.25 var(--f-display); letter-spacing: .02em; text-wrap: balance; color: var(--wine); overflow-wrap: anywhere; }
+.board__by { font: italic 600 1.15rem/1.4 var(--f-serif); font-variant-numeric: lining-nums; }
+.form { display: grid; gap: 1.35rem; margin-top: 1.5rem; text-align: left; }
+.form__yes { display: grid; gap: 1.35rem; }
+.field { display: grid; gap: .5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field__name { padding: 0; font: 500 .8rem/1.4 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--wine); }
+.field legend { margin-bottom: .5rem; }
+.field input[type="text"], .field textarea {
+  display: block; width: 100%; padding: .7rem .85rem; border: 1px solid var(--edge); border-radius: 10px;
+  background: rgba(255, 253, 246, .75); color: var(--bark); font: 600 max(16px, 1.15rem)/1.4 var(--f-serif);
+}
+.field textarea { resize: vertical; }
+.field ::placeholder { color: #7D5A45; opacity: 1; font-style: italic; }
+.field input[aria-invalid="true"] { border-color: #A3122B; box-shadow: 0 0 0 1px #A3122B; }
+/* the answer: two buttons, one chosen */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.seg__opt, .chip { position: relative; cursor: pointer; }
+.seg__opt input, .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg__opt span, .chip span { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--edge); border-radius: 999px; text-align: center; transition: background-color .25s, color .25s, border-color .25s; }
+.seg__opt span { height: 100%; padding: .4rem .5rem; font: 600 1.06rem/1.15 var(--f-serif); }
+.seg__opt input:checked + span { background: var(--wine); border-color: var(--wine); color: #FBE7AE; }
+/* the events: each can be on or off, with a tick when on */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip span { gap: .4rem; min-height: 44px; padding: .3rem .95rem; font: 600 1.05rem/1.15 var(--f-serif); }
+.chip input:checked + span { background: rgba(201, 150, 46, .24); border-color: var(--wine); color: var(--wine); }
+.chip input:checked + span::before { content: '\2713' / ''; font: 600 .85rem/1 var(--f-ui); }
+.stepper { display: flex; align-items: center; gap: 1rem; }
+.stepper__btn { width: 46px; height: 46px; padding: 0; border: 1px solid var(--wine); border-radius: 50%; background: rgba(255, 253, 246, .75); color: var(--wine); font: 400 1.5rem/1 var(--f-ui); }
+.stepper__btn:disabled { opacity: .35; cursor: default; }
+.stepper__val { min-width: 2ch; text-align: center; font: 600 1.7rem/1 var(--f-serif); font-variant-numeric: lining-nums tabular-nums; }
+.board .form__error { color: #A3122B; font: italic 600 1.1rem/1.35 var(--f-serif); }
+.form__error:empty, .form__check:empty { display: none; }
+.form__check { display: grid; justify-content: center; margin-top: 1rem; }
+.board__btn {
+  justify-self: center; min-height: 50px; padding: .6rem 2.2rem; border: 1px solid #C9962E; border-radius: 999px;
+  background: var(--wine); color: #FBE7AE; font: 500 .88rem/1.2 var(--f-ui); letter-spacing: .12em; text-transform: uppercase;
+  transition: transform .35s var(--ease), opacity .35s;
+}
+.board__btn:active, .stepper__btn:active { transform: scale(.96); }
+.board__btn:disabled { opacity: .6; cursor: default; }
+.board__done { display: grid; gap: 1.1rem; justify-items: center; outline: none; }
+.board__done p { font: 600 1.18rem/1.45 var(--f-serif); text-wrap: pretty; }
+.board__link { min-height: 44px; padding: 0 .5rem; border: 0; background: none; color: var(--wine); font: italic 600 1.08rem/1.3 var(--f-serif); text-decoration: underline; text-underline-offset: 3px; }
+.board :is(input[type="text"], textarea, button):focus-visible, .seg__opt input:focus-visible + span, .chip input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+
+/* a short message at the foot of the screen (the link was copied) */
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 30; translate: -50% 0;
+  width: max-content; max-width: calc(100% - 32px); padding: .7rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--gold); background: #5A0A18; color: var(--gold-light); font: 500 .9rem/1.3 var(--f-ui); text-align: center;
+  opacity: 0; transition: opacity .35s; pointer-events: none;
+}
+.toast.is-shown { opacity: 1; }
+
+/* =====================================================================
+   The thank you (media/ending.webp, 941 × 1672, its first 150 rows fade in from the velvet)
+   The picture is drawn up 240 rows behind the last lines. Its canopy is a dark, pointed cloth: about
+   550 wide on row 190 and 400 on row 250, so each of those lines is shorter than the one above it.
+   Longer words push the picture down; they never run over its chandeliers or the mandapam.
+   ===================================================================== */
+.thanks { background: url("media/velvet-row.webp") 0 0 / 100% 100%; }
+.thanks__in { --u: calc(100cqw / 941); position: relative; z-index: 1; padding: calc(10 * var(--u)) calc(100 * var(--u)) 0; }
+.thanks__in > * { margin: 0; }
+.thanks__title { padding: .24em .2em .16em; font: 400 calc(104 * var(--u))/1 var(--f-script); text-wrap: balance; }
+.thanks__text { padding: calc(4 * var(--u)) 0 calc(36 * var(--u)); font: 600 calc(42 * var(--u))/1.4 var(--f-serif); text-wrap: balance; }
+.thanks__names { display: flex; flex-direction: column; align-items: center; margin-bottom: calc(18 * var(--u)); }
+.thanks__names span { padding: .24em .22em .14em; margin: -.24em 0 -.1em; font: 400 calc(100 * var(--u))/1 var(--f-script); }
+.thanks__names em { margin: calc(5 * var(--u)) 0 calc(18 * var(--u)); font: italic 500 calc(42 * var(--u))/1 var(--f-serif); color: var(--gold-mid); }
+.thanks__line { font: italic 600 calc(36 * var(--u))/1.3 var(--f-serif); font-variant-numeric: lining-nums; color: var(--gold-light); text-wrap: balance; }
+.thanks__line--date { font-style: normal; color: var(--ivory); }
+.thanks__art { display: block; width: 100%; height: auto; margin-top: calc(-240 * 100cqw / 941); pointer-events: none; }
+.made { position: absolute; left: 0; right: 0; bottom: calc(34 * 100cqw / 941); z-index: 1; margin: 0; font: 400 max(13px, calc(31 * 100cqw / 941))/1.4 var(--f-ui); color: #E9CFA8; }
+.made a { display: inline-block; padding: .1em 1em .6em; color: var(--gold-light); font-weight: 500; text-decoration: none; }
+
+/* each part of a page rises softly into place the first time it comes into view (script.js) */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity 1.1s var(--ease) var(--d, 0s), translate 1.3s var(--ease) var(--d, 0s); }
+.reveal.is-in { opacity: 1; translate: 0 0; }
+
+/* ---------- the song button: the tilak (see index.html) ---------- */
+.music-btn {
+  position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 25;
+  width: 58px; height: 58px; padding: 0; display: grid; place-items: center;
+  border: 1.5px solid var(--gold-mid); border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #6A0D1C, #34040B 78%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+  animation: tilakIn .9s var(--ease) backwards;
+}
+.tilak { position: relative; display: block; width: 33px; height: 36.8px; }
+.tilak__mark, .tilak__rise, .tilak__fill, .tilak__line { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.tilak__line path { fill: rgba(251, 231, 174, .1); stroke: var(--gold-mid); stroke-width: 1.1; stroke-linejoin: round; }
+.tilak__rise { overflow: hidden; transform: translate3d(0, 100%, 0); }
+.tilak__fill { transform: translate3d(0, -100%, 0); }
+.tilak__glow { position: absolute; inset: -9px -10px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 120, .75), rgba(255, 200, 90, 0) 68%); opacity: 0; }
+/* only while the song really plays: the tilak swells gently, with a soft light behind it */
+.music-btn.is-playing .tilak__mark { animation: tilakBeat 1.7s ease-in-out infinite; }
+.music-btn.is-playing .tilak__glow { animation: tilakGlow 1.7s ease-in-out infinite; }
+@keyframes tilakIn { from { opacity: 0; transform: scale(.6); } }
+@keyframes tilakBeat { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.12); } }
+@keyframes tilakGlow { 0%, 100% { opacity: .12; transform: scale(.8); } 50% { opacity: .85; transform: scale(1.08); } }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  /* the ring stays as a still circle, so there is still something to tap */
+  .film__ring i { animation: none; }
+  .film__ring i + i { display: none; }
+}

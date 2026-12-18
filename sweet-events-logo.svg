@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style><![CDATA[
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap');
+    ]]></style>
+    <radialGradient id="bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#2C1810"/>
+      <stop offset="100%" stop-color="#080402"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#C4845A" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#C4845A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+
+  <!-- Subtle center glow -->
+  <circle cx="540" cy="540" r="440" fill="url(#glow)"/>
+
+  <!-- Outer decorative ring (double line) -->
+  <circle cx="540" cy="540" r="492" stroke="#C4845A" stroke-width="0.75" fill="none" opacity="0.45"/>
+  <circle cx="540" cy="540" r="484" stroke="#C4845A" stroke-width="1.5"  fill="none" opacity="0.75"/>
+
+  <!-- 8 diamond ornaments on the ring (at 0°, 45°, 90°… 315°) -->
+  <!-- top -->
+  <polygon points="540,54 548,62 540,70 532,62"   fill="#C4845A" opacity="0.8"/>
+  <!-- top-right -->
+  <polygon points="878,194 886,202 878,210 870,202" fill="#C4845A" opacity="0.8"/>
+  <!-- right -->
+  <polygon points="1010,532 1018,540 1010,548 1002,540" fill="#C4845A" opacity="0.8"/>
+  <!-- bottom-right -->
+  <polygon points="878,870 886,878 878,886 870,878" fill="#C4845A" opacity="0.8"/>
+  <!-- bottom -->
+  <polygon points="540,1010 548,1018 540,1026 532,1018" fill="#C4845A" opacity="0.8"/>
+  <!-- bottom-left -->
+  <polygon points="202,870 210,878 202,886 194,878" fill="#C4845A" opacity="0.8"/>
+  <!-- left -->
+  <polygon points="62,532 70,540 62,548 54,540"   fill="#C4845A" opacity="0.8"/>
+  <!-- top-left -->
+  <polygon points="202,194 210,202 202,210 194,202" fill="#C4845A" opacity="0.8"/>
+
+  <!-- Inner ring -->
+  <circle cx="540" cy="540" r="438" stroke="#C4845A" stroke-width="0.5" fill="none" opacity="0.2"/>
+
+  <!-- === SWEET === -->
+  <text
+    x="540" y="468"
+    font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+    font-size="108"
+    font-weight="300"
+    letter-spacing="20"
+    text-anchor="middle"
+    fill="#F5EFE6">SWEET</text>
+
+  <!-- Divider: line ✦ line -->
+  <line x1="230" y1="508" x2="472" y2="508" stroke="#C4845A" stroke-width="0.8" opacity="0.55"/>
+  <text
+    x="540" y="515"
+    font-family="Georgia, serif"
+    font-size="18"
+    text-anchor="middle"
+    fill="#C4845A"
+    opacity="0.9">✦</text>
+  <line x1="608" y1="508" x2="850" y2="508" stroke="#C4845A" stroke-width="0.8" opacity="0.55"/>
+
+  <!-- === Events === -->
+  <text
+    x="540" y="614"
+    font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+    font-size="108"
+    font-weight="400"
+    font-style="italic"
+    letter-spacing="8"
+    text-anchor="middle"
+    fill="#C4845A">Events</text>
+
+  <!-- Tagline -->
+  <text
+    x="540" y="672"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="23"
+    font-weight="300"
+    letter-spacing="10"
+    text-anchor="middle"
+    fill="#F5EFE6"
+    opacity="0.42">INVITATION WEBSITES</text>
+
+  <!-- Bottom accent: thin line + 5 dots -->
+  <line x1="390" y1="700" x2="690" y2="700" stroke="#C4845A" stroke-width="0.6" opacity="0.3"/>
+  <circle cx="510" cy="718" r="2.5" fill="#C4845A" opacity="0.45"/>
+  <circle cx="527" cy="718" r="2.5" fill="#C4845A" opacity="0.45"/>
+  <circle cx="540" cy="718" r="3.5" fill="#C4845A" opacity="0.6"/>
+  <circle cx="553" cy="718" r="2.5" fill="#C4845A" opacity="0.45"/>
+  <circle cx="570" cy="718" r="2.5" fill="#C4845A" opacity="0.45"/>
+
+</svg>

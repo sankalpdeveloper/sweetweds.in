@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karthik &amp; Meenakshi · 28 January 2027</title>
+<meta name="description" content="You are invited to the wedding of Karthik and Meenakshi, Sri Kapaleeshwarar Kalyana Mandapam, Chennai.">
+<meta name="theme-color" content="#EFDFC6">
+<!-- the Sweet Events logo in the browser tab, the same on every page of the site -->
+<link rel="icon" href="/favicon.svg" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Great+Vibes&amp;family=Jost:wght@400;500&amp;family=Marcellus&amp;family=Noto+Serif+Tamil:wght@500&amp;display=swap" rel="stylesheet">
+<link fetchpriority="high" rel="preload" as="image" href="media/film-first.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- the drawn ornaments: each is used several times with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D27C"/><stop offset=".5" stop-color="#C9962E"/><stop offset="1" stop-color="#8A6420"/></linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A6E22"/><stop offset=".35" stop-color="#F0C964"/><stop offset=".6" stop-color="#D3A040"/><stop offset="1" stop-color="#86601D"/></linearGradient>
+    <linearGradient id="g-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F8A45"/><stop offset="1" stop-color="#3F5A2A"/></linearGradient>
+  </defs>
+  <!-- marigold -->
+  <symbol id="s-marigold" viewBox="-12 -12 24 24"><circle r="11.5" fill="#E07A1F"/><circle r="8.5" fill="#F09A2A"/><circle r="5.5" fill="#F7B53A"/><circle r="2.4" fill="#C9621A"/><path d="M0-11.5V-6M0 6v5.5M-11.5 0H-6M6 0h5.5M-8 -8l3.8 3.8M4.2 4.2L8 8M8-8L4.2-4.2M-4.2 4.2L-8 8" stroke="#C9621A" stroke-width=".7" opacity=".55"/></symbol>
+  <!-- jasmine bud -->
+  <symbol id="s-bud" viewBox="0 0 10 20"><path d="M5 0C9 5 9 13 5 20C1 13 1 5 5 0Z" fill="#FFFDF6" stroke="#D9CDB4" stroke-width=".6"/></symbol>
+  <symbol id="s-kalash" viewBox="0 0 60 80"><g fill="url(#g-leaf)"><path d="M30 22C22 12 12 10 4 14c6 4 14 8 26 8z"/><path d="M30 22c8-10 18-12 26-8c-6 4-14 8-26 8z"/><path d="M30 22c-4-10-2-18 0-22c2 4 4 12 0 22z"/></g><ellipse cx="30" cy="16" rx="8" ry="9" fill="#9C6A3A"/><path d="M18 24h24l-3 6H21z" fill="url(#g-brass)"/><path d="M21 30c-14 6-16 34 0 46h18c16-12 14-40 0-46z" fill="url(#g-brass)" stroke="#7A561A" stroke-width="1"/><path d="M10 50q20 8 40 0" fill="none" stroke="#8C1D2C" stroke-width="3"/><path d="M27 40h6M30 37v6" stroke="#8C1D2C" stroke-width="1.6"/></symbol>
+</svg>
+
+<!-- the parchment behind everything after the film: fixed to the screen, panned top to bottom by script.js -->
+<div class="parchment" aria-hidden="true"><img id="parchment-img" src="media/parchment.webp" alt="" decoding="async"></div>
+
+<main>
+
+<!-- ===== Opening film: tap the doors, they open on the couple; the details are written on the last frame. ===== -->
+<section class="film" id="home" aria-label="Opening">
+  <div class="film__pin">
+    <div class="film__side film__side--l" aria-hidden="true"></div>
+    <div class="film__side film__side--r" aria-hidden="true"></div>
+
+    <div class="film__stage" id="stage">
+      <img fetchpriority="high" class="film__still film__still--first" id="still-first" src="media/film-first.webp" alt="" decoding="async">
+      <video class="film__video" id="film" muted playsinline preload="auto" poster="media/film-first.webp" aria-hidden="true" tabindex="-1">
+        <!-- #t= starts the film past the still doors (film.startAt in content.js) -->
+        <source src="media/film.mp4#t=0.6" type="video/mp4">
+        <source src="media/film.webm#t=0.6" type="video/webm">
+      </video>
+      <img fetchpriority="low" class="film__still film__still--last" id="still-last" src="media/film-last.webp" alt="Golden palace doors stand open; the bride and groom ride a decorated elephant under a golden parasol" decoding="async">
+
+      <!-- written into the empty cream sky of the last frame -->
+      <div class="film__details" id="details">
+        <h1 class="fd fd--names"><span id="name-a"></span><em>&amp;</em><span id="name-b"></span></h1>
+      </div>
+    </div>
+
+    <div class="film__gate" id="gate">
+      <button class="film__tap" type="button" id="open" aria-label="Open the invitation">
+        <span class="film__ring" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <button class="film__skip" type="button" id="skip">Skip</button>  </div>
+</section>
+
+<!-- =====================================================================
+     After the film: the invitation as plain text, in the standard order
+     (docs/sequence.txt, sections 2–12). Everything is filled in from content.js
+     by script.js; a section with nothing to show is hidden.
+     ===================================================================== -->
+
+<!-- 3–4. The blessings and the families, together inside one temple arch
+     (media/patra-frame.webp). The arch stretches down its plain pillar shafts to fit the words;
+     a lotus divider (media/lotus-divider.webp) separates the two parts. -->
+<section class="patra" id="couple" aria-label="The invitation">
+  <div class="patra__frame">
+    <div class="patra__in">
+      <!-- 3. Traditional blessings and formal invitation -->
+      <div class="patra__part" id="blessings">
+        <p class="tamil p-blessing" data-text="blessing"></p>
+        <p class="p-line" data-text="invocation"></p>
+        <p class="p-text" data-text="invitation"></p>
+      </div>
+      <img class="divider" src="media/lotus-divider.webp" alt="" loading="lazy" decoding="async">
+      <!-- 4. Bride and groom families -->
+      <div class="patra__part" id="families"><div id="families-list"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Save the date and countdown -->
+<!-- The art (media/countdown-art.webp, 941 × 1330) is cut into bands at its empty rows: the hanging
+     lamps and lotus divider, the muhurtham frame, the thin rule, the brass rod with its four bell
+     plaques, and the calendar pill. The bands stack with real space between them, where the city and
+     the closing line sit. The temple tank (media/temple-tank.webp) closes it: the lotus pond and
+     gopuram, the water spilling over the tank steps, and diyas drifting down between banana and
+     sugarcane stalks into the open space where the celebrations section begins.
+     Every word and number is real text. -->
+<section class="std" id="save-the-date" aria-label="Save the date">
+  <div class="std__frame">
+    <div class="std__band std__band--top">
+      <h2 class="std__t std__title">Save the Date</h2>
+      <p class="std__t std__day" id="std-day"></p>
+      <p class="std__t std__date" id="std-date"></p>
+    </div>
+    <div class="std__band std__band--frame">
+      <p class="std__t std__time" id="std-time"></p>
+    </div>
+    <p class="std__city" data-text="city"></p>
+    <div class="std__band std__band--rule"></div>
+    <p class="std__line" id="std-line" data-text="saveTheDate.line"></p>
+    <p class="std__line" id="cd-done" hidden></p>
+    <div class="std__band std__band--bells" id="cd">
+      <div class="std__bells" aria-hidden="true"><i class="std__pc std__pc--top"></i><i class="std__pc std__pc--mid"></i><i class="std__pc std__pc--bot"></i><i class="std__pc std__pc--l"></i><i class="std__pc std__pc--r"></i></div>
+      <div class="std__unit std__unit--1"><span class="std__num" data-cd="d">00</span><span class="std__lab">Days</span></div>
+      <div class="std__unit std__unit--2"><span class="std__num" data-cd="h">00</span><span class="std__lab">Hours</span></div>
+      <div class="std__unit std__unit--3"><span class="std__num" data-cd="m">00</span><span class="std__lab">Minutes</span></div>
+      <div class="std__unit std__unit--4"><span class="std__num" data-cd="s">00</span><span class="std__lab">Seconds</span></div>
+    </div>
+    <div class="std__band std__band--cal">
+      <button class="std__cal" type="button" id="add-cal">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Add to calendar</span>
+      </button>
+    </div>
+    <img class="std__tank" src="media/temple-tank.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<!-- 6. Wedding celebrations introduction: written into the open lower half of the temple tank above -->
+<section class="sec" id="celebrations" aria-label="The celebrations">
+  <div class="wrap">
+    <h2 data-text="celebrations.heading"></h2>
+    <p data-text="celebrations.text"></p>
+  </div>
+</section>
+
+<!-- 7. Individual ceremonies (one article each, in date order) -->
+<section class="sec" id="ceremonies" aria-label="Ceremonies">
+  <div class="wrap" id="ceremony-list"></div>
+</section>
+
+<!-- 8. The venue and the couple's photographs. It opens with the way to the wedding, written in
+     the open space above a pair of golden annapakshi swans on a lotus pond between banana plants
+     (media/swan-pond.webp, background keyed out), which carry the water of the lotuses above
+     into the couple's own photographs. -->
+<section class="sec" id="photos" aria-label="Photographs">
+  <div class="venue" id="venue">
+    <p class="venue__label">The Venue</p>
+    <h3 class="venue__name" data-text="venue.name"></h3>
+    <p class="venue__addr" data-text="venue.address"></p>
+    <a class="btn venue__go" id="venue-go" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+      <span>Get directions</span>
+    </a>
+  </div>
+  <img class="pond-art" src="media/swan-pond.webp" alt="" width="1120" height="1226" loading="lazy" decoding="async">
+  <div class="wrap">
+  <!-- a brass rod with lotuses (media/rod.webp); four brass lamps hang from it on long chains, down
+       past the heading to either side of the archway -->
+  <div class="gallery">
+    <img class="gallery__rod" src="media/rod.webp" alt="" width="1200" height="111" loading="lazy" decoding="async">
+    <div class="lamp lamp--1" aria-hidden="true"><i class="lamp__chain"></i><img src="media/lamp-b.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="lamp lamp--2" aria-hidden="true"><i class="lamp__chain"></i><img src="media/lamp-a.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="lamp lamp--3" aria-hidden="true"><i class="lamp__chain"></i><img src="media/lamp-a.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="lamp lamp--4" aria-hidden="true"><i class="lamp__chain"></i><img src="media/lamp-b.webp" alt="" loading="lazy" decoding="async"></div>
+    <h2>Moments Together</h2>
+    <!-- the album: one photograph at a time inside the floral temple archway (media/arch-frame.webp),
+         with arrows, the caption, dots and small arch thumbnails. Built by script.js from C.gallery. -->
+    <div class="album" id="gallery-list" role="region" aria-roledescription="carousel" aria-label="Our photographs"></div>
+  </div>
+  </div>
+</section>
+
+<!-- 11. RSVP, on a simple South Indian board: cream card, fine double gold border, the lotus
+     ornament (media/lotus-divider.webp) as its crown and a row of kolam dots at its foot -->
+<section class="sec" id="rsvp" aria-label="RSVP">
+  <div class="wrap">
+  <div class="board">
+    <img class="board__crown" src="media/lotus-divider.webp" alt="" width="745" height="220" loading="lazy" decoding="async">
+    <div id="rsvp-form-wrap">
+      <h2>Kindly RSVP</h2>
+      <p class="line">Kindly reply by <span data-text="rsvp.deadline"></span></p>
+      <form class="form" id="rsvp-form" novalidate>
+        <label class="field">
+          <span>Your name</span>
+          <input name="name" type="text" autocomplete="name" required placeholder="Your full name">
+        </label>
+        <fieldset class="field">
+          <legend>Will you attend?</legend>
+          <div class="seg">
+            <label class="seg__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accepts</span></label>
+            <label class="seg__opt"><input type="radio" name="attending" value="no"><span>Regretfully declines</span></label>
+          </div>
+        </fieldset>
+        <div id="form-yes">
+          <div class="field">
+            <span id="guests-label">Guests, including you</span>
+            <div class="stepper" role="group" aria-labelledby="guests-label">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="One fewer guest">−</button>
+              <span id="guests-val" aria-live="polite">1</span>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="One more guest">+</button>
+              <input type="hidden" name="guests" value="1">
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Which ceremonies will you join?</legend>
+            <div id="chips"></div>
+          </fieldset>
+        </div>
+        <label class="field">
+          <span>A message for the couple (optional)</span>
+          <textarea name="message" rows="3"></textarea>
+        </label>
+        <p class="form__error" id="rsvp-error" role="alert"></p>
+        <p><button class="btn form__submit" type="submit">Send RSVP</button></p>
+      </form>
+    </div>
+    <div id="rsvp-sending" role="status" hidden>
+      <p class="line">Sending your reply…</p>
+    </div>
+    <div class="form__check" id="rsvp-turnstile"></div>
+    <div id="rsvp-done" hidden tabindex="-1">
+      <h2 id="rsvp-thanks"></h2>
+      <p id="rsvp-note"></p>
+      <p><button class="btn" type="button" id="rsvp-edit">Change my reply</button></p>
+      <p><button class="link" type="button" id="rsvp-copy" hidden>Copy a link to change it from another phone</button></p>
+    </div>
+    <div class="board__kolam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 12. Thank you and closing: the words in the evening sky above a Chettinad courtyard
+     (media/ending.webp), the oonjal (wedding swing) hung with jasmine and marigold, the brass lamps
+     and the kolam closing the page -->
+<footer class="sec" id="thanks">
+  <div class="wrap">
+    <p data-text="closing.text"></p>
+    <p class="names" id="foot-names"></p>
+    <p class="line" data-text="closing.families"></p>
+    <p><span data-text="dateLong"></span> · <span data-text="city"></span></p>
+    <p class="made">Your dream comes true with<br><a href="/">sweetevents.in</a></p>
+  </div>
+  <img class="thanks__scene" src="media/ending.webp" alt="A Chettinad courtyard at sunset: a wooden wedding swing hung with jasmine and marigold garlands between brass lamps, a kolam on the tiled floor" width="1086" height="1448" loading="lazy" decoding="async">
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- pause or play the song (shown once it starts; script.js, from music in content.js) -->
+<button class="music-btn" id="music-btn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+  <!-- a brass temple bell (mani): it sways while the song plays, with soft rings of sound -->
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="music-btn__ring" d="M3.4 9.2q-1.5 3 0 6M20.6 9.2q1.5 3 0 6"/>
+    <g class="music-btn__bell">
+      <circle cx="12" cy="2.9" r="1.3" fill="none" stroke="#8A6420" stroke-width="1"/>
+      <path d="M10.5 4.3h3v1.6h-3z" fill="url(#g-brass)" stroke="#7A561A" stroke-width=".5"/>
+      <path d="M12 5.8c-3.2 0-4.9 2.6-4.9 6v3.1c0 .9-.6 1.6-1.5 2.1h12.8c-.9-.5-1.5-1.2-1.5-2.1v-3.1c0-3.4-1.7-6-4.9-6z" fill="url(#g-brass)" stroke="#7A561A" stroke-width=".6"/>
+      <path d="M5.3 17h13.4v1.4H5.3z" fill="url(#g-brass)" stroke="#7A561A" stroke-width=".5"/>
+      <path d="M8.3 11.4h7.4M8.6 13.2h6.8" stroke="#8C1D2C" stroke-width=".7" opacity=".75"/>
+      <circle cx="12" cy="20" r="1.2" fill="url(#g-brass)" stroke="#7A561A" stroke-width=".5"/>
+    </g>
+  </svg>
+</button>
+
+<script src="content.js"></script>
+<script src="/shared/lib/dv.js"></script>
+<script src="/shared/lib/rsvp-client.js"></script>
+<!-- smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt) -->
+<script src="/shared/lib/vendor/lenis.min.js"></script>
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

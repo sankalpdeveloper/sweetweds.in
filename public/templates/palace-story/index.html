@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Anushka &amp; Shivam — Sample Wedding Invitation | Sweet Events</title>
+  <meta name="author" content="Sweet Events">
+  <meta name="description" content="A sample wedding invitation website by Sweet Events — a hand-painted, animated storybook with a countdown, gallery and wish lanterns in action.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="/templates/palace-story/">
+  <meta name="theme-color" content="#fdf8ef">
+  <!-- The invitation is painted for light only: stop Android browsers'
+       "dark mode for websites" from inverting the ivory and the inks. -->
+  <meta name="color-scheme" content="only light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/templates/palace-story/">
+  <meta property="og:site_name" content="Sweet Events">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Anushka &amp; Shivam — Sample Wedding Invitation | Sweet Events">
+  <meta property="og:description" content="A sample wedding invitation website by Sweet Events — a hand-painted, animated storybook with a countdown, gallery and wish lanterns in action.">
+  <meta property="og:image" content="/shared/media/images/template-2/garden-courtyard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/x-icon">
+
+  <link rel="preload" as="image" href="/shared/media/images/template-2/invite-seal.webp">
+  <link rel="preload" as="image" href="/shared/media/images/template-2/hero-palace.jpg">
+  <link rel="preload" as="image" href="assets/media/ganeshay-namh.webp">
+  <link rel="preload" as="image" href="/shared/media/images/template-2/bougainvillea.webp">
+
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){if(window['__swk'])return;window['__swk']=0x1;var a=document;a['addEventListener']('contextmenu',function(n){var o=n['target'];if(o&&o['closest']&&o['closest']('input,textarea,select,[contenteditable],a[href]'))return;n['preventDefault']();}),a['addEventListener']('keydown',function(n){var o=n['code'],p=n['ctrlKey']||n['metaKey'];(o==='F12'||p&&(o==='KeyU'||o==='KeyS')||p&&(n['shiftKey']||n['altKey'])&&(o==='KeyI'||o==='KeyJ'||o==='KeyC'))&&(n['preventDefault'](),n['stopPropagation']());},!![]);var b='#devtools',c=location['hostname'],e=/(^|\.)sweetevents\.in$/['test'](c)||/\.workers\.dev$/['test'](c)||c==='localhost'||c==='127.0.0.1',f=e?'/':'https://sweetevents.in/',g=e&&(location['pathname']==='/'||location['pathname']==='/'),i=null,j=0x0;function k(){if(i)return;if(!a['body']){a['addEventListener']('DOMContentLoaded',k);return;}i=a['createElement']('div'),i['setAttribute']('role','alertdialog'),i['setAttribute']('aria-modal','true'),i['style']['cssText']='position:fixed;inset:0;z-index:2147483647;display:flex;'+'align-items:center;justify-content:center;padding:24px;box-sizing:border-box;'+'background:rgba(24,12,12,.94);color:#fff;text-align:center;'+'font:16px/1.5\x20system-ui,-apple-system,\x22Segoe\x20UI\x22,Roboto,sans-serif',i['innerHTML']='<div\x20style=\x22max-width:380px\x22>'+'<div\x20style=\x22font-size:44px;line-height:1\x22>&#9888;</div>'+'<h2\x20style=\x22margin:12px\x200\x208px;font-size:22px;font-weight:600;color:#fff\x22>'+'Please\x20close\x20developer\x20tools</h2>'+'<p\x20style=\x22margin:0;opacity:.85\x22>Developer\x20tools\x20are\x20not\x20allowed\x20on\x20this\x20site.\x20'+'Close\x20them\x20to\x20continue.</p></div>',a['body']['appendChild'](i);}function l(){i&&(i['remove'](),i=null);if(location['hash']===b)try{history['replaceState'](null,'',location['pathname']+location['search']);}catch(n){}}function m(){var n=Date['now']();try{Function('debugger')();}catch(o){return;}if(Date['now']()-n>0x64){j=0x0;if(g)k();else location['replace'](f+b);}else i&&++j>=0x3&&l();}if(g&&location['hash']===b)k();setInterval(m,0x3e8);}());</script>
+</head>
+
+<body>
+<main class="page">
+
+<!-- ==========================================================================
+     1. The envelope. Tapping the seal plays the opening film, which fades away
+        and hands over to the invitation behind it.
+     ========================================================================== -->
+<div class="envelope" id="envelope">
+  <video class="envelope__film" id="envelope-film" src="/shared/media/videos/invite-open-preview.mp4"
+         playsinline muted preload="auto"></video>
+
+  <button class="envelope__seal" id="envelope-seal" type="button"
+          aria-label="Tap the seal to open the invitation">
+    <img src="/shared/media/images/template-2/invite-seal.webp"
+         alt="Ivory wedding envelope with a gold wax seal on a marble pedestal, framed by bougainvillea">
+    <span class="envelope__glow" aria-hidden="true"></span>
+  </button>
+
+  <button class="envelope__skip" id="envelope-skip" type="button">Skip</button>
+</div>
+
+<!-- ==========================================================================
+     1a. Background music — starts when the seal is tapped (the click is the
+         user gesture browsers require for audio autoplay); the toggle stays
+         put over the rest of the page.
+     ========================================================================== -->
+<audio id="bg-music" src="/shared/media/videos/radha-krishna.mp3" loop preload="auto"></audio>
+
+<button class="music-toggle is-muted" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn music on">
+  <span class="music-toggle__ring" aria-hidden="true"></span>
+  <svg class="icon music-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 18V5l12-2v13"/>
+    <circle cx="6" cy="18" r="3"/>
+    <circle cx="18" cy="16" r="3"/>
+  </svg>
+  <svg class="icon music-toggle__slash" viewBox="0 0 24 24" aria-hidden="true">
+    <line x1="3" y1="3" x2="21" y2="21"/>
+  </svg>
+</button>
+
+<!-- ==========================================================================
+     2. Hero — the palace at dawn, with rising lanterns and drifting petals.
+     ========================================================================== -->
+<section class="hero">
+  <div class="hero__bg" data-parallax="bg">
+    <img src="/shared/media/images/template-2/hero-palace.jpg" width="1024" height="1536"
+         alt="Watercolour illustration of a sandstone palace beneath a blush dawn sky">
+  </div>
+  <div class="hero__wash" aria-hidden="true"></div>
+
+  <!-- Filled by assets/js/effects.js -->
+  <div class="lanterns" data-lanterns="10" data-travel="1.1" aria-hidden="true"></div>
+  <div class="petals" data-petals="12" aria-hidden="true"></div>
+
+  <div class="haze" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="birds" aria-hidden="true">
+    <svg viewBox="0 0 24 8"><path d="M1 5C4 1 7 1 10 5M14 5c3-4 6-4 9 0"/></svg>
+    <svg viewBox="0 0 24 8"><path d="M1 5C4 1 7 1 10 5M14 5c3-4 6-4 9 0"/></svg>
+    <svg viewBox="0 0 24 8"><path d="M1 5C4 1 7 1 10 5M14 5c3-4 6-4 9 0"/></svg>
+  </div>
+
+  <img class="hero__bloom hero__bloom--left" src="/shared/media/images/template-2/bougainvillea.webp"
+       alt="" aria-hidden="true" width="957" height="715" data-parallax="bloom">
+  <img class="hero__bloom hero__bloom--right" src="/shared/media/images/template-2/bougainvillea.webp"
+       alt="" aria-hidden="true" width="957" height="715" data-parallax="bloom">
+
+  <div class="hero__content" data-parallax="content">
+    <!-- The lettering is a black-on-transparent image used as a mask, so it can
+         be painted in the page's own colours (see .hero__invocation). -->
+    <span class="hero__invocation" role="img" aria-label="Shri Ganeshaya Namah"></span>
+    <p class="hero__kicker">Together with our families</p>
+
+    <h1 class="hero__names">
+      <span class="hero__name">Anushka</span>
+      <span class="hero__amp">&amp;</span>
+      <span class="hero__name">Shivam</span>
+    </h1>
+
+    <div class="hero__rule"></div>
+
+    <p class="hero__blessing"><span class="gold-text shimmer">Sunday, 14 February 2027</span></p>
+
+    <a class="hero__cta glass-plate" href="#events">
+      <span class="gold-text shimmer">Save the Date</span>
+    </a>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     3. The invitation — three stacked layers, as in template-5: a watercolour
+        wash, the Ganesha card, and the jhumars that sway in front of it. The
+        card's lines rise in one after another once it scrolls into view.
+     ========================================================================== -->
+<section class="invite" aria-labelledby="invite-names">
+  <div class="invite__bg" aria-hidden="true">
+    <img src="/shared/media/images/template-2/invite-bg.webp" width="941" height="1672"
+         alt="" loading="lazy" decoding="async">
+  </div>
+
+  <img class="invite__jhumar" src="/shared/media/images/template-2/Ornate-Pink-and-Gold-Jhumar.webp"
+       width="941" height="1672" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+  <div class="invite__card" data-reveal>
+    <div class="invite__frame" aria-hidden="true"></div>
+
+    <div class="invite__text">
+      <p class="invite__shloka" lang="sa"><span>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span> <span>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span></p>
+      <p class="invite__overline">With the blessings of the divine</p>
+      <p class="invite__kicker">we request the honour of your presence<br>at the wedding celebration of</p>
+
+      <img class="invite__lotus" src="/shared/media/images/template-2/Pastel-Gold-Lotus-Emblem.webp"
+           width="1536" height="1024" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+      <h2 class="invite__names" id="invite-names">
+        <span class="invite__person">
+          <span class="invite__name">Anushka</span>
+          <span class="invite__family">D/O Mr. Rajesh &amp; Mrs. Sunita Mehra</span>
+        </span>
+        <span class="invite__amp" aria-hidden="true">&amp;</span>
+        <span class="invite__person">
+          <span class="invite__name">Shivam</span>
+          <span class="invite__family">S/O Mr. Arvind &amp; Mrs. Kavita Malhotra</span>
+        </span>
+      </h2>
+
+      <img class="invite__lotus" src="/shared/media/images/template-2/Pastel-Gold-Lotus-Emblem.webp"
+           width="1536" height="1024" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+      <div class="invite__meta">
+        <p class="invite__date">14<sup>th</sup> February 2027</p>
+        <p class="invite__time">6:30 PM</p>
+        <p class="invite__venue">Amrit Mahal Palace, Jal Marg, Old City, Jaipur</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>View on map
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     5. Chapter Two — the ceremonies. Each one is a hand-fan that opens as it
+        scrolls into view (assets/js/reveal.js toggles .is-open, and closes it
+        again on the way back). The artwork behind them is decoration only: it
+        sits under the fans and ignores the pointer.
+     ========================================================================== -->
+<section class="band band--events" id="events">
+
+  <div class="events__decor" aria-hidden="true">
+    <img class="decor decor--jhoomer decor--jhoomer-l" src="/shared/media/images/template-2/decor-jhoomer.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--jhoomer decor--jhoomer-r" src="/shared/media/images/template-2/decor-jhoomer.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--chandelier decor--chandelier-1" src="/shared/media/images/template-2/decor-chandelier.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--chandelier decor--chandelier-2" src="/shared/media/images/template-2/decor-chandelier.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--nazar decor--nazar-1" src="/shared/media/images/template-2/decor-nazar.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--nazar decor--nazar-2" src="/shared/media/images/template-2/decor-nazar.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--nazar decor--nazar-3" src="/shared/media/images/template-2/decor-nazar.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--peacock" src="/shared/media/images/template-2/decor-peacock.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--camel" src="/shared/media/images/template-2/decor-camel.webp" alt="" loading="lazy" draggable="false">
+    <img class="decor decor--horse" src="/shared/media/images/template-2/decor-horse.webp" alt="" loading="lazy" draggable="false">
+  </div>
+
+  <div class="wrap wrap--wide">
+    <div class="head">
+      <h2 class="head__title" data-reveal style="transition-delay:.08s">Our Events</h2>
+      <p class="head__note" data-reveal style="transition-delay:.16s">A celebration journey, in five ceremonies</p>
+    </div>
+
+    <div class="flourish" data-reveal="short">
+      <img src="/shared/media/images/template-2/gold-flourish.webp" alt="" aria-hidden="true" loading="lazy" width="888" height="124">
+    </div>
+
+    <!-- Fans alternate left/right down the page; the frame art matches the side. -->
+    <div class="events" role="list" aria-label="Wedding events">
+
+      <article class="event event--left" role="listitem" aria-label="1 of 5: Mehendi">
+        <div class="event__stage">
+          <div class="event__panel">
+            <div class="event__frame" aria-hidden="true"></div>
+            <div class="event__body">
+              <img class="event__art" src="/shared/media/images/template-2/event-mehendi.webp" alt="Mehendi" loading="lazy" draggable="false">
+              <h3 class="event__name">Mehendi</h3>
+              <div class="event__rule" aria-hidden="true"></div>
+              <p class="event__when"><span class="event__date">12<sup class="event__ord">th</sup> Feb 2027</span><span class="event__time">4:00 PM</span></p>
+              <p class="event__venue">Lotus Courtyard</p>
+              <p class="event__note">Greens &amp; florals encouraged</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>View on map
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event event--right" role="listitem" aria-label="2 of 5: Haldi">
+        <div class="event__stage">
+          <div class="event__panel">
+            <div class="event__frame" aria-hidden="true"></div>
+            <div class="event__body">
+              <img class="event__art" src="/shared/media/images/template-2/event-haldi.webp" alt="Haldi" loading="lazy" draggable="false">
+              <h3 class="event__name">Haldi</h3>
+              <div class="event__rule" aria-hidden="true"></div>
+              <p class="event__when"><span class="event__date">13<sup class="event__ord">th</sup> Feb 2027</span><span class="event__time">10:00 AM</span></p>
+              <p class="event__venue">Poolside Courtyard</p>
+              <p class="event__note">Yellow &amp; ivory tones</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>View on map
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event event--left" role="listitem" aria-label="3 of 5: Sangeet">
+        <div class="event__stage">
+          <div class="event__panel">
+            <div class="event__frame" aria-hidden="true"></div>
+            <div class="event__body">
+              <img class="event__art" src="/shared/media/images/template-2/event-sangeet.webp" alt="Sangeet" loading="lazy" draggable="false">
+              <h3 class="event__name">Sangeet</h3>
+              <div class="event__rule" aria-hidden="true"></div>
+              <p class="event__when"><span class="event__date">13<sup class="event__ord">th</sup> Feb 2027</span><span class="event__time">7:30 PM</span></p>
+              <p class="event__venue">Royal Ballroom</p>
+              <p class="event__note">An evening of music and performances</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>View on map
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event event--right" role="listitem" aria-label="4 of 5: Shaadi">
+        <div class="event__stage">
+          <div class="event__panel">
+            <div class="event__frame" aria-hidden="true"></div>
+            <div class="event__body">
+              <img class="event__art" src="/shared/media/images/template-2/event-shaadi.webp" alt="Shaadi" loading="lazy" draggable="false">
+              <h3 class="event__name">Shaadi</h3>
+              <div class="event__rule" aria-hidden="true"></div>
+              <p class="event__when"><span class="event__date">14<sup class="event__ord">th</sup> Feb 2027</span><span class="event__time">6:30 PM</span></p>
+              <p class="event__venue">Garden Mandap</p>
+              <p class="event__note">Festive Indian — pastels, ivory &amp; gold</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>View on map
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="event event--left" role="listitem" aria-label="5 of 5: Reception">
+        <div class="event__stage">
+          <div class="event__panel">
+            <div class="event__frame" aria-hidden="true"></div>
+            <div class="event__body">
+              <img class="event__art" src="/shared/media/images/template-2/event-reception.webp" alt="Reception" loading="lazy" draggable="false">
+              <h3 class="event__name">Reception</h3>
+              <div class="event__rule" aria-hidden="true"></div>
+              <p class="event__when"><span class="event__date">15<sup class="event__ord">th</sup> Feb 2027</span><span class="event__time">7:30 PM</span></p>
+              <p class="event__venue">Palace Lawns</p>
+              <p class="event__note">Candlelit dinner and celebration</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>View on map
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     6. Chapter Three — the album. One framed photo at a time, with dots and a
+        thumbnail strip; tapping the frame opens it full screen.
+        assets/js/gallery.js reads the thumbnails below for its photos.
+     ========================================================================== -->
+<section class="band band--gallery" id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="head__title" data-reveal style="transition-delay:.08s">Painted moments</h2>
+      <p class="head__note" data-reveal style="transition-delay:.16s">A few pages from the album</p>
+    </div>
+
+    <div class="flourish" data-reveal="short">
+      <img src="/shared/media/images/template-2/gold-flourish.webp" alt="" aria-hidden="true" loading="lazy" width="888" height="124">
+    </div>
+
+    <div class="album" data-reveal style="transition-delay:.1s">
+      <div class="album__stage" id="gallery-featured" role="button" tabindex="0"
+           aria-label="View photo full screen">
+        <img class="album__photo" id="gallery-photo" alt="">
+        <img class="album__frame" src="/shared/media/images/template-2/gallery-frame.webp" alt="" aria-hidden="true">
+        <button class="album__arrow album__arrow--prev" id="gallery-prev" type="button" aria-label="Previous photo">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="album__arrow album__arrow--next" id="gallery-next" type="button" aria-label="Next photo">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="album__caption" id="gallery-caption">Moments we love</p>
+      <div class="album__dots" id="gallery-dots" role="tablist" aria-label="Gallery navigation"></div>
+
+      <!-- The photos live here; the framed photo and the lightbox both read them. -->
+      <div class="album__thumbs" id="gallery-thumbs" role="list" aria-label="Photo thumbnails">
+        <div class="thumb" role="listitem" aria-label="Show photo 1" data-caption="Hand in hand">
+          <img class="thumb__photo" src="assets/media/scene-walking.jpg" alt="" loading="lazy">
+          <img class="thumb__art" src="/shared/media/images/template-2/gallery-frame.webp" alt="" aria-hidden="true">
+        </div>
+        <div class="thumb" role="listitem" aria-label="Show photo 2" data-caption="The first dance">
+          <img class="thumb__photo" src="assets/media/scene-dancing.jpg" alt="" loading="lazy">
+          <img class="thumb__art" src="/shared/media/images/template-2/gallery-frame.webp" alt="" aria-hidden="true">
+        </div>
+        <div class="thumb" role="listitem" aria-label="Show photo 3" data-caption="Henna and promises">
+          <img class="thumb__photo" src="assets/media/scene-hands.jpg" alt="" loading="lazy">
+          <img class="thumb__art" src="/shared/media/images/template-2/gallery-frame.webp" alt="" aria-hidden="true">
+        </div>
+        <div class="thumb" role="listitem" aria-label="Show photo 4" data-caption="Golden hour">
+          <img class="thumb__photo" src="assets/media/scene-balcony.jpg" alt="" loading="lazy">
+          <img class="thumb__art" src="/shared/media/images/template-2/gallery-frame.webp" alt="" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The full-screen viewer the album opens into. -->
+<div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true"
+     aria-label="Photo viewer" hidden>
+  <button class="lightbox__close" id="gallery-lb-close" type="button" aria-label="Close">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </button>
+  <button class="lightbox__step lightbox__step--prev" id="gallery-lb-prev" type="button" aria-label="Previous photo">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lightbox__step lightbox__step--next" id="gallery-lb-next" type="button" aria-label="Next photo">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="lightbox__inner">
+    <img class="lightbox__img" id="gallery-lb-img" src="" alt="">
+    <p class="lightbox__caption" id="gallery-lb-caption"></p>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     7. Chapter Four — the reply. A sample form: nothing is sent anywhere.
+        See assets/js/rsvp.js to point it at the couple's own sheet.
+     ========================================================================== -->
+<section class="band band--rsvp" id="rsvp">
+  <div class="wrap wrap--slim">
+    <div class="head">
+      <h2 class="head__title" data-reveal style="transition-delay:.08s">Will you come?</h2>
+      <p class="head__note" data-reveal style="transition-delay:.16s">A seat at our table is already yours</p>
+    </div>
+
+    <div class="flourish" data-reveal="short">
+      <img src="/shared/media/images/template-2/gold-flourish.webp" alt="" aria-hidden="true" loading="lazy" width="888" height="124">
+    </div>
+
+    <div class="reply plate paper-grain" data-reveal style="transition-delay:.1s">
+      <form class="reply__form" id="rsvp-form">
+
+        <div class="field">
+          <label for="rsvp-name">Your name</label>
+          <input id="rsvp-name" name="fullName" type="text" placeholder="Full name" required>
+        </div>
+
+        <div class="field">
+          <label for="rsvp-phone">Phone number</label>
+          <input id="rsvp-phone" name="phoneNumber" type="tel" placeholder="+91 ..." required>
+        </div>
+
+        <div class="field">
+          <label>Will you be there?</label>
+          <div class="choice-pair" data-choice="attendingStatus">
+            <button class="choice" type="button" aria-pressed="true">Joyfully yes</button>
+            <button class="choice" type="button" aria-pressed="false">Regretfully no</button>
+          </div>
+        </div>
+
+        <!-- Hidden unless the guest is coming. -->
+        <div class="field" id="rsvp-guests-field">
+          <label for="rsvp-guests">Number of guests</label>
+          <input id="rsvp-guests" name="numberOfGuests" type="number" min="1" max="10" value="1">
+        </div>
+
+        <div class="field">
+          <label for="rsvp-message">A message for us</label>
+          <textarea id="rsvp-message" name="message" rows="3" placeholder="Your blessings &amp; wishes..."></textarea>
+        </div>
+
+        <button class="btn btn--solid reply__send" type="submit" id="rsvp-send">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" stroke-width="1.6">
+            <path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+          <span id="rsvp-send-label">Send RSVP</span>
+        </button>
+      </form>
+
+      <!-- Shown when the answer is "Joyfully yes". -->
+      <div class="reply__thanks" id="rsvp-thanks" tabindex="-1" hidden>
+        <svg class="icon icon--heart reply__heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+        </svg>
+        <h3 class="reply__title">Thank you</h3>
+        <p class="reply__note">Your reply is safely with us. We cannot wait to see you there.</p>
+        <button class="reply__again" type="button" id="rsvp-again">Send another response</button>
+      </div>
+
+      <!-- And when it is "Regretfully no". There is no seat to confirm, so the
+           card becomes a send-off instead: a lantern goes up in the guest's
+           name, and the seat is held in case the day turns around. -->
+      <div class="reply__thanks reply__thanks--regrets" id="rsvp-regrets" tabindex="-1" hidden>
+        <svg class="icon reply__lamp" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.2 4.4h5.6"/>
+          <path d="M9.2 4.4C8.1 6.6 6.6 8.3 6.6 10.6a5.4 5.4 0 0 0 10.8 0c0-2.3-1.5-4-2.6-6.2"/>
+          <path d="m9.9 15.4-.6 3h5.4l-.6-3"/>
+          <path d="M12 8.7c1 .9 1.3 1.8.8 2.6-.4.6-1.2.6-1.6 0-.5-.8-.2-1.7.8-2.6Z"/>
+          <path d="M4.4 6.6v-2M3.4 5.6h2M19.8 9.6V8M19 8.8h1.6"/>
+        </svg>
+        <h3 class="reply__title">You will be missed, <span class="reply__name" id="rsvp-regrets-name">friend</span></h3>
+        <p class="reply__note">If your plans ever change, your seat will always be here for you.💛</p>
+
+        <div class="reply__actions">
+          <button class="btn reply__lantern" type="button" id="rsvp-lantern">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">
+              <path d="M9.2 4.4h5.6"/>
+              <path d="M9.2 4.4C8.1 6.6 6.6 8.3 6.6 10.6a5.4 5.4 0 0 0 10.8 0c0-2.3-1.5-4-2.6-6.2"/>
+              <path d="m9.9 15.4-.6 3h5.4l-.6-3"/>
+            </svg>
+            <span id="rsvp-lantern-label">Send it up for me</span>
+          </button>
+          <button class="reply__again" type="button" id="rsvp-regrets-again">Change my answer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     The closing scene — the countdown and the send-off share one sunset sky,
+     painted once behind both so it runs unbroken from one into the other.
+     ========================================================================== -->
+<div class="closing">
+  <img class="closing__sky" src="/shared/media/images/template-2/sunset-sky.jpg" alt="" aria-hidden="true"
+       width="1920" height="1024" loading="lazy">
+  <div class="closing__wash" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ==========================================================================
+     The countdown — four plaques hanging on a painted garland, as in
+     template-5. Their centres are measured off the artwork:
+     x = 17.9 / 39.6 / 60.4 / 81.9%. `data-countdown` is the moment it counts
+     down to.
+     ========================================================================== -->
+<section class="finale" aria-labelledby="countdown-title">
+  <div class="finale__head" data-reveal>
+    <h2 class="finale__title" id="countdown-title">
+      <span class="finale__lead">Counting Down to</span>
+      <span class="finale__forever">Forever</span>
+    </h2>
+    <img class="finale__rule" src="/shared/media/images/template-2/title-rule.webp" width="3546" height="443"
+         alt="" aria-hidden="true" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finale__frame" data-reveal style="transition-delay:.12s">
+    <img class="finale__art" src="/shared/media/images/template-2/countdown-garland.webp" width="1672" height="941"
+         alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <div class="finale__cells" id="countdown" data-countdown="2027-02-14T18:30:00+05:30"
+         role="timer" aria-label="Time remaining until the wedding">
+      <div class="cd-cell cd-cell--1"><span class="cd-num">00</span><span class="cd-label">Days</span></div>
+      <div class="cd-cell cd-cell--2"><span class="cd-num">00</span><span class="cd-label">Hours</span></div>
+      <div class="cd-cell cd-cell--3"><span class="cd-num">00</span><span class="cd-label">Minutes</span></div>
+      <div class="cd-cell cd-cell--4"><span class="cd-num">00</span><span class="cd-label">Seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     8. The send-off.
+     ========================================================================== -->
+<footer class="farewell">
+  <div class="lanterns" data-lanterns="7" data-travel="1.05" aria-hidden="true"></div>
+
+  <!-- Released lanterns are added here by assets/js/wishes.js -->
+  <div class="wishes" id="wishes" aria-hidden="true"></div>
+
+  <div class="farewell__inner">
+    <div class="flourish" data-reveal="short">
+      <img src="/shared/media/images/template-2/gold-flourish.webp" alt="" aria-hidden="true" loading="lazy" width="888" height="124">
+    </div>
+
+    <h2 class="farewell__lines">Come early. Stay late.<br>Dance badly with us.</h2>
+
+    <button class="farewell__wish glass-plate" type="button" id="release-wish">
+      Release a wish lantern
+    </button>
+
+    <p class="farewell__signoff">With all our love<br>Anushka &amp; Shivam<br><span class="farewell__families">&amp; Our Families</span></p>
+    <p class="farewell__date">Sunday, 14 February 2027<br>Amrit Mahal Palace, Jaipur</p>
+
+    <p class="farewell__made">
+      Made with
+      <svg class="icon icon--heart" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+      </svg>
+      for our people
+    </p>
+    <p class="farewell__credit">A little piece of forever, crafted by <a href="/">Sweet Events</a>.</p>
+  </div>
+</footer>
+
+</div><!-- /.closing -->
+
+<!-- The blessings a released lantern can carry. Add or reword them freely. -->
+<template id="wish-lines">
+  <p>May your evenings always be unhurried.</p>
+  <p>May the tea be hot and the arguments short.</p>
+  <p>May you keep choosing each other.</p>
+  <p>May your house be loud with the right people.</p>
+  <p>May the monsoon always find you together.</p>
+</template>
+
+</main>
+
+<script src="assets/js/config.js?v=ffe8af9eeb"></script>
+<script src="assets/js/effects.js?v=521b3d75ea"></script>
+<script src="assets/js/reveal.js?v=cd74b2cc15"></script>
+<script src="assets/js/scroll.js?v=8e240c4b49"></script>
+<script src="assets/js/envelope.js?v=ac9744100d"></script>
+<script src="assets/js/music.js?v=fc31036cc0"></script>
+<script src="assets/js/countdown.js?v=3dd002eba5"></script>
+<script src="assets/js/gallery.js?v=403dbd11f9"></script>
+<script src="assets/js/wishes.js?v=b45a4c84fb"></script>
+<script src="assets/js/rsvp.js?v=d3ba6fae61"></script>
+<script src="assets/js/main.js?v=78c031deee"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e306d405b2cb4480a8f231b05c3d99fc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

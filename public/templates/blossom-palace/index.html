@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aarav &amp; Kiara · 14 March 2027</title>
+<meta name="description" content="You are invited to the wedding of Aarav and Kiara.">
+<meta name="theme-color" content="#6B1E3A">
+<!-- the Sweet Events logo in the browser tab, the same on every page of the site -->
+<link rel="icon" href="/favicon.svg" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<link fetchpriority="high" rel="preload" as="image" href="media/film-first.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main>
+
+<!-- ===== Opening film: tap the glow between two cherry blossom trees, they part onto a cream and
+     gold palace; the names are written in the open sky while the film is still playing. ===== -->
+<section class="film" id="home" aria-label="Opening">
+  <div class="film__pin">
+    <div class="film__stage" id="stage">
+      <img fetchpriority="high" class="film__still film__still--first" src="media/film-first.webp" alt="" decoding="async">
+      <video class="film__video" id="film" muted playsinline preload="auto" poster="media/film-first.webp" aria-hidden="true" tabindex="-1">
+        <source src="media/film.mp4" type="video/mp4">
+        <source src="media/film.webm" type="video/webm">
+      </video>
+      <img fetchpriority="low" class="film__still film__still--last" id="still-last" src="media/film-last.webp" alt="A cream and gold palace with blue domes at the end of a marble walk, between pools and cherry blossom trees, under a pink and lavender sky" decoding="async">
+
+      <div class="film__details" id="details">
+        <p class="fd fd--welcome" data-text="welcome"></p>
+        <h1 class="fd fd--name" id="name-a"></h1>
+        <p class="fd fd--parents" id="parents-a"></p>
+        <p class="fd fd--amp"><span>&amp;</span></p>
+        <h1 class="fd fd--name" id="name-b"></h1>
+        <p class="fd fd--parents" id="parents-b"></p>
+      </div>
+    </div>
+
+    <div class="film__gate" id="gate">
+      <button class="film__tap" type="button" id="open" aria-label="Open the invitation">
+        <span class="film__ring" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <button class="film__skip" type="button" id="skip">Skip</button>
+  </div>
+</section>
+
+<!-- ===== The blush marble arch (media/arch-top.webp and arch.webp, 941 × 1972 together): the marble walk
+     from the film carries on down into it. The invitation and the two families are filled in from content.js by
+     script.js; a line with nothing to show is hidden. ===== -->
+<section class="arch" id="invitation" aria-label="The invitation">
+  <div class="arch__frame">
+    <img fetchpriority="low" class="arch__art" src="media/arch.webp" alt="" width="941" height="1802" decoding="async">
+    <img fetchpriority="low" class="arch__edge" src="media/arch-top.webp" alt="" width="941" height="172" decoding="async">
+    <div class="arch__in">
+      <!-- 3. Blessings and the formal invitation -->
+      <div class="part" id="invite">
+        <p class="a-blessing" data-text="invitation.blessing"></p>
+        <h2 class="a-heading" data-text="invitation.heading"></h2>
+        <p class="a-to" id="to" hidden></p>
+        <p class="a-text" data-text="invitation.text"></p>
+      </div>
+      <!-- a fine gold rule with a cherry blossom -->
+      <svg class="part a-rule" id="arch-rule" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><g id="blossom-rule">
+        <path d="M6 13H98M142 13H234" stroke="#B8893A" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="104" cy="13" r="1.7" fill="#B8893A"/><circle cx="136" cy="13" r="1.7" fill="#B8893A"/>
+        <g fill="#F3A9B9" stroke="#C97C8E" stroke-width=".6">
+          <ellipse cx="120" cy="6.2" rx="3.6" ry="5"/>
+          <ellipse cx="120" cy="6.2" rx="3.6" ry="5" transform="rotate(72 120 13)"/>
+          <ellipse cx="120" cy="6.2" rx="3.6" ry="5" transform="rotate(144 120 13)"/>
+          <ellipse cx="120" cy="6.2" rx="3.6" ry="5" transform="rotate(216 120 13)"/>
+          <ellipse cx="120" cy="6.2" rx="3.6" ry="5" transform="rotate(288 120 13)"/>
+        </g>
+        <circle cx="120" cy="13" r="2.3" fill="#C99B4A"/></g>
+      </svg>
+      <!-- 4. The families: built by script.js from families in content.js -->
+      <div class="part" id="arch-families"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. Save the date: a rose-gold cherry blossom medallion on the same blush marble as the
+     arch, carrying straight on from it (media/date.webp, 941 × 1176, its flower painted white inside). Over the white lies the rose-gold cover
+     (media/date-cover.webp, drawn on the canvas by script.js): scratch it away and the date shows,
+     then a few petals spread out of the flower. Everything is placed in % of the picture. ===== -->
+<section class="sd" id="date" aria-label="Save the date">
+  <div class="sd__frame">
+    <img class="sd__art" src="media/date.webp" alt="" width="941" height="1176" decoding="async" loading="lazy">
+    <h2 class="sd__title part" data-text="saveDate.title"></h2>
+    <div class="sd__piece" id="sd-piece">
+      <div class="sd__date" id="sd-date"></div>
+      <canvas class="sd__foil" id="sd-foil" width="717" height="680" tabindex="0" role="button"></canvas>
+      <!-- the petals that spread out once the date shows (script.js adds them) -->
+      <div class="sd__petals" id="sd-petals" aria-hidden="true"></div>
+      <!-- a cartoon hand rubbing over the rose gold, until the first scratch -->
+      <img class="sd__hand" src="media/hand.webp" alt="" aria-hidden="true" decoding="async" loading="lazy">
+    </div>
+    <p class="sd__hint" data-text="saveDate.hint"></p>
+    <p class="sd__after" data-text="saveDate.after"></p>
+  </div>
+</section>
+
+<!-- ===== 6. The celebrations begin (media/fest.webp, 941 × 1393): the couple side by side on a gold
+     and ivory sofa under a cherry branch. Its top rows take on save the date's own blush, so the two
+     pages meet with no line. The heading and the words are in the open sky above them. ===== -->
+<section class="fest" id="celebrations" aria-label="The celebrations">
+  <div class="fest__frame">
+    <img class="fest__art" src="media/fest.webp" alt="An illustration of the bride and groom side by side on a gold and ivory sofa beside a blossoming cherry branch" width="941" height="1393" decoding="async" loading="lazy">
+    <div class="fest__in">
+      <h2 class="fest__title part" data-text="celebrations.heading"></h2>
+      <p class="fest__text part" data-text="celebrations.text"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. The ceremonies: one gold cherry blossom frame each, on the same blush (media/event-top,
+     -mid and -bottom.webp, cut from one see-through 1122 × 1402 picture). Built by script.js from the
+     events in content.js, in the order they happen. ===== -->
+<section class="evs" id="ceremonies" aria-label="The ceremonies">
+  <div id="ceremony-list"></div>
+</section>
+
+<!-- the album and RSVP share one blush sheet, carrying on from the ceremonies -->
+<div class="sheet">
+
+<!-- ===== 8. The couple's photographs: one at a time in an arched gold frame, the ones on either side
+     peeking in. Swipe, or the arrows on a computer. Built by script.js from gallery in content.js. ===== -->
+<section class="paper alb" id="album" aria-labelledby="album-title">
+  <div class="part">
+    <p class="paper__kicker" data-text="album.kicker"></p>
+    <h2 class="paper__title" id="album-title" data-text="album.title"></h2>
+  </div>
+  <svg class="part paper__rule" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><use href="#blossom-rule"/></svg>
+  <div class="alb__view part">
+    <div class="alb__track" id="album-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="The couple's photographs"></div>
+    <button class="alb__nav alb__nav--prev" type="button" id="album-prev" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+    <button class="alb__nav alb__nav--next" type="button" id="album-next" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="part">
+    <p class="alb__caption" id="album-caption"></p>
+    <p class="alb__hint" id="album-hint" data-text="album.hint"></p>
+  </div>
+</section>
+
+<!-- ===== 11. RSVP: an ivory card with a double gold edge and a cherry blossom badge. Its lines rise
+     in one after another; the choice slides between accept and decline; the count pops; a blossom
+     turns while the reply is sent, and blooms, with a burst of petals, once it is saved. Replies go
+     through the shared RSVP client (assets/lib/rsvp-client.js) to rsvp.endpoint in content.js. ===== -->
+<section class="paper rsv" id="rsvp" aria-labelledby="rsvp-title">
+  <div id="rsvp-form-wrap">
+    <div class="part">
+      <p class="paper__kicker" id="rsvp-by"></p>
+      <h2 class="paper__title" id="rsvp-title" data-text="rsvp.title"></h2>
+    </div>
+    <div class="rsv__card rsv__board part">
+      <span class="rsv__badge" aria-hidden="true"><svg class="rsv__bloom" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g fill="#F7B6C6" stroke="#E08AA2" stroke-width=".6"><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(0 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#E3B567"/><g fill="#C97C8E"><circle cx="20" cy="14.6" r=".9" transform="rotate(36 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(108 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(180 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(252 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(324 20 20)"/></g></svg></span>
+      <p class="rsv__line" data-text="rsvp.line"></p>
+      <form class="rsv__form" id="rsvp-form" novalidate>
+        <label class="rsv__field">
+          <span class="rsv__label">Your name</span>
+          <input class="rsv__input" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Full name">
+        </label>
+        <fieldset class="rsv__field">
+          <legend class="rsv__label">Will you be there?</legend>
+          <div class="rsv__seg" id="rsvp-seg">
+            <label class="rsv__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+            <label class="rsv__opt"><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
+          </div>
+        </fieldset>
+        <div id="form-yes">
+          <div class="rsv__field">
+            <span class="rsv__label" id="guests-label">Number of guests</span>
+            <div class="rsv__stepper" role="group" aria-labelledby="guests-label">
+              <button type="button" class="rsv__step" data-step="-1" aria-label="One fewer guest">−</button>
+              <span class="rsv__count" id="guests-val" aria-live="polite">1</span>
+              <button type="button" class="rsv__step" data-step="1" aria-label="One more guest">+</button>
+              <input type="hidden" name="guests" value="1">
+            </div>
+          </div>
+          <fieldset class="rsv__field" id="rsvp-events">
+            <legend class="rsv__label">Which ceremonies will you join?</legend>
+            <div class="rsv__chips" id="chips"></div>
+          </fieldset>
+        </div>
+        <label class="rsv__field">
+          <span class="rsv__label">A message for us <em>(optional)</em></span>
+          <textarea class="rsv__input" name="message" rows="4" maxlength="1000" placeholder="Your blessings &amp; wishes…"></textarea>
+        </label>
+        <p class="rsv__error" id="rsvp-error" role="alert"></p>
+        <button class="rsv__send" type="submit"><span>Send RSVP</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="rsv__card rsv__sending" id="rsvp-sending" role="status" hidden>
+    <span class="rsv__spin" aria-hidden="true"><svg class="rsv__bloom" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g fill="#F7B6C6" stroke="#E08AA2" stroke-width=".6"><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(0 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#E3B567"/><g fill="#C97C8E"><circle cx="20" cy="14.6" r=".9" transform="rotate(36 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(108 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(180 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(252 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(324 20 20)"/></g></svg></span>
+    <p class="rsv__line">Sending your reply…</p>
+  </div>
+  <div class="rsv__check" id="rsvp-turnstile"></div>
+  <div class="rsv__card rsv__done" id="rsvp-done" hidden tabindex="-1">
+    <span class="rsv__flower" aria-hidden="true"><svg class="rsv__bloom" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g fill="#F7B6C6" stroke="#E08AA2" stroke-width=".6"><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(0 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#E3B567"/><g fill="#C97C8E"><circle cx="20" cy="14.6" r=".9" transform="rotate(36 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(108 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(180 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(252 20 20)"/><circle cx="20" cy="14.6" r=".9" transform="rotate(324 20 20)"/></g></svg><span class="rsv__burst" id="rsvp-burst"></span></span>
+    <h2 class="paper__title rsv__thanks" id="rsvp-thanks"></h2>
+    <svg class="paper__rule" viewBox="0 0 240 26" aria-hidden="true" focusable="false"><use href="#blossom-rule"/></svg>
+    <p class="rsv__line" id="rsvp-note"></p>
+    <button class="rsv__send" type="button" id="rsvp-edit"><span>Change my reply</span></button>
+    <button class="rsv__link" type="button" id="rsvp-copy" hidden>Copy a link to change it from another phone</button>
+  </div>
+</section>
+
+</div>
+
+<!-- ===== 12. The thank-you (media/ending.webp, 941 × 1672): a cherry blossom pavilion at dusk, its top
+     rows taking on the sheet's own blush. The words are in its open sky; the button sends the
+     couple a guest's blessings (script.js, bless). ===== -->
+<section class="end" id="thank-you" aria-label="Thank you">
+  <div class="end__frame">
+    <img class="end__scene" src="media/ending.webp" alt="A gold and ivory pavilion hung with cherry blossoms and a lantern, at dusk in a palace garden between flowering trees" width="941" height="1672" loading="lazy" decoding="async">
+    <div class="end__bless" id="end-bless" aria-hidden="true"></div>
+    <div class="end__words">
+      <h2 class="end__title part" data-text="closing.heading"></h2>
+      <p class="end__text part" data-text="closing.text"></p>
+      <p class="end__families part" data-text="closing.families"></p>
+      <div class="part">
+        <p class="end__when" id="end-when"></p>
+        <p class="end__when" id="end-city"></p>
+      </div>
+      <p class="end__act part" id="end-act">
+        <button class="end__btn" type="button" id="end-btn">
+          <svg class="end__bloom" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g fill="#F7B6C6" stroke="#E08AA2" stroke-width=".8"><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(0 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10.5" rx="5.6" ry="8.2" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4.2" fill="#E3B567"/></svg>
+          <span class="end__say"><span class="end__say-a" id="end-say-a"></span><span class="end__say-b" id="end-say-b" aria-hidden="true"></span></span>
+        </button>
+      </p>
+      <p class="end__status" id="end-status" role="status"></p>
+      <p class="end__made part">Your dream comes true with<br><a href="/">sweetevents.in</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- pause or play the song (shown once the trees are tapped; script.js, from music in content.js).
+     While it plays, the blossom turns slowly and a soft gold ring goes out from it. -->
+<button class="music" id="music-btn" type="button" aria-label="Pause the music" aria-pressed="true" hidden>
+  <svg class="music__bloom" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <g fill="#F7B6C6" stroke="#D9849B" stroke-width=".8"><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(0 20 20)"/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10.6" rx="5.7" ry="8.3" transform="rotate(288 20 20)"/></g>
+    <g fill="none" stroke="#E7A0B4" stroke-width=".7" stroke-linecap="round"><path d="M20 16.5V6.5" transform="rotate(0 20 20)"/><path d="M20 16.5V6.5" transform="rotate(72 20 20)"/><path d="M20 16.5V6.5" transform="rotate(144 20 20)"/><path d="M20 16.5V6.5" transform="rotate(216 20 20)"/><path d="M20 16.5V6.5" transform="rotate(288 20 20)"/></g>
+    <circle cx="20" cy="20" r="4.3" fill="#E3B567" stroke="#C99B4A" stroke-width=".6"/>
+  </svg>
+</button>
+
+<script src="content.js"></script>
+<script src="/shared/lib/dv.js"></script>
+<!-- smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt) -->
+<script src="/shared/lib/vendor/lenis.min.js"></script>
+<script src="/shared/lib/rsvp-client.js"></script>
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

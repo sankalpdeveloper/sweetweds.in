@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aditya &amp; Sravani · 21 February 2027</title>
+<meta name="description" content="You are invited to the wedding of Aditya and Sravani, Sri Padmavathi Kalyana Mandapam, Tirupati.">
+<meta name="theme-color" content="#2A0407">
+<!-- the Sweet Events logo in the browser tab, the same on every page of the site -->
+<link rel="icon" href="/favicon.svg" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&amp;family=Great+Vibes&amp;family=Jost:wght@400;500;600&amp;family=Marcellus&amp;family=Noto+Serif+Telugu:wght@500&amp;display=swap" rel="stylesheet">
+<link fetchpriority="high" rel="preload" as="image" href="media/film-first.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main>
+
+<!-- ===== Opening film: tap the doors, they open on Sri Venkateswara and Padmavathi Thayar;
+     the couple's names and their parents' names are written on the last frame. ===== -->
+<section class="film" id="home" aria-label="Opening">
+  <div class="film__pin">
+    <div class="film__stage" id="stage">
+      <img fetchpriority="high" class="film__still film__still--first" id="still-first" src="media/film-first.webp" alt="" decoding="async">
+      <video class="film__video" id="film" muted playsinline preload="auto" poster="media/film-first.webp" aria-hidden="true" tabindex="-1">
+        <source src="media/film.mp4" type="video/mp4">
+        <source src="media/film.webm" type="video/webm">
+      </video>
+      <img fetchpriority="low" class="film__still film__still--last" id="still-last" src="media/film-last.webp" alt="Sri Venkateswara and Padmavathi Thayar on a golden altar with lamps and flowers, under a carved arch hung with jasmine and roses" decoding="async">
+
+      <!-- written on the open maroon velvet of the last frame -->
+      <div class="film__details" id="details">
+        <h1 class="fd fd--name" id="name-a"></h1>
+        <p class="fd fd--rel" id="rel-a"></p>
+        <p class="fd fd--parents" id="parents-a"></p>
+        <p class="fd fd--amp"><span>&amp;</span></p>
+        <h1 class="fd fd--name" id="name-b"></h1>
+        <p class="fd fd--rel" id="rel-b"></p>
+        <p class="fd fd--parents" id="parents-b"></p>
+      </div>
+    </div>
+
+    <div class="film__gate" id="gate">
+      <button class="film__tap" type="button" id="open" aria-label="Open the invitation">
+        <span class="film__ring" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <button class="film__skip" type="button" id="skip">Skip</button>
+  </div>
+</section>
+
+<!-- ===== The golden lotus divider (media/divider.webp): its beam lies along the line where the
+     film's last frame meets the hall, so the two join behind it. ===== -->
+<div class="divider" aria-hidden="true"><img loading="lazy" fetchpriority="low" src="media/divider.webp" alt="" width="1600" height="203" decoding="async"></div>
+
+<!-- ===== The burgundy silk hall (media/hall.webp, 941 × 2024): the blessing, the formal
+     invitation and the two families. Everything is filled in from content.js by script.js; a line with nothing to show
+     is hidden. ===== -->
+<section class="hall" id="invitation" aria-label="The invitation">
+  <div class="hall__frame">
+    <img loading="lazy" fetchpriority="low" class="hall__art" src="media/hall.webp" alt="" width="941" height="2024" decoding="async">
+    <div class="hall__in">
+      <div class="part" id="blessings">
+        <p class="h-blessing" data-text="blessing"></p>
+        <p class="h-to" id="to" hidden></p>
+        <p class="h-text" data-text="invitation"></p>
+      </div>
+      <!-- a fine gold rule with a lotus, like the lotuses carved on the doors -->
+      <svg class="part h-rule" id="hall-rule" viewBox="0 0 240 22" aria-hidden="true" focusable="false">
+        <path d="M8 14H98M142 14H232" stroke="#D9AE52" stroke-width=".9" stroke-linecap="round"/>
+        <circle cx="103" cy="14" r="1.5" fill="#F0C964"/><circle cx="137" cy="14" r="1.5" fill="#F0C964"/>
+        <g fill="#F0C964"><path d="M120 1c5 5 5 13 0 18c-5-5-5-13 0-18z"/><path d="M112 5c5 2 8 8 7 14c-6-1-9-7-7-14zM128 5c-5 2-8 8-7 14c6-1 9-7 7-14z" opacity=".8"/><path d="M106 11c5-1 10 3 12 8c-6 2-11-2-12-8zM134 11c-5-1-10 3-12 8c6 2 11-2 12-8z" opacity=".6"/></g>
+      </svg>
+      <!-- 4. The families: built by script.js from families in content.js -->
+      <div class="part" id="hall-families"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Save the date (media/countdown.webp, 941 × 1672; its big arch is part of the picture) and
+     the countdown on four hanging plaques (media/plaques.webp, 1722 × 804, see-through). Every word
+     and number is real text, placed by style.css. ===== -->
+<section class="std" id="save-the-date" aria-label="Save the date">
+  <div class="std__frame">
+    <img loading="lazy" fetchpriority="low" class="std__art" src="media/countdown.webp" alt="" width="941" height="1672" decoding="async">
+    <div class="std__box std__box--title part"><h2 class="std__title">Save the Date</h2></div>
+    <div class="std__box std__box--date part">
+      <p class="std__day" id="std-day"></p>
+      <p class="std__date" id="std-date"></p>
+      <p class="std__time" data-text="muhurtham"></p>
+      <p class="std__city" data-text="city"></p>
+    </div>
+    <div class="std__box std__box--line part">
+      <p class="std__line" id="std-line" data-text="saveTheDate.line"></p>
+      <p class="std__line" id="cd-done" hidden></p>
+    </div>
+    <div class="cd part" id="cd">
+      <img loading="lazy" fetchpriority="low" class="cd__art" src="media/plaques.webp" alt="" width="1722" height="804" decoding="async">
+      <div class="std__box cd__unit cd__unit--1"><span class="cd__num" data-cd="d">00</span><span class="cd__lab">Days</span></div>
+      <div class="std__box cd__unit cd__unit--2"><span class="cd__num" data-cd="h">00</span><span class="cd__lab">Hours</span></div>
+      <div class="std__box cd__unit cd__unit--3"><span class="cd__num" data-cd="m">00</span><span class="cd__lab">Minutes</span></div>
+      <div class="std__box cd__unit cd__unit--4"><span class="cd__num" data-cd="s">00</span><span class="cd__lab">Seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The celebrations: Sri Venkateswara above a carved temple doorway (media/temple.webp,
+     1122 × 1358, see-through), on velvet that carries on from the page above (media/velvet.webp).
+     The arch rises between the two lamp birds; the words are in the doorway. ===== -->
+<section class="fest" id="celebrations" aria-label="The celebrations">
+  <div class="fest__frame">
+    <img loading="lazy" fetchpriority="low" class="fest__art part" src="media/temple.webp" alt="Sri Venkateswara in a golden arch between two lamps, above a carved temple doorway" width="1122" height="1358" decoding="async">
+    <div class="fest__in part">
+      <h2 class="fest__title" data-text="celebrations.heading"></h2>
+      <p class="fest__text" data-text="celebrations.text"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The events: one silk banner each, built by script.js from events in content.js. Two
+     see-through photos take turns: media/silk-a.webp (roses on the left) and silk-b.webp (roses on
+     the right), 1009 × 1526. ===== -->
+<section class="evs" id="ceremonies" aria-label="The events"></section>
+
+<!-- ===== The venue, on the same velvet, with a button that opens Google Maps ===== -->
+<section class="venue" id="venue" aria-label="The venue">
+  <div class="venue__in part">
+    <p class="venue__label">The Venue</p>
+    <h2 class="venue__name" data-text="venue.name"></h2>
+    <p class="venue__addr" data-text="venue.address"></p>
+    <a class="venue__go" id="venue-go" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+      <span>Get directions</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== The photographs, one at a time in a golden temple arch (media/frame.webp, 1004 × 1499,
+     see-through inside). The photographs lie behind the arch. Filled in by script.js from gallery
+     in content.js; the arrows, the dots, a sideways swipe and the arrow keys all change them.
+     It opens under a pointed silk arch (media/arch-start.webp, 941 × 640): the canopy that ends the
+     page, turned the other way up. ===== -->
+<section class="album" id="photos" aria-label="Our photographs">
+  <div class="album__in" id="album" role="group" aria-roledescription="carousel" aria-label="Photographs of the couple">
+    <img loading="lazy" fetchpriority="low" class="album__arch" src="media/arch-start.webp" alt="" width="941" height="640" decoding="async">
+    <h2 class="album__title part">Moments Together</h2>
+    <div class="album__stage part">
+      <div class="album__win" id="album-win"></div>
+      <img loading="lazy" fetchpriority="low" class="album__frame" src="media/frame.webp" alt="" width="1004" height="1499" decoding="async">
+    </div>
+    <p class="album__cap" id="album-cap" aria-live="polite"></p>
+    <div class="album__bar" id="album-bar">
+      <button class="album__nav" id="album-prev" type="button" aria-label="Previous photograph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <div class="album__dots" id="album-dots"></div>
+      <button class="album__nav" id="album-next" type="button" aria-label="Next photograph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The RSVP, on cream with a burgundy and gold edge. script.js fills in the events and sends
+     the reply with the shared RSVP code (assets/lib/rsvp-client.js). ===== -->
+<section class="rsvp" id="rsvp" aria-label="RSVP">
+  <div class="rsvp__in">
+  <div class="board part">
+    <div id="rsvp-form-wrap">
+      <h2 class="board__title">Kindly RSVP</h2>
+      <form class="form" id="rsvp-form" novalidate>
+        <label class="field">
+          <span class="field__name">Your name</span>
+          <input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your full name" aria-describedby="rsvp-error">
+        </label>
+        <fieldset class="field">
+          <legend class="field__name">Will you attend?</legend>
+          <div class="seg">
+            <label class="seg__opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accepts</span></label>
+            <label class="seg__opt"><input type="radio" name="attending" value="no"><span>Regretfully declines</span></label>
+          </div>
+        </fieldset>
+        <div class="form__yes" id="form-yes">
+          <div class="field">
+            <span class="field__name" id="guests-label">Guests, including you</span>
+            <div class="stepper" role="group" aria-labelledby="guests-label">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="One fewer guest">−</button>
+              <span class="stepper__val" id="guests-val" aria-live="polite">1</span>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="One more guest">+</button>
+              <input type="hidden" name="guests" value="1">
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend class="field__name">Which events will you join?</legend>
+            <div class="chips" id="chips"></div>
+          </fieldset>
+        </div>
+        <label class="field">
+          <span class="field__name">A message for the couple (optional)</span>
+          <textarea name="message" rows="3" maxlength="500"></textarea>
+        </label>
+        <p class="form__error" id="rsvp-error" role="alert"></p>
+        <button class="board__btn" id="rsvp-send" type="submit">Send RSVP</button>
+      </form>
+    </div>
+    <p class="board__by" id="rsvp-sending" role="status" hidden>Sending your reply…</p>
+    <div class="form__check" id="rsvp-turnstile"></div>
+    <div class="board__done" id="rsvp-done" hidden tabindex="-1">
+      <h2 class="board__title" id="rsvp-thanks"></h2>
+      <p id="rsvp-note"></p>
+      <button class="board__btn" type="button" id="rsvp-edit">Change my reply</button>
+      <button class="board__link" type="button" id="rsvp-copy" hidden>Copy a link to change it from another phone</button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ===== The thank you. The words grow narrower as they run down into the pointed canopy of the
+     wedding hall (media/ending.webp, 941 × 1672, its top fades in from the velvet), which ends the
+     page; the credit is on its dark floor. ===== -->
+<section class="thanks" id="thanks" aria-label="Thank you">
+  <div class="thanks__in part">
+    <h2 class="thanks__title" data-text="closing.heading"></h2>
+    <p class="thanks__text" data-text="closing.text"></p>
+    <p class="thanks__names" id="thanks-names"></p>
+    <p class="thanks__line" data-text="closing.families"></p>
+    <p class="thanks__line thanks__line--date" data-text="dateLong"></p>
+    <p class="thanks__line" data-text="city"></p>
+  </div>
+  <img loading="lazy" fetchpriority="low" class="thanks__art" src="media/ending.webp" alt="A grand wedding hall: burgundy silk sweeps from a pointed canopy, past glowing chandeliers, to a golden temple mandapam among flowers and lamps" width="941" height="1672" decoding="async">
+  <p class="made">Your dream comes true with<br><a href="/">sweetevents.in</a></p>
+</section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- The song's button, at the bottom right (shown once the doors are tapped; script.js): Lord
+     Venkateswara's tilak, the same shape as on the temple doorway. It starts as a fine gold outline
+     and its white and red rise from the foot as the guest scrolls, full at the end of the page. It
+     moves only while the song plays. The coloured tilak sits in a window that slides up while the
+     tilak inside slides down by the same amount: only transforms, so it costs nothing to scroll. -->
+<button class="music-btn" id="music-btn" type="button" aria-label="Play the music" hidden>
+  <span class="tilak" aria-hidden="true">
+    <i class="tilak__glow"></i>
+    <span class="tilak__mark">
+      <svg class="tilak__line" viewBox="13 11 41.8 46.6" focusable="false"><path d="M15 17H25.5L27.2 40Q28.5 45.2 33.9 46.4Q39.3 45.2 40.6 40L42.3 17H52.8L46.6 44Q45.6 48.6 41.2 49.3L39.4 49.8L37.6 56.2H30.2L28.4 49.8L26.6 49.3Q22.2 48.6 21.2 44Z"/><path d="M33.9 12.4L36 20L37.6 37.5Q37 42.6 33.9 44.6Q30.8 42.6 30.2 37.5L31.8 20Z"/></svg>
+      <span class="tilak__rise" id="tilak-rise"><svg class="tilak__fill" id="tilak-fill" viewBox="13 11 41.8 46.6" focusable="false"><path d="M15 17H25.5L27.2 40Q28.5 45.2 33.9 46.4Q39.3 45.2 40.6 40L42.3 17H52.8L46.6 44Q45.6 48.6 41.2 49.3L39.4 49.8L37.6 56.2H30.2L28.4 49.8L26.6 49.3Q22.2 48.6 21.2 44Z" fill="#FFFDF6"/><path d="M33.9 12.4L36 20L37.6 37.5Q37 42.6 33.9 44.6Q30.8 42.6 30.2 37.5L31.8 20Z" fill="#E0142E"/></svg></span>
+    </span>
+  </span>
+</button>
+
+<script src="content.js"></script>
+<script src="/shared/lib/dv.js"></script>
+<script src="/shared/lib/rsvp-client.js"></script>
+<!-- smooth mouse-wheel scrolling on a computer (assets/lib/vendor/README.txt) -->
+<script src="/shared/lib/vendor/lenis.min.js"></script>
+<script src="script.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"28a445a0c4ce4f7b9c2d6ef0ffc66a57","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
